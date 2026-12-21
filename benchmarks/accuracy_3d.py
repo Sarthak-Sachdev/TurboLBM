@@ -10,7 +10,7 @@ Duct (D3Q19, TRT, f32): flow along x (periodic, 8 cells) in a square duct of sid
 
 ABC flow (D3Q19, TRT, f32): u = U (sin kz + cos ky, sin kx + cos kz, sin ky + cos kx) exp(-nu k^2 t), k = 2 pi / N, in a periodic N^3 box. The field is a Beltrami field (curl u = k u), so (u . grad) u is a pure gradient and the field is an exact solution of the incompressible Navier-Stokes equations for any amplitude, with pressure p = -(|u|^2 - 3 U^2 exp(-2 nu k^2 t)) / 2 up to the decay factor. nu = 1/(2 pi^2) and N^2/2 steps (nu k^2 t = 1), U = U32 * 32 / N (diffusive scaling). The error is the relative L2 norm of the velocity difference.
 
-Writes duct.csv, duct_profiles.csv, duct_analytic.csv and abc3d.csv.
+Writes duct.csv, duct_profiles.csv, duct_analytic.csv and abc3d.csv. With --dump-fields DIR it also saves the final fields as NPZ files.
 """
 import argparse
 import sys
@@ -32,7 +32,7 @@ def duct_exact(a, y, z, S):
         u += (1.0 - ratio) * np.sin(n * np.pi * (y / a + 0.5)) / n ** 3
     return 4.0 * S * a * a / np.pi ** 3 * u
 
-def duct(lb, device, N, nu, umax, settle, tol, lattice):
+def duct(lb, device, N, nu, umax, settle, tol, lattice, dump=None):
     c0 = float(duct_exact(1.0, 0.0, 0.0, 1.0))
     F = umax * nu / (c0 * N * N)
     sim = lb.Simulation(shape=(8, N + 2, N + 2), lattice=lattice, collision=lb.TRT(viscosity=nu), storage="f32", devices=device)
@@ -56,12 +56,14 @@ def duct(lb, device, N, nu, umax, settle, tol, lattice):
     err = float(np.sqrt(np.sum((cur - ue) ** 2) / np.sum(ue ** 2)))
     h = N // 2
     prof = 0.5 * (u[4, 1:N + 1, h, 0] + u[4, 1:N + 1, h + 1, 0]) / ue.max()
+    if dump is not None:
+        np.savez_compressed(dump / f"duct_n{N}.npz", u_sim=cur.astype(np.float32), u_exact=ue.astype(np.float32), N=N, umax=float(ue.max()))
     row = {"N": N, "viscosity": nu, "force": F, "umax_exact": float(ue.max()), "steps": sim.time, "converged": converged, "last_change": change,
            "error_l2": err, "settle_taus": settle, "error_max_rel": float(np.abs(cur - ue).max() / ue.max()), "flux_ratio": float(cur.sum() / ue.sum()),
            "x_uniformity": float(np.ptp(u[:, 1:N + 1, 1:N + 1, 0], axis=0).max() / ue.max()), "warnings": len(sim.warnings())}
     return row, [{"N": N, "y_over_a": float(a), "u_num": float(b), "u_exact": float(d)} for a, b, d in zip(c / N, prof, 0.5 * (ue[:, h - 1] + ue[:, h]) / ue.max())]
 
-def abc(lb, device, N, u32, nu, lattice):
+def abc(lb, device, N, u32, nu, lattice, dump=None):
     steps = N * N // 2
     U = u32 * 32.0 / N
     k = 2 * np.pi / N
@@ -83,12 +85,15 @@ def abc(lb, device, N, u32, nu, lattice):
 
     e0 = err(0)
     sim.run(steps)
+    if dump is not None:
+        np.savez_compressed(dump / f"abc_n{N}.npz", u=np.asarray(sim.fields["u"].host()), N=N, U=U, nu=nu, steps=sim.time)
     return {"N": N, "viscosity": nu, "U": U, "steps": sim.time, "decay_factor": float(np.exp(-nu * k * k * sim.time)), "error_t0": e0, "error_l2": err(sim.time)}
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     add_common_args(ap, out=False)
     ap.add_argument("--out-dir", default=str(RESULTS), help="directory for the CSV files")
+    ap.add_argument("--dump-fields", default=None, help="directory for NPZ dumps of the final fields (used by plot_fields.py)")
     ap.add_argument("--lattice", default="D3Q19", choices=["D3Q19", "D3Q27"])
     ap.add_argument("--duct-n", default="8,12,16,24,32", help="duct side lengths in cells (finer grids are limited by f32 round-off)")
     ap.add_argument("--duct-nu", type=float, default=0.1)
@@ -103,12 +108,15 @@ def main():
     lb = import_lb(args.build_dir)
     dev = device_info(lb, args.device)
     out = Path(args.out_dir)
+    dump = Path(args.dump_fields) if args.dump_fields else None
+    if dump is not None:
+        dump.mkdir(parents=True, exist_ok=True)
     tag = {"device": dev["name"], "driver": dev["driver"], "platform": dev["platform"], "lattice": args.lattice}
     print(f"device: {dev['name']} driver {dev['driver']} ({dev['platform']})", flush=True)
 
     rows, profs = [], []
     for n in (int(s) for s in args.duct_n.split(",")):
-        r, p = duct(lb, args.device, n, args.duct_nu, args.umax, args.settle, args.tol, args.lattice)
+        r, p = duct(lb, args.device, n, args.duct_nu, args.umax, args.settle, args.tol, args.lattice, dump)
         rows.append(r)
         profs += p
         print(f"duct N={n}: {r['steps']} steps, converged={r['converged']}, L2 error {r['error_l2']:.3e}, flux ratio {r['flux_ratio']:.5f}", flush=True)
@@ -123,7 +131,7 @@ def main():
     write_csv(out / "duct_analytic.csv", [{"y_over_a": float(a), "u_exact": float(b / ue.max())} for a, b in zip(yy, ue)], ["y_over_a", "u_exact"])
 
     nu = 1.0 / (2 * np.pi ** 2)
-    rows = [abc(lb, args.device, int(n), args.abc_u32, nu, args.lattice) for n in args.abc_n.split(",")]
+    rows = [abc(lb, args.device, int(n), args.abc_u32, nu, args.lattice, dump) for n in args.abc_n.split(",")]
     pair, fit = observed_orders([r["N"] for r in rows], [r["error_l2"] for r in rows])
     for r, p in zip(rows, pair):
         r.update(order_pairwise=p, order_fit=fit, **tag)

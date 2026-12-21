@@ -8,7 +8,7 @@ Cavity (D2Q9, TRT, f32): square cavity of N x N fluid cells enclosed by one laye
 
 Taylor-Green (D2Q9, TRT, f32): u = -U cos(kx) sin(ky) e^(-2 nu k^2 t), v = U sin(kx) cos(ky) e^(-2 nu k^2 t), p = -(U^2/4)(cos 2kx + cos 2ky) e^(-4 nu k^2 t), k = 2 pi / N, in a periodic N x N box with nu = 1/(2 pi^2) and N^2/4 steps (so 2 nu k^2 t = 1) and U = U32 * 32 / N (diffusive scaling). The error is the relative L2 norm of the velocity difference to the analytic solution.
 
-Writes cavity_summary.csv, cavity_ghia.csv, cavity_centrelines.csv and tgv2d.csv.
+Writes cavity_summary.csv, cavity_ghia.csv, cavity_centrelines.csv and tgv2d.csv. With --dump-fields DIR it also saves the final fields as NPZ files.
 """
 import argparse
 import sys
@@ -21,7 +21,7 @@ from common import add_common_args, device_info, import_lb, load_ghia, observed_
 
 CHUNK = 1000
 
-def cavity(lb, device, ghia, Re, N, lid, tol, max_steps):
+def cavity(lb, device, ghia, Re, N, lid, tol, max_steps, dump=None):
     nu = lid * N / Re
     sim = lb.Simulation(shape=(N + 2, N + 2, 1), lattice="D2Q9", collision=lb.TRT(viscosity=nu), storage="f32", devices=device)
     for face in ("x-", "x+", "y-"):
@@ -53,12 +53,14 @@ def cavity(lb, device, ghia, Re, N, lid, tol, max_steps):
                "rms_dev": float(np.sqrt(np.mean(np.concatenate([(u_i - gu) ** 2, (v_i - gv) ** 2])))),
                "warnings": len(sim.warnings())}
     summary["max_dev"] = max(summary["max_dev_u"], summary["max_dev_v"])
+    if dump is not None:
+        np.savez_compressed(dump / f"cavity_re{Re}_n{N}.npz", u=(u[1:N + 1, 1:N + 1, 0, :] / lid).astype(np.float32), Re=Re, N=N, lid=lid, steps=sim.time)
     pts = [{"Re": Re, "N": N, "kind": "u(y)", "coord": a, "ghia": b, "turbolbm": s, "diff": s - b} for a, b, s in zip(gy, gu, u_i)]
     pts += [{"Re": Re, "N": N, "kind": "v(x)", "coord": a, "ghia": b, "turbolbm": s, "diff": s - b} for a, b, s in zip(gx, gv, v_i)]
     lines = [{"Re": Re, "N": N, "coord": float(a), "u_line": float(b), "v_line": float(d)} for a, b, d in zip(c, u_line, v_line)]
     return summary, pts, lines
 
-def tgv(lb, device, N, u32, nu):
+def tgv(lb, device, N, u32, nu, dump=None):
     steps = N * N // 4
     U = u32 * 32.0 / N
     k = 2 * np.pi / N
@@ -79,6 +81,8 @@ def tgv(lb, device, N, u32, nu):
 
     e0 = err(0)
     sim.run(steps)
+    if dump is not None:
+        np.savez_compressed(dump / f"tgv2d_n{N}.npz", u_sim=np.asarray(sim.fields["u"].host())[:, :, 0, :], u_exact=exact(sim.time).astype(np.float32), N=N, U=U, nu=nu, steps=sim.time)
     return {"N": N, "viscosity": nu, "U": U, "steps": sim.time, "error_t0": e0, "error_l2": err(sim.time), "decay_factor": float(np.exp(-2 * nu * k * k * sim.time))}
 
 def main():
@@ -87,6 +91,7 @@ def main():
     ap.add_argument("--out-dir", default=str(RESULTS), help="directory for the CSV files")
     ap.add_argument("--cavity-n100", default="64,128,256", help="cavity edge lengths for Re = 100")
     ap.add_argument("--cavity-n1000", default="128,256,512", help="cavity edge lengths for Re = 1000")
+    ap.add_argument("--dump-fields", default=None, help="directory for NPZ dumps of the final fields (used by plot_fields.py)")
     ap.add_argument("--lid", type=float, default=0.1, help="lid velocity in lattice units")
     ap.add_argument("--tol", type=float, default=1e-5, help="steady-state criterion: max change of u over 1000 steps divided by the lid velocity")
     ap.add_argument("--max-steps", type=int, default=600000)
@@ -99,6 +104,9 @@ def main():
     dev = device_info(lb, args.device)
     ghia = load_ghia()
     out = Path(args.out_dir)
+    dump = Path(args.dump_fields) if args.dump_fields else None
+    if dump is not None:
+        dump.mkdir(parents=True, exist_ok=True)
     tag = {"device": dev["name"], "driver": dev["driver"], "platform": dev["platform"]}
     print(f"device: {dev['name']} driver {dev['driver']} ({dev['platform']})", flush=True)
 
@@ -106,7 +114,7 @@ def main():
     for Re, ns in ((100, args.cavity_n100), (1000, args.cavity_n1000)):
         for N in (int(s) for s in ns.split(",")):
             try:
-                s, p, l = cavity(lb, args.device, ghia, Re, N, args.lid, args.tol, args.max_steps)
+                s, p, l = cavity(lb, args.device, ghia, Re, N, args.lid, args.tol, args.max_steps, dump)
             except lb.NumericalError as e:
                 print(f"cavity Re={Re} N={N}: failed: {e}", flush=True)
                 summ.append({**tag, "Re": Re, "N": N, "lid_velocity": args.lid, "viscosity": args.lid * N / Re, "converged": False, "note": f"NumericalError: {str(e)[:120]}"})
@@ -120,7 +128,7 @@ def main():
     write_csv(out / "cavity_centrelines.csv", lines, ["Re", "N", "coord", "u_line", "v_line"])
 
     nu = 1.0 / (2 * np.pi ** 2)
-    rows = [tgv(lb, args.device, int(n), args.tgv_u32, nu) for n in args.tgv_n.split(",")]
+    rows = [tgv(lb, args.device, int(n), args.tgv_u32, nu, dump) for n in args.tgv_n.split(",")]
     pair, fit = observed_orders([r["N"] for r in rows], [r["error_l2"] for r in rows])
     for r, p in zip(rows, pair):
         r.update(order_pairwise=p, order_fit=fit, **tag)

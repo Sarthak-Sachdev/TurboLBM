@@ -128,13 +128,25 @@ Measured on an NVIDIA Quadro RTX 4000 (8 GB, driver 621.14). The scripts are in 
 
 ![Spatial convergence](docs/images/convergence.png)
 
-To rerun them (the plots need `pip install matplotlib`):
+![Lid-driven cavity: speed with streamlines and vorticity](docs/images/cavity_fields.png)
+
+The cavity fields at Re = 100 and 1000 show the primary vortex and the two corner eddies; the vorticity is clipped at 16 lid velocities per cavity width.
+
+**Fields.** Flow past a sphere at Re = 300 (diameter 24 cells, cumulant collision), Q-criterion surface coloured by velocity magnitude. The wake is steady and bends sideways at this resolution; it does not shed.
+
+![Flow past a sphere](docs/images/sphere_q.png)
+
+Other field figures (Taylor-Green vorticity, duct cross-section, ABC isosurface) are in `docs/images/`.
+
+To rerun them (the plots need `pip install matplotlib`; the field figures also need `pip install pyvista`):
 
 ```powershell
 python benchmarks\speed.py --device gpu
-python benchmarks\accuracy_2d.py --device gpu
-python benchmarks\accuracy_3d.py --device gpu
+python benchmarks\accuracy_2d.py --device gpu --dump-fields benchmarks\fields
+python benchmarks\accuracy_3d.py --device gpu --dump-fields benchmarks\fields
+python benchmarks\sphere.py --device gpu
 python benchmarks\plot.py
+python benchmarks\plot_fields.py
 ```
 
 ## Tests
