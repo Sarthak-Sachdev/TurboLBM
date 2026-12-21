@@ -103,6 +103,52 @@ build\dev\apps\turbolbm-run\turbolbm-run.exe cavity.toml --steps 1000
 
 `turbolbm-run --help` lists the options, including restart from a checkpoint.
 
+## Benchmarks
+
+Measured on an NVIDIA Quadro RTX 4000 (8 GB, driver 621.14). The scripts are in `benchmarks/`, the data in `benchmarks/results/` and the figures in `docs/images/`.
+
+**Speed.** TRT collision on a periodic box, median of 5 timed runs, in MLUPS (million lattice cell updates per second):
+
+| Lattice, grid | f32 | f16s | f16c |
+|---|---|---|---|
+| D2Q9, 4096^2 | 5102 | 9547 | 6404 |
+| D3Q19, 256^3 | 2394 | 4562 | 1913 |
+| D3Q27, 256^3 | 1620 | 3387 | 1294 |
+
+`f16s` stores populations in 16 bits and runs 1.5 to 2.1 times faster than `f32`. `f16c` is a compressed 16-bit format converted in software and is not faster on this GPU. The `f32` cases move about 88 % of the card's peak memory bandwidth; the GPU ran at reduced clocks (thermal limit) during the measurement.
+
+![Throughput](docs/images/speed.png)
+
+**Accuracy.**
+
+- 2D lid-driven cavity against Ghia et al. (1982): largest deviation 0.0085 of the lid velocity at Re = 100 (256^2) and 0.0168 at Re = 1000 (512^2).
+- Second-order convergence against exact solutions: 2D Taylor-Green vortex (observed order 2.04), 3D ABC (Beltrami) flow (2.04) and a body-force-driven square duct (2.13).
+
+![Lid-driven cavity against Ghia et al.](docs/images/cavity_ghia.png)
+
+![Spatial convergence](docs/images/convergence.png)
+
+![Lid-driven cavity: speed with streamlines and vorticity](docs/images/cavity_fields.png)
+
+The cavity fields at Re = 100 and 1000 show the primary vortex and the two corner eddies; the vorticity is clipped at 16 lid velocities per cavity width.
+
+**Fields.** Flow past a sphere at Re = 300 (diameter 32 cells, TRT collision, box of 12 x 7.5 x 7.5 diameters), Q-criterion surface coloured by velocity magnitude at one instant of the periodic wake. The wake sheds with a Strouhal number of 0.136 and a mean drag coefficient of 0.709; the lateral force has a steady one-sided part and an oscillation of 0.04 peak to peak (`docs/images/sphere_force.png`).
+
+![Flow past a sphere](docs/images/sphere_q.png)
+
+Other field figures (Taylor-Green vorticity, duct cross-section, ABC isosurface) are in `docs/images/`.
+
+To rerun them (the plots need `pip install matplotlib`; the field figures also need `pip install pyvista`):
+
+```powershell
+python benchmarks\speed.py --device gpu
+python benchmarks\accuracy_2d.py --device gpu --dump-fields benchmarks\fields
+python benchmarks\accuracy_3d.py --device gpu --dump-fields benchmarks\fields
+python benchmarks\sphere.py --device gpu
+python benchmarks\plot.py
+python benchmarks\plot_fields.py
+```
+
 ## Tests
 
 ```powershell
@@ -134,6 +180,8 @@ Device tests run on the OpenCL CPU runtime unless you choose a device: set `TURB
 | `apps/turbolbm-run` | command-line runner |
 | `tests` | test tiers `l0` to `l3` and `py` |
 | `bench` | benchmark harness |
+| `benchmarks` | speed and accuracy benchmark scripts and their results |
+| `docs/images` | figures used in this README |
 
 Each `src` layer depends only on the `src` layers listed above it.
 

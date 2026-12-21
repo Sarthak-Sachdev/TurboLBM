@@ -9,3 +9,4 @@ __pycache__/
 CMakeUserPresets.json
 /test-output/
 /bench/results/
+/benchmarks/fields/
