@@ -1,0 +1,3 @@
+[module]
+name = "gamma"
+generator = "streaming.inplace"

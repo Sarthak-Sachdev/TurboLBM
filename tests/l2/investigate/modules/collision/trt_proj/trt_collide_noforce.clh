@@ -1,0 +1,22 @@
+const float omega_m = 1.0f / (P.trt_lambda / (1.0f / f.omega - 0.5f) + 0.5f);
+float prj_d[Q];
+for (int k = 0; k < Q; k++) prj_d[k] = f.pop[k] - f.feq[k];
+float prj_r = prj_d[0];
+for (int k = 1; k < Q; k++) prj_r = prj_r + prj_d[k];
+float prj_j0 = 0.0f, prj_j1 = 0.0f, prj_j2 = 0.0f;
+for (int k = 0; k < Q; k++) {
+    prj_j0 = prj_j0 + CX[k] * prj_d[k];
+    prj_j1 = prj_j1 + CY[k] * prj_d[k];
+    prj_j2 = prj_j2 + CZ[k] * prj_d[k];
+}
+for (int k = 0; k < Q; k++) {
+    const float prj_c = CX[k] * prj_j0 + CY[k] * prj_j1 + CZ[k] * prj_j2;
+    prj_d[k] = prj_d[k] - W[k] * (prj_r + 3.0f * prj_c);
+}
+f.pop[0] = f.pop[0] - f.omega * prj_d[0];
+for (int i = 1; i < Q; i += 2) {
+    const float a = f.omega * (0.5f * (prj_d[i] + prj_d[i + 1]));
+    const float b = omega_m * (0.5f * (prj_d[i] - prj_d[i + 1]));
+    f.pop[i] = f.pop[i] - a - b;
+    f.pop[i + 1] = f.pop[i + 1] - a + b;
+}

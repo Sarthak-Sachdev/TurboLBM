@@ -1,0 +1,13 @@
+if (CELL_KIND(celltype) == KIND_FLUID && f_wall_adjacent(celltype)) {
+    const int e = sparse_find(ibb_q, n);
+    if (e >= 0) {
+        for (int k = 1; k < Q; k++) {
+            const float q = FIELD_READ_C(ibb_q, e, k);
+            const celltype_t cf = FIELD_READ(celltype, nb[OPP[k]]);
+            if (q < 0.5f && f_is_updated(cf) && !f_is_wall_like(cf)) {
+                const float tq = 2.0f * q;
+                f.pop[OPP[k]] = tq * f.pop[OPP[k]] + (1.0f - tq) * f.pop[k];
+            }
+        }
+    }
+}

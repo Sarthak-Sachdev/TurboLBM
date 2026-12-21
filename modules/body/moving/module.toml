@@ -1,0 +1,65 @@
+[module]
+name     = "body.moving"
+requires = ["boundary.moving_wall"]
+
+[[field]]
+name        = "body_cells"
+element     = "u32"
+kind        = "sparse"
+halo        = "none"
+persistence = "checkpointed"
+entries     = { class = "kind:moving_wall", user = true }
+
+[[pass]]
+name      = "body_velocity"
+generator = "body.velocity"
+domain    = "entries(body_cells)"
+reads     = ["body_cells"]
+writes    = ["u"]
+phase     = ["step", "geometry"]
+before    = ["fused"]
+
+[[param]]
+name    = "body1_U"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+
+[[param]]
+name    = "body1_Omega"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+
+[[param]]
+name    = "body1_R"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+
+[[param]]
+name    = "body2_U"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+
+[[param]]
+name    = "body2_Omega"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+
+[[param]]
+name    = "body2_R"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+
+[[param]]
+name    = "body3_U"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+
+[[param]]
+name    = "body3_Omega"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+
+[[param]]
+name    = "body3_R"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]

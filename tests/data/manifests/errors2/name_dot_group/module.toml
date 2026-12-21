@@ -1,0 +1,8 @@
+[module]
+name = "bad.name_dot_group"
+generator = "streaming.inplace"
+
+[[celltype]]
+name = "k.k"  # @@
+width = 1
+values = ["a"]

@@ -1,0 +1,19 @@
+const float g2 = h.gx * h.gx + h.gy * h.gy + h.gz * h.gz;
+float nx = 0.0f;
+float ny = 0.0f;
+float nz = 0.0f;
+if (g2 > 1.0e-20f) {
+    const float r = 1.0f / sqrt(g2);
+    nx = h.gx * r;
+    ny = h.gy * r;
+    nz = h.gz * r;
+}
+const float src = (1.0f - 0.5f * h.omega) * (4.0f * h.phi * (1.0f - h.phi) / P.xi);
+float dsum = 0.0f;
+for (int k = 1; k < h_Q; k++) {
+    const float cn = (float)h_CX[k] * nx + (float)h_CY[k] * ny + (float)h_CZ[k] * nz;
+    const float out = (h.pop[k] - h.omega * (h.pop[k] - h.feq[k])) + src * (h_W[k] * cn);
+    dsum = dsum + (h.pop[k] - out);
+    h.pop[k] = out;
+}
+h.pop[0] = h.pop[0] + dsum;

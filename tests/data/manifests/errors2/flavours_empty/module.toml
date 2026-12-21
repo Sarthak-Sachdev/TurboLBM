@@ -1,0 +1,8 @@
+[module]
+name = "bad.flavours_empty"
+generator = "streaming.inplace"
+
+[[fragment]]
+stage = "collide"
+set = "f"
+flavours = []  # @@

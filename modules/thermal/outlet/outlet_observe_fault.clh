@@ -1,0 +1,10 @@
+if (CELL_KIND(celltype) == KIND_FLUID && g_wall_adjacent(celltype)) {
+    bool p = false;
+    for (int k = 1; k < g_Q; k++)
+        for (int h = 1; h < Q; h++)
+            if (CX[h] == g_CX[k] && CY[h] == g_CY[k] && CZ[h] == g_CZ[k] && CELL_KIND(FIELD_READ(celltype, nb[h])) == KIND_PRESSURE) p = true;
+    if (p) {
+        const int e = sparse_find(thermal_outlet_T, n);
+        FIELD_WRITE(thermal_outlet_T, e, g.T);
+    }
+}

@@ -1,0 +1,85 @@
+[module]
+name     = "collision.hrr"
+requires = ["equilibrium:f", "velocity:f"]
+provides = ["collide:f", "reg:f", "reg_fd:f"]
+
+[[param]]
+name       = "omega"
+type       = "f32"
+range      = [0.0, 2.0]
+range_open = true
+shear_rate = true
+
+[[param]]
+name    = "reg_sigma"
+type    = "f32"
+default = 0.9
+range   = [0.0, 1.0]
+
+[[field]]
+name        = "reg_s"
+element     = "f32"
+kind        = "vector(6)"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "checkpointed"
+
+[[library]]
+file = "../rr/reg_lib.clh"
+
+[[library]]
+file = "reg_ddx.clh"
+
+[[fragment]]
+stage  = "relaxation"
+set    = "f"
+file   = "hrr_rate.clh"
+reads  = ["P.omega"]
+writes = ["f.omega"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "hrr_collide.clh"
+when   = "force:f"
+reads  = ["f.pop", "f.feq", "f.u", "F", "f.rho", "f.omega", "P.reg_sigma", "reg_s"]
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "hrr_collide_noforce.clh"
+when   = "!force:f"
+reads  = ["f.pop", "f.feq", "f.u", "f.rho", "f.omega", "P.reg_sigma", "reg_s"]
+writes = ["f.pop"]
+
+[[pass]]
+name      = "reg_strain"
+generator = "collision.hrr.strain"
+domain    = "cells(kind:fluid)"
+reads     = ["u", "celltype"]
+writes    = ["reg_s"]
+phase     = ["step"]
+after     = ["fused"]
+when      = "!boundary.open"
+
+[[pass]]
+name      = "reg_strain"
+generator = "collision.hrr.strain"
+domain    = "cells(kind:fluid)"
+reads     = ["u", "celltype"]
+writes    = ["reg_s"]
+phase     = ["step"]
+after     = ["fused"]
+before    = ["open_target"]
+when      = "boundary.open"
+
+[[uses]]
+field = "u"
+where = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [2, 0, 0], [-2, 0, 0], [0, 2, 0], [0, -2, 0], [0, 0, 2], [0, 0, -2]]
+by    = ["reg_strain"]
+
+[[uses]]
+field = "celltype"
+where = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [2, 0, 0], [-2, 0, 0], [0, 2, 0], [0, -2, 0], [0, 0, 2], [0, 0, -2]]
+by    = ["reg_strain"]

@@ -1,0 +1,8 @@
+[module]
+name = "bad.phase_often"
+generator = "streaming.inplace"
+
+[[pass]]
+name = "p"
+domain = "cells"
+phase = ["often"]  # @@

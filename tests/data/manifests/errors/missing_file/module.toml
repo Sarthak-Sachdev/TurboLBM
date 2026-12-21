@@ -1,0 +1,7 @@
+[module]
+name = "bad.missing_file"
+
+[[fragment]]
+stage = "collide"
+set = "f"
+file = "does_not_exist.clh"  # @@

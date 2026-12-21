@@ -1,0 +1,3 @@
+float pin[19];
+f_LOAD_IN(n, parity_f, pin);
+f_WRITE_IN(n, 1, parity_f, pin[1] + 0.5f);

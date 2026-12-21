@@ -1,0 +1,47 @@
+[module]
+name     = "boundary.wet_face"
+requires = ["boundary.wall", "velocity:f", "one_step:f"]
+
+[[param]]
+name    = "wf_faces"
+type    = "i32"
+default = 0
+
+[[param]]
+name    = "bnd_nx"
+type    = "i32"
+default = 0
+
+[[param]]
+name    = "bnd_ny"
+type    = "i32"
+default = 0
+
+[[param]]
+name    = "bnd_nz"
+type    = "i32"
+default = 0
+
+[[celltype]]
+name   = "wet_face"
+width  = 2
+values = ["clear", "velocity", "pressure", "slip"]
+
+[[library]]
+file = "wet_face_lib.clh"
+
+[[fragment]]
+stage  = "incoming"
+set    = "f"
+file   = "wet_face_incoming.clh"
+after  = ["boundary.pressure", "boundary.wall_density_local", "boundary.moving_wall", "boundary.stg", "boundary.interpolated"]
+reads  = ["celltype", "rho", "u", "f.pop", "P.wf_faces", "P.bnd_nx", "P.bnd_ny", "P.bnd_nz"]
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "moments"
+set    = "f"
+file   = "wet_face_moments.clh"
+after  = ["lattice.d2q9", "lattice.d3q19", "boundary.equilibrium", "boundary.open", "boundary.stg"]
+reads  = ["celltype", "rho", "u", "f.rho", "f.j", "P.wf_faces", "P.bnd_nx", "P.bnd_ny", "P.bnd_nz"]
+writes = ["f.rho", "f.u", "f.prescribed"]

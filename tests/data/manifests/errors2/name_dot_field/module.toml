@@ -1,0 +1,8 @@
+[module]
+name = "bad.name_dot_field"
+generator = "streaming.inplace"
+
+[[field]]
+name = "a.b"  # @@
+element = "f32"
+kind = "scalar"

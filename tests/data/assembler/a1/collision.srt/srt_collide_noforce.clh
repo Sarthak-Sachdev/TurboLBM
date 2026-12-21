@@ -1,0 +1,3 @@
+for (int k = 0; k < Q; k++) {
+    f.pop[k] = f.pop[k] - f.omega * (f.pop[k] - f.feq[k]);
+}

@@ -1,0 +1,108 @@
+[module]
+name     = "boundary.open"
+requires = ["boundary.wall", "velocity:f"]
+
+[[param]]
+name    = "open_k1"
+type    = "f32[6]"
+default = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+range   = [0.0, 1.0]
+
+[[param]]
+name    = "open_kt"
+type    = "f32[6]"
+default = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+range   = [0.0, 1.0]
+
+[[param]]
+name       = "open_rho_inf"
+type       = "f32[6]"
+default    = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+range      = [0.0, 10.0]
+range_open = true
+
+[[param]]
+name    = "open_faces"
+type    = "i32"
+default = 0
+
+[[param]]
+name    = "open_bounded"
+type    = "i32"
+default = 0
+
+[[celltype]]
+name   = "open"
+width  = 1
+values = ["clear", "set"]
+
+[[field]]
+name        = "open_cells"
+element     = "u32"
+kind        = "sparse"
+halo        = "none"
+persistence = "scratch"
+entries     = { class = "open" }
+
+[[library]]
+file = "open_lib.clh"
+
+[[fragment]]
+stage  = "moments"
+set    = "f"
+file   = "open_moments.clh"
+after  = ["lattice.d2q9", "lattice.d3q15", "lattice.d3q19", "lattice.d3q27", "boundary.equilibrium"]
+reads  = ["celltype", "rho", "u"]
+writes = ["f.rho", "f.u", "f.prescribed"]
+
+[[pass]]
+name        = "open_target"
+generator   = "boundary.open.target"
+domain      = "entries(open_cells)"
+when        = "!subgrid.wale"
+reads       = ["open_cells", "celltype", "f:outgoing", "P.open_k1", "P.open_kt", "P.open_rho_inf"]
+writes      = ["rho", "u"]
+phase       = ["step"]
+after       = ["fused"]
+initialises = ["rho", "u"]
+
+[[pass]]
+name        = "open_target"
+generator   = "boundary.open.target"
+domain      = "entries(open_cells)"
+when        = "subgrid.wale"
+reads       = ["open_cells", "celltype", "f:outgoing", "P.open_k1", "P.open_kt", "P.open_rho_inf"]
+writes      = ["rho", "u"]
+phase       = ["step"]
+after       = ["fused", "wale_nu"]
+initialises = ["rho", "u"]
+
+[[pass]]
+name      = "open_rebuild"
+generator = "boundary.open.rebuild"
+domain    = "entries(open_cells)"
+when      = "subgrid_local:f"
+reads     = ["open_cells", "celltype", "f:incoming", "P.omega", "P.les_cs"]
+writes    = ["f:incoming"]
+phase     = ["step"]
+after     = ["open_target"]
+
+[[pass]]
+name      = "open_rebuild"
+generator = "boundary.open.rebuild"
+domain    = "entries(open_cells)"
+when      = "subgrid_field:f"
+reads     = ["open_cells", "celltype", "f:incoming", "P.omega", "wale_nu_t"]
+writes    = ["f:incoming"]
+phase     = ["step"]
+after     = ["open_target"]
+
+[[pass]]
+name      = "open_rebuild"
+generator = "boundary.open.rebuild"
+domain    = "entries(open_cells)"
+when      = "!subgrid:f"
+reads     = ["open_cells", "celltype", "f:incoming", "P.omega"]
+writes    = ["f:incoming"]
+phase     = ["step"]
+after     = ["open_target"]

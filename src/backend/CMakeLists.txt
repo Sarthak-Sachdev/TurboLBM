@@ -1,0 +1,5 @@
+file(GLOB_RECURSE TURBOLBM_BACKEND_SRC CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
+add_library(turbolbm_backend STATIC ${TURBOLBM_BACKEND_SRC})
+target_include_directories(turbolbm_backend PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
+target_link_libraries(turbolbm_backend PUBLIC turbolbm_base OpenCL::OpenCL)
+target_link_libraries(turbolbm_backend PRIVATE xxHash::xxhash)

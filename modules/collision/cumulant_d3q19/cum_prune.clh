@@ -1,0 +1,15 @@
+static inline void turbolbm_cum_prune(float cg[27])
+{
+    for (int i = 0; i < 3; i += 2)
+        for (int j = 0; j < 3; j += 2)
+            for (int k = 0; k < 3; k += 2) {
+                const float p = cg[9 * i + 3 * j + k];
+                cg[9 * i + 3 * j + 1] += p;
+                cg[9 * i + 3 + k] += p;
+                cg[9 + 3 * j + k] += p;
+                cg[9 * i + 4] -= p;
+                cg[10 + 3 * j] -= p;
+                cg[12 + k] -= p;
+                cg[13] += p;
+            }
+}

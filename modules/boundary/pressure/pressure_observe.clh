@@ -1,0 +1,11 @@
+if (CELL_KIND(celltype) == KIND_FLUID && f_wall_adjacent(celltype)) {
+    bool p = false;
+    for (int k = 1; k < Q; k++)
+        if (CELL_KIND(FIELD_READ(celltype, nb[k])) == KIND_PRESSURE) p = true;
+    if (p) {
+        const int e = sparse_find(outlet_u_prev, n);
+        FIELD_WRITE_C(outlet_u_prev, e, 0, f.u[0]);
+        FIELD_WRITE_C(outlet_u_prev, e, 1, f.u[1]);
+        FIELD_WRITE_C(outlet_u_prev, e, 2, f.u[2]);
+    }
+}

@@ -1,0 +1,1 @@
+for (int a = 0; a < 3; a++) f.u[a] = f.j[a] + F[a] / (2.0f * f.rho);

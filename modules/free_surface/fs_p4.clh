@@ -1,0 +1,56 @@
+const uint ph = CELL_GROUP(celltype, phase);
+const uint mk = CELL_GROUP(celltype, mark);
+uint ft = ph;
+if (mk == MARK_UP) ft = PHASE_F;
+else if (mk == MARK_DOWN) ft = PHASE_G;
+else if (mk == MARK_NEW) ft = PHASE_I;
+bool gas_nb = false;
+uint recv = 0u;
+for (int k = 1; k < Q; k++) {
+    const index_t y = nb_at(CX[k], CY[k], CZ[k]);
+    const uint py = CELL_GROUP_AT(celltype, y, phase);
+    const uint my = CELL_GROUP_AT(celltype, y, mark);
+    const uint ky = CELL_GROUP_AT(celltype, y, kind);
+    uint fy = py;
+    if (my == MARK_UP) fy = PHASE_F;
+    else if (my == MARK_DOWN) fy = PHASE_G;
+    else if (my == MARK_NEW) fy = PHASE_I;
+    const bool managed = py != PHASE_NONE && ky != KIND_WALL;
+    gas_nb = gas_nb || (managed && fy == PHASE_G);
+    recv += (managed && (fy == PHASE_F || fy == PHASE_I)) ? 1u : 0u;
+}
+if (ft == PHASE_F && gas_nb) ft = PHASE_I;
+float m_own = FIELD_READ(mass, n);
+float excess = m_own;
+float m_new = 0.0f;
+float phi_new = 0.0f;
+if (ft != PHASE_G) {
+    const float rho_own = FIELD_READ(rho, n);
+    if (ph == PHASE_F && ft == PHASE_F) {
+        excess = m_own;
+        m_new = rho_own;
+        phi_new = 1.0f;
+    } else if (ft == PHASE_F) {
+        excess = m_own - rho_own;
+        m_new = rho_own;
+        phi_new = 1.0f;
+    } else {
+        if (ph == PHASE_F) m_own = rho_own + m_own;
+        const float lo = (P.mark_epsilon > 0.0f) ? -P.mark_epsilon * rho_own : 0.0f;
+        const float hi = (1.0f + P.mark_epsilon) * rho_own;
+        m_new = fmin(fmax(m_own, lo), hi);
+        excess = m_own - m_new;
+        phi_new = fmin(fmax(0.0f, m_new / rho_own), 1.0f);
+    }
+}
+float m_ex = 0.0f;
+if (recv != 0u) m_ex = excess / (float)recv;
+else m_new = m_new + excess;
+CELL_SET(celltype_out, phase, ft);
+CELL_SET(celltype_out, mark, MARK_NONE);
+FIELD_WRITE(mass, n, m_new);
+FIELD_WRITE(fill_level, n, phi_new);
+FIELD_WRITE(excess_mass, n, m_ex);
+if (ft == PHASE_G) {
+    for (int a = 0; a < DIM; a++) FIELD_WRITE_C(u, n, a, 0.0f);
+}

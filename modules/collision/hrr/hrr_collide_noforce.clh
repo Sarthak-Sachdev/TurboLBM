@@ -1,0 +1,25 @@
+float rg_pt[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+for (int k = 0; k < Q; k++) {
+    const float d = f.pop[k] - f.feq[k];
+    rg_pt[0] = rg_pt[0] + (CX[k] * CX[k]) * d;
+    rg_pt[1] = rg_pt[1] + (CY[k] * CY[k]) * d;
+    rg_pt[2] = rg_pt[2] + (CZ[k] * CZ[k]) * d;
+    rg_pt[3] = rg_pt[3] + (CX[k] * CY[k]) * d;
+    rg_pt[4] = rg_pt[4] + (CX[k] * CZ[k]) * d;
+    rg_pt[5] = rg_pt[5] + (CY[k] * CZ[k]) * d;
+}
+const float rg_tau = 1.0f / f.omega;
+const float rg_sf[6] = {FIELD_READ_C(reg_s, n, 0), FIELD_READ_C(reg_s, n, 1), FIELD_READ_C(reg_s, n, 2), FIELD_READ_C(reg_s, n, 3), FIELD_READ_C(reg_s, n, 4), FIELD_READ_C(reg_s, n, 5)};
+float rg_a2[6];
+for (int m = 0; m < 6; m++) rg_a2[m] = P.reg_sigma * rg_pt[m] + (1.0f - P.reg_sigma) * (-0.6666667f * f.rho * rg_tau * rg_sf[m]);
+const float rg_u[3] = {f.u[0], f.u[1], f.u[2]};
+float rg_a3[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+if (Q == 19) turbolbm_reg_a3_d3q19(rg_a2, rg_u, rg_a3);
+else turbolbm_reg_a3_d2q9(rg_a2, rg_u, rg_a3);
+const float rg_relax = 1.0f - f.omega;
+for (int k = 0; k < Q; k++) {
+    float br = 0.0f;
+    br = br + turbolbm_reg_h2(CX[k], CY[k], CZ[k], rg_a2) * 4.5f;
+    br = (Q == 19) ? turbolbm_reg_third_d3q19(br, CX[k], CY[k], CZ[k], rg_a3) : turbolbm_reg_third_d2q9(br, CX[k], CY[k], CZ[k], rg_a3);
+    f.pop[k] = f.feq[k] + rg_relax * (W[k] * br);
+}

@@ -1,0 +1,1 @@
+h.omega = 1.0f / (3.0f * P.mobility + 0.5f);

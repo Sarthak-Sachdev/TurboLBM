@@ -1,0 +1,40 @@
+# A small particle case for turbolbm-run: uniform flow (0.03, 0), two tracers and two force-carrying particles, one-way coupling; the particles are read back from the checkpoint.
+
+[simulation]
+shape = [16, 12]
+lattice = "D2Q9"
+devices = "cpu"
+steps = 10
+health = false
+
+[simulation.collision]
+kind = "SRT"
+viscosity = 0.1
+
+[[simulation.modules]]
+kind = "Particles"
+name = "particles"
+kernel = "phi2"
+integrator = "euler"
+coupling = "one_way"
+capacity = 64
+
+[[init]]
+field = "u"
+expression = "0.03, 0"
+
+[[particles]]
+set = "particles"
+positions = [[2.5, 3.0, 0.0], [3.5, 8.0, 0.0]]
+kind = "tracer"
+
+[[particles]]
+set = "particles"
+positions = [[6.25, 5.5, 0.0], [9.75, 2.5, 0.0]]
+kind = "force"
+force = [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+si = false
+
+[checkpoint]
+path = "ckpt"
+every = 10

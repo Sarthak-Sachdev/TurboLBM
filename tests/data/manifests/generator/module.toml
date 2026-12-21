@@ -1,0 +1,20 @@
+[module]
+name      = "streaming.inplace"
+generator = "streaming.inplace"
+provides  = ["load:f", "store:f"]
+
+[[fragment]]
+stage  = "load"
+set    = "f"
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "store"
+set    = "f"
+reads  = ["f.pop"]
+
+[[pass]]
+name   = "wall_adjacent_tag"
+domain = "cells"
+reads  = ["celltype"]
+writes = ["celltype_out"]

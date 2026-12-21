@@ -1,0 +1,7 @@
+float acc = 0.0f;
+acc += FIELD_READ(s, nb_at(1, 0, 0));
+acc += FIELD_READ(s, nb_at(-1, 0, 0));
+acc += FIELD_READ(s, nb_at(2, 0, 0));
+acc += FIELD_READ(s, nb_at(0, -2, 0));
+acc += FIELD_READ(s, nb_at(0, 0, 1));
+FIELD_WRITE(b, n, acc * P.scale);

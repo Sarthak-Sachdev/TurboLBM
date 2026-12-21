@@ -1,0 +1,203 @@
+[module]
+name      = "phasefield.d3q19"
+provides  = ["moments:f", "velocity:f", "equilibrium:f", "collide:f", "phasefield"]
+
+[[param]]
+name    = "rho_light"
+type    = "f32"
+default = 1.0
+
+[[param]]
+name    = "rho_heavy"
+type    = "f32"
+default = 1.0
+
+[[param]]
+name    = "nu_light"
+type    = "f32"
+default = 0.1
+
+[[param]]
+name    = "nu_heavy"
+type    = "f32"
+default = 0.1
+
+[[param]]
+name    = "sigma"
+type    = "f32"
+default = 0.0
+
+[[param]]
+name    = "xi"
+type    = "f32"
+default = 4.0
+
+[[param]]
+name    = "mobility"
+type    = "f32"
+default = 0.02
+
+[[param]]
+name    = "gravity"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+
+[[population_set]]
+name      = "h"
+lattice   = "d3q19"
+element   = "f32"
+reference = 0.0
+
+[[population_set]]
+name      = "f"
+lattice   = "d3q19"
+element   = "f32"
+reference = 0.0
+
+[[field]]
+name        = "phi"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "read"
+halo_width  = 1
+halo_shape  = "faces+edges"
+persistence = "checkpointed"
+
+[[field]]
+name        = "p"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "derived"
+
+[[fragment]]
+stage  = "guard"
+set    = "h"
+file   = "../d2q9/pf_guard.clh"
+reads  = ["celltype"]
+writes = ["h.update"]
+
+[[fragment]]
+stage  = "moments"
+set    = "h"
+file   = "../d2q9/pf_phase_moments.clh"
+reads  = ["celltype", "nb", "phi"]
+writes = ["h.phi", "h.gx", "h.gy", "h.gz", "h.lap"]
+
+[[fragment]]
+stage  = "moments"
+set    = "f"
+file   = "../d2q9/pf_hydro_moments.clh"
+reads  = ["f.pop", "h.phi", "P.rho_light", "P.rho_heavy"]
+writes = ["f.p", "f.rho", "f.j"]
+
+[[fragment]]
+stage  = "force"
+set    = "f"
+file   = "../d2q9/pf_force.clh"
+when   = "!test_fault:pf_no_viscous_force"
+reads  = ["h.phi", "h.gx", "h.gy", "h.gz", "h.lap", "f.pop", "f.p", "f.j", "f.rho", "P.sigma", "P.xi", "P.gravity", "P.rho_light", "P.rho_heavy", "P.nu_light", "P.nu_heavy"]
+writes = ["F"]
+
+[[fragment]]
+stage  = "force"
+set    = "f"
+file   = "../d2q9/pf_force_no_mu.clh"
+when   = "test_fault:pf_no_viscous_force"
+reads  = ["h.phi", "h.gx", "h.gy", "h.gz", "h.lap", "f.p", "f.rho", "P.sigma", "P.xi", "P.gravity", "P.rho_light", "P.rho_heavy"]
+writes = ["F"]
+
+[[fragment]]
+stage  = "velocity"
+set    = "f"
+file   = "../d2q9/pf_velocity.clh"
+reads  = ["f.j", "f.rho", "F"]
+writes = ["f.u"]
+
+[[fragment]]
+stage  = "equilibrium"
+set    = "h"
+file   = "../d2q9/pf_phase_equilibrium.clh"
+reads  = ["h.phi", "f.u"]
+writes = ["h.feq"]
+
+[[fragment]]
+stage  = "equilibrium"
+set    = "f"
+file   = "../d2q9/pf_hydro_equilibrium.clh"
+reads  = ["f.p", "f.u"]
+writes = ["f.feq"]
+
+[[fragment]]
+stage    = "observe"
+set      = "f"
+file     = "../d2q9/pf_write.clh"
+flavours = ["writing", "moments-only"]
+reads    = ["f.rho", "f.p"]
+writes   = ["p"]
+
+[[fragment]]
+stage  = "relaxation"
+set    = "h"
+file   = "../d2q9/pf_phase_rate.clh"
+reads  = ["P.mobility"]
+writes = ["h.omega"]
+
+[[fragment]]
+stage  = "relaxation"
+set    = "f"
+file   = "../d2q9/pf_hydro_rate.clh"
+reads  = ["h.phi", "P.nu_light", "P.nu_heavy"]
+writes = ["f.omega"]
+
+[[fragment]]
+stage  = "collide"
+set    = "h"
+file   = "../d2q9/pf_phase_collide.clh"
+when   = "!test_fault:pf_no_phase_source"
+reads  = ["h.pop", "h.feq", "h.omega", "h.phi", "h.gx", "h.gy", "h.gz", "P.xi"]
+writes = ["h.pop"]
+
+[[fragment]]
+stage  = "collide"
+set    = "h"
+file   = "../d2q9/pf_phase_collide_no_source.clh"
+when   = "test_fault:pf_no_phase_source"
+reads  = ["h.pop", "h.feq", "h.omega"]
+writes = ["h.pop"]
+
+[[fragment]]
+stage  = "outgoing"
+set    = "h"
+file   = "../d2q9/pf_phase_rest_source.clh"
+when   = "test_fault:pf_rest_source"
+reads  = ["h.pop", "h.omega", "h.phi", "P.xi"]
+writes = ["h.pop"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "../d2q9/pf_hydro_collide.clh"
+reads  = ["f.pop", "f.feq", "f.omega", "f.rho", "F"]
+writes = ["f.pop"]
+
+[[pass]]
+name   = "pf_phi"
+domain = "cells(kind:fluid)"
+file   = "../d2q9/pf_phi.clh"
+reads  = ["h:incoming"]
+writes = ["phi"]
+phase  = ["step"]
+after  = ["fused"]
+
+[[uses]]
+field = "phi"
+where = "lattice(h)"
+by    = ["phasefield.d3q19/pf_phase_moments"]
+
+[[uses]]
+field = "celltype"
+where = "lattice(h)"
+by    = ["phasefield.d3q19/pf_phase_moments"]

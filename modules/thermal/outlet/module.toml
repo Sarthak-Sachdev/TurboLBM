@@ -1,0 +1,47 @@
+[module]
+name     = "thermal.outlet"
+requires = ["thermal", "boundary.pressure"]
+
+[[field]]
+name        = "thermal_outlet_T"
+element     = "f32"
+kind        = "sparse(1)"
+halo        = "none"
+persistence = "checkpointed"
+entries     = { class = "kind:fluid", near = "kind:pressure", stencil = "lattice(g)" }
+initial     = "T"
+
+[[fragment]]
+stage  = "incoming"
+set    = "g"
+file   = "outlet_incoming.clh"
+after  = ["thermal.d3q7/thermal_fixed", "thermal.d3q7/thermal_fixed_odd", "thermal.d2q5/thermal_fixed", "thermal.d2q5/thermal_fixed_odd"]
+before = ["thermal.d3q7/thermal_moving_adiabatic", "thermal.d2q5/thermal_moving_adiabatic"]
+reads  = ["celltype", "nb", "thermal_outlet_T", "outlet_u_prev", "P.T_ref", "g.pop"]
+writes = ["g.pop"]
+
+[[fragment]]
+stage    = "observe"
+set      = "g"
+file     = "outlet_observe.clh"
+flavours = ["lean", "writing"]
+when     = "!test_fault:thermal_outlet_moments_write"
+reads    = ["celltype", "nb", "g.T"]
+writes   = ["thermal_outlet_T"]
+
+[[fragment]]
+stage  = "observe"
+set    = "g"
+file   = "outlet_observe_fault.clh"
+when   = "test_fault:thermal_outlet_moments_write"
+reads  = ["celltype", "nb", "g.T"]
+writes = ["thermal_outlet_T"]
+
+[[uses]]
+field   = "outlet_u_prev"
+where   = "own"
+classes = ["kind:fluid"]
+
+[[uses]]
+field = "celltype"
+where = "lattice(g)"

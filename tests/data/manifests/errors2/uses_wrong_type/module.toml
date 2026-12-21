@@ -1,0 +1,6 @@
+[module]
+name = "bad.uses_wrong_type"
+generator = "streaming.inplace"
+
+[[uses]]
+field = 3  # @@

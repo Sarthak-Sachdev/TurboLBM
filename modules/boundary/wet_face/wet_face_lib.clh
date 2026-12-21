@@ -1,0 +1,83 @@
+static inline int turbolbm_wf_face(const int x, const int y, const int z, const int nx, const int ny, const int nz, const int faces, const int slip) {
+    for (int g = 0; g < 6; g++) {
+        const int code = (faces >> (2 * g)) & 3;
+        if (code == 0 || ((code == 3) ? 1 : 0) != slip) continue;
+        const int a = g / 2;
+        const int c = (a == 0) ? x : ((a == 1) ? y : z);
+        const int e = (a == 0) ? nx : ((a == 1) ? ny : nz);
+        if (c == ((g % 2 == 0) ? 0 : e - 1)) return g;
+    }
+    return -1;
+}
+
+static inline int turbolbm_wf_c(const int k, const int a) {
+    return (a == 0) ? CX[k] : ((a == 1) ? CY[k] : CZ[k]);
+}
+
+static inline float turbolbm_wf_feq(const int k, const float rho, const float ux, const float uy, const float uz) {
+    const float uu = ux * ux + uy * uy + uz * uz;
+    const float C = -3.0f * uu;
+    const float D0 = rho - 1.0f;
+    const float B = 3.0f * (CX[k] * ux + CY[k] * uy + CZ[k] * uz);
+    const float A = W[k] * rho;
+    return A * (0.5f * (B * B + C) + B) + W[k] * D0;
+}
+
+static inline float turbolbm_wf_neq(const int k, const float pv[6]) {
+    const float cs2 = 0.33333334f;
+    const float cx = (float)CX[k], cy = (float)CY[k], cz = (float)CZ[k];
+    const float qpi = (cx * cx - cs2) * pv[0] + (cy * cy - cs2) * pv[1] + (cz * cz - cs2) * pv[2] + 2.0f * (cx * cy * pv[3] + cx * cz * pv[4] + cy * cz * pv[5]);
+    return (W[k] * 4.5f) * qpi;
+}
+
+static inline void turbolbm_wf_rebuild(float* pop, const int kind, const int s, const int g, const float ux, const float uy, const float uz, const float rho_b) {
+    if (s >= 0) {
+        const int as = s / 2;
+        const int ss = (s % 2 == 0) ? -1 : 1;
+        const int a1 = (as + 1) % 3, a2 = (as + 2) % 3;
+        for (int i = 0; i < Q; i++) {
+            if (turbolbm_wf_c(i, as) * ss >= 0) continue;
+            for (int m = 0; m < Q; m++)
+                if (turbolbm_wf_c(m, as) == -turbolbm_wf_c(i, as) && turbolbm_wf_c(m, a1) == turbolbm_wf_c(i, a1) && turbolbm_wf_c(m, a2) == turbolbm_wf_c(i, a2)) pop[i] = pop[m];
+        }
+    }
+    if (kind == 3 || g < 0) return;
+    const int ag = g / 2;
+    const int sg = (g % 2 == 0) ? -1 : 1;
+    float u[3] = {ux, uy, uz};
+    if (s >= 0) u[s / 2] = 0.0f;
+    float pp = 0.0f, p0 = 0.0f;
+    for (int i = 0; i < Q; i++) {
+        const int cn = turbolbm_wf_c(i, ag) * sg;
+        if (cn > 0) pp = pp + pop[i];
+        else if (cn == 0) p0 = p0 + pop[i];
+    }
+    float rho;
+    if (kind == 1) {
+        const float un = u[ag] * (float)sg;
+        rho = 1.0f + (2.0f * pp + p0 - un) / (1.0f + un);
+    } else {
+        rho = rho_b;
+        const float un = (2.0f * pp + p0 - (rho_b - 1.0f)) / rho_b;
+        u[0] = 0.0f;
+        u[1] = 0.0f;
+        u[2] = 0.0f;
+        u[ag] = un * (float)sg;
+    }
+    float e[Q];
+    float pv[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    for (int i = 0; i < Q; i++) {
+        e[i] = turbolbm_wf_feq(i, rho, u[0], u[1], u[2]);
+        const int cn = turbolbm_wf_c(i, ag) * sg;
+        if (cn < 0) continue;
+        const float d = (cn > 0) ? 2.0f * (pop[i] - e[i]) : pop[i] - e[i];
+        const float cx = (float)CX[i], cy = (float)CY[i], cz = (float)CZ[i];
+        pv[0] = pv[0] + cx * cx * d;
+        pv[1] = pv[1] + cy * cy * d;
+        pv[2] = pv[2] + cz * cz * d;
+        pv[3] = pv[3] + cx * cy * d;
+        pv[4] = pv[4] + cx * cz * d;
+        pv[5] = pv[5] + cy * cz * d;
+    }
+    for (int i = 0; i < Q; i++) pop[i] = e[i] + turbolbm_wf_neq(i, pv);
+}

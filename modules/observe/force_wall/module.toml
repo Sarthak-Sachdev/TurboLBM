@@ -1,0 +1,12 @@
+[module]
+name      = "observe.force_wall"
+requires  = ["observe.force"]
+conflicts = ["body.moving"]
+
+[[field]]
+name        = "force_cells"
+element     = "u32"
+kind        = "sparse"
+halo        = "none"
+persistence = "scratch"
+entries     = { class = "kind:fluid", near = "kind:wall | kind:moving_wall", stencil = "lattice(f)" }

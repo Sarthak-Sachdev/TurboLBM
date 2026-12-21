@@ -1,0 +1,34 @@
+[module]
+name = "m51b.mark"
+
+[[celltype]]
+name = "phase"
+width = 2
+values = ["none", "F", "I", "G"]
+
+[[celltype]]
+name = "mark"
+width = 2
+values = ["none", "up", "down", "new"]
+
+[[fragment]]
+stage = "outgoing"
+set = "f"
+file = "mark.clh"
+reads = ["celltype:phase", "celltype:kind", "celltype:wall_adjacent", "nb"]
+writes = ["celltype_out:mark"]
+
+[[uses]]
+field = "celltype"
+part = "phase"
+where = "lattice(f)"
+
+[[uses]]
+field = "celltype"
+part = "kind"
+where = "lattice(f)"
+
+[[uses]]
+field = "celltype"
+part = "wall_adjacent"
+where = "lattice(f)"

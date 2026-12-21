@@ -1,0 +1,5 @@
+float hin[h_Q];
+h_LOAD_IN(n, parity_h, hin);
+float s = hin[0];
+for (int k = 1; k < h_Q; k++) s = s + hin[k];
+FIELD_WRITE(phi, n, s);

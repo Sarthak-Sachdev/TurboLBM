@@ -1,0 +1,128 @@
+[module]
+name     = "all.tables"
+requires = ["lattice:f", "velocity:f"]
+conflicts = ["other.thing"]
+provides = ["collide:f", "force:f"]
+
+[[param]]
+name    = "omega"
+type    = "f32"
+default = 1.5
+range   = [0.0, 2.0]
+doc     = "relaxation rate"
+
+[[param]]
+name    = "g"
+type    = "vec3"
+default = [0.0, 0.0, -0.5]
+doc     = "body acceleration"
+
+[[param]]
+name    = "table"
+type    = "f32[4]"
+default = [1.0, 2.0, 3.0, 4.0]
+
+[[param]]
+name    = "n_iter"
+type    = "i32"
+default = 3
+range   = [1.0, 10.0]
+
+[[field]]
+name         = "rho"
+element      = "f32"
+kind         = "scalar"
+mirror       = "mirrored"
+halo         = "read"
+halo_width   = 2
+halo_shape   = "faces+edges"
+persistence  = "derived"
+classes      = { fluid = "output", wall = "unused", boundary = "input" }
+si_exponents = [-3, 0, 1, 0]
+output       = true
+
+[[field]]
+name    = "u"
+element = "f16s"
+kind    = "vector(3)"
+
+[[field]]
+name    = "pop_f"
+element = "f32"
+kind    = "ddf(d3q19)"
+halo    = "ddf"
+
+[[field]]
+name    = "bid"
+element = "u16"
+kind    = "scalar"
+
+# A [[field]] of kind lagrangian is refused; the set "markers" is declared by [[lagrangian]] below.
+# The field "xm" that stood here (element f64, kind "lagrangian(markers)", halo "sum", halo_shape "full",
+# persistence "scratch") was removed. These comment lines keep the line numbers of the tables below, which
+# the tests of test_manifest.cpp and test_manifest_rulings.cpp pin.
+#
+#
+#
+
+[[population_set]]
+name      = "f"
+lattice   = "d3q19"
+element   = "f16s"
+reference = 1.0
+
+[[celltype]]
+name   = "kind"
+width  = 3
+values = ["fluid", "wall", "moving_wall"]
+
+[[fragment]]
+stage   = "collide"
+set     = "f"
+file    = "frag.clh"
+after   = ["other/first", "othermod"]
+before  = ["last.mod"]
+when    = "!force:f"
+flavours = ["writing"]
+reads   = ["f.pop", "P.omega", "nb[rho]"]
+writes  = ["f.pop"]
+
+[[fragment]]
+stage = "force"
+file  = "force.clh"
+writes = ["F"]
+
+[[uses]]
+field   = "rho"
+part    = "x"
+where   = "faces"
+classes = ["fluid", "boundary"]
+
+[[uses]]
+field = "u"
+where = [[1, 0, 0], [-1, 0, 0], [0, 0, 2]]
+
+[[pass]]
+name   = "tag"
+domain = "particles(markers)"
+file   = "pass.clh"
+after  = ["other/pass"]
+before = ["late"]
+reads  = ["celltype", "rho:x"]
+writes = ["celltype_out"]
+order_independent = true
+
+[[lagrangian]]
+name = "markers"
+attributes = [{ name = "x", type = "f32", components = 3 }, { name = "id", type = "u32" }]
+ghost_attributes = ["x"]
+ghost_reach = 2
+capacity = "P.n_iter"
+overflow = "stop"
+persistence = "checkpointed"
+
+[[state]]
+name = "save_markers"
+
+[[state]]
+name = "save_rng"

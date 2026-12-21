@@ -1,0 +1,11 @@
+float delta[Q];
+for (int l = 0; l < Q; l++) {
+    delta[l] = f.pop[l] - f.feq[l];
+}
+for (int k = 0; k < Q; k++) {
+    float s = 0.0f;
+    for (int l = 0; l < Q; l++) {
+        s = s + P.mrt_q[k * Q + l] * delta[l];
+    }
+    f.pop[k] = f.pop[k] - s;
+}

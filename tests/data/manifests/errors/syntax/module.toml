@@ -1,0 +1,3 @@
+[module]
+name = "bad.syntax"
+provides = = ["a"]  # @@

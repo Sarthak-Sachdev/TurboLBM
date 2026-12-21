@@ -1,0 +1,18 @@
+[module]
+name     = "boundary.equilibrium"
+requires = ["boundary.wall", "velocity:f"]
+
+[[fragment]]
+stage  = "moments"
+set    = "f"
+file   = "equilibrium_moments.clh"
+after  = ["lattice.d2q9", "lattice.d3q15", "lattice.d3q19", "lattice.d3q27"]
+reads  = ["celltype", "rho", "u"]
+writes = ["f.rho", "f.u", "f.prescribed"]
+
+[[fragment]]
+stage  = "outgoing"
+set    = "f"
+file   = "equilibrium_outgoing.clh"
+reads  = ["celltype", "f.feq"]
+writes = ["f.pop"]

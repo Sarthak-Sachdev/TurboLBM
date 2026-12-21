@@ -1,0 +1,9 @@
+[module]
+name = "bad.default_out_of_range"
+generator = "streaming.inplace"
+
+[[param]]
+name = "omega"
+type = "f32"
+range = [0.0, 2.0]
+default = 2.5  # @@

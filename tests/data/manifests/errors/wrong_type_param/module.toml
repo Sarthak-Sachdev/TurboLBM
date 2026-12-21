@@ -1,0 +1,8 @@
+[module]
+name = "bad.wrong_type_param"
+generator = "streaming.inplace"
+
+[[param]]
+name = "omega"
+type = "f32"
+default = "one"  # @@

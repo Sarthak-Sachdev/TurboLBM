@@ -1,0 +1,8 @@
+[module]
+name = "bad.unknown_lattice_set_element"
+generator = "streaming.inplace"
+
+[[population_set]]
+name = "f"
+lattice = "d3q19"
+element = "f8"  # @@

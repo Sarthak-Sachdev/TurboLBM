@@ -1,0 +1,20 @@
+float prj_d[Q];
+for (int k = 0; k < Q; k++) prj_d[k] = f.pop[k] - f.feq[k];
+float prj_r = prj_d[0];
+for (int k = 1; k < Q; k++) prj_r = prj_r + prj_d[k];
+float prj_s = f.pop[0];
+for (int k = 1; k < Q; k++) prj_s = prj_s + f.pop[k];
+prj_r = prj_r - (prj_s - ((prj_s + 1.5f) - 1.5f));
+float prj_j0 = 0.0f, prj_j1 = 0.0f, prj_j2 = 0.0f;
+for (int k = 0; k < Q; k++) {
+    prj_j0 = prj_j0 + CX[k] * prj_d[k];
+    prj_j1 = prj_j1 + CY[k] * prj_d[k];
+    prj_j2 = prj_j2 + CZ[k] * prj_d[k];
+}
+for (int k = 0; k < Q; k++) {
+    const float prj_c = CX[k] * prj_j0 + CY[k] * prj_j1 + CZ[k] * prj_j2;
+    prj_d[k] = prj_d[k] - W[k] * (prj_r + 3.0f * prj_c);
+}
+for (int k = 0; k < Q; k++) {
+    f.pop[k] = f.pop[k] - f.omega * prj_d[k];
+}

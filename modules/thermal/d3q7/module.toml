@@ -1,0 +1,172 @@
+[module]
+name     = "thermal.d3q7"
+requires = ["velocity:f"]
+provides = ["thermal", "force:f"]
+
+[[param]]
+name             = "tau_T"
+type             = "f32"
+range            = [0.5, 1.0e30]
+range_open       = true
+warn_range       = [0.51, 2.0]
+warn_requirement = "EXT-18"
+
+[[param]]
+name    = "beta"
+type    = "f32"
+default = 0.0
+
+[[param]]
+name    = "gravity"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+
+[[param]]
+name    = "T0"
+type    = "f32"
+default = 1.0
+
+[[param]]
+name    = "T_ref"
+type    = "f32"
+default = 1.0
+
+[[param]]
+name    = "body1_T_w"
+type    = "f32"
+default = 0.0
+
+[[param]]
+name    = "body2_T_w"
+type    = "f32"
+default = 0.0
+
+[[param]]
+name    = "body3_T_w"
+type    = "f32"
+default = 0.0
+
+[[population_set]]
+name      = "g"
+lattice   = "d3q7"
+element   = "f32"
+reference = "P.T_ref"
+
+[[field]]
+name         = "T"
+element      = "f32"
+kind         = "scalar"
+mirror       = "mirrored"
+halo         = "read"
+persistence  = "derived"
+si_exponents = [0, 0, 0, 1]
+classes      = { "(kind:wall | kind:moving_wall) & thermal_kind:fixed" = "input", "kind:equilibrium" = "input", "kind:fluid" = "output" }
+
+[[celltype]]
+name   = "thermal_kind"
+width  = 2
+values = ["adiabatic", "fixed", "conjugate", "unused"]
+
+[[fragment]]
+stage  = "guard"
+set    = "g"
+file   = "thermal_guard.clh"
+reads  = ["celltype"]
+writes = ["g.update"]
+
+[[fragment]]
+stage  = "incoming"
+set    = "g"
+file   = "thermal_fixed.clh"
+when   = "!test_fault:thermal_odd_wall_term"
+reads  = ["celltype", "nb", "T", "g.pop", "P.T_ref"]
+writes = ["g.pop"]
+
+[[fragment]]
+stage  = "incoming"
+set    = "g"
+file   = "thermal_fixed_odd.clh"
+when   = "test_fault:thermal_odd_wall_term"
+reads  = ["celltype", "nb", "T", "u", "g.pop", "P.T_ref"]
+writes = ["g.pop"]
+
+[[fragment]]
+stage  = "incoming"
+set    = "g"
+file   = "thermal_moving_adiabatic.clh"
+after  = ["thermal.d3q7/thermal_fixed", "thermal.d3q7/thermal_fixed_odd"]
+when   = "!test_fault:thermal_plain_moving_adiabatic"
+reads  = ["celltype", "nb", "u", "g.pop", "P.T_ref"]
+writes = ["g.pop"]
+
+[[fragment]]
+stage  = "moments"
+set    = "g"
+file   = "thermal_moments.clh"
+reads  = ["g.pop", "P.T_ref"]
+writes = ["g.T"]
+
+[[fragment]]
+stage  = "moments"
+set    = "g"
+file   = "thermal_inlet.clh"
+after  = ["thermal.d3q7/thermal_moments"]
+reads  = ["celltype", "T", "g.T"]
+writes = ["g.T"]
+
+[[fragment]]
+stage  = "force"
+file   = "thermal_buoyancy.clh"
+after  = ["force.uniform", "force.static", "particles.two_way/spread_force"]
+reads  = ["g.T", "P.beta", "P.T0", "P.gravity"]
+writes = ["F"]
+
+[[fragment]]
+stage  = "equilibrium"
+set    = "g"
+file   = "thermal_equilibrium.clh"
+reads  = ["g.T", "f.u", "P.T_ref"]
+writes = ["g.feq"]
+
+[[fragment]]
+stage    = "observe"
+set      = "g"
+file     = "thermal_write.clh"
+flavours = ["writing", "moments-only"]
+reads    = ["celltype", "g.T"]
+writes   = ["T"]
+
+[[fragment]]
+stage  = "relaxation"
+set    = "g"
+file   = "thermal_rate.clh"
+reads  = ["P.tau_T"]
+writes = ["g.omega"]
+
+[[fragment]]
+stage  = "collide"
+set    = "g"
+file   = "thermal_collide.clh"
+reads  = ["g.pop", "g.feq", "g.omega"]
+writes = ["g.pop"]
+
+[[fragment]]
+stage  = "outgoing"
+set    = "g"
+file   = "thermal_outgoing.clh"
+reads  = ["celltype", "g.feq"]
+writes = ["g.pop"]
+
+[[uses]]
+field   = "celltype"
+where   = "lattice(g)"
+
+[[uses]]
+field   = "T"
+where   = "lattice(g)"
+classes = ["(kind:wall | kind:moving_wall) & thermal_kind:fixed"]
+
+[[uses]]
+field   = "u"
+where   = "lattice(g)"
+classes = ["kind:moving_wall"]

@@ -1,0 +1,15 @@
+float s = f.pop[0];
+for (int k = 1; k < Q; k++) s = s + f.pop[k];
+f.p = s;
+float jx = 0.0f;
+float jy = 0.0f;
+float jz = 0.0f;
+for (int k = 1; k < Q; k++) {
+    jx = jx + (float)CX[k] * f.pop[k];
+    jy = jy + (float)CY[k] * f.pop[k];
+    jz = jz + (float)CZ[k] * f.pop[k];
+}
+f.j[0] = jx;
+f.j[1] = jy;
+f.j[2] = jz;
+f.rho = P.rho_light + h.phi * (P.rho_heavy - P.rho_light);

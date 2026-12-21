@@ -1,0 +1,4 @@
+for (int k = 0; k < h_Q; k++) {
+    const float cu = h_CX[k] * f.u[0] + h_CY[k] * f.u[1];
+    h.feq[k] = h_W[k] * (h.C - P.C_ref) + h_W[k] * h.C * cu * 3.0f;
+}

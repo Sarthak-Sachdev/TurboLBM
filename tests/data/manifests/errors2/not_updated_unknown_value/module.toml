@@ -1,0 +1,9 @@
+[module]
+name = "bad.not_updated_unknown_value"
+generator = "streaming.inplace"
+
+[[celltype]]
+name = "kind"
+width = 2
+values = ["fluid", "wall"]
+not_updated = ["ghost"]  # @@

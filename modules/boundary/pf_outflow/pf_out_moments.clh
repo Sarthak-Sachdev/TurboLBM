@@ -1,0 +1,22 @@
+if (CELL_HAS(celltype, pf_outflow)) {
+    const int ax = P.pf_outflow_face / 2;
+    const int sg = (P.pf_outflow_face % 2 == 1) ? 1 : -1;
+    float sx = 0.0f;
+    float sy = 0.0f;
+    float sz = 0.0f;
+    float sl = 0.0f;
+    for (int k = 1; k < h_Q; k++) {
+        const index_t y = nb[k];
+        const int ck = (ax == 0) ? h_CX[k] : (ax == 1) ? h_CY[k] : h_CZ[k];
+        const float pk = (ck * sg > 0 || h_is_wall_like(FIELD_READ(celltype, y))) ? h.phi : FIELD_READ(phi, y);
+        const float wp = h_W[k] * pk;
+        sx = sx + (float)h_CX[k] * wp;
+        sy = sy + (float)h_CY[k] * wp;
+        sz = sz + (float)h_CZ[k] * wp;
+        sl = sl + h_W[k] * (pk - h.phi);
+    }
+    h.gx = 3.0f * sx;
+    h.gy = 3.0f * sy;
+    h.gz = 3.0f * sz;
+    h.lap = 6.0f * sl;
+}

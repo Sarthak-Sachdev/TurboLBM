@@ -1,0 +1,13 @@
+[module]
+name      = "streaming.stub_pull"
+generator = "streaming.stub_pull"
+
+[[fragment]]
+stage  = "load"
+set    = "f"
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "store"
+set    = "f"
+reads  = ["f.pop"]

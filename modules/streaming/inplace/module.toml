@@ -1,0 +1,44 @@
+[module]
+name      = "streaming.inplace"
+generator = "streaming.inplace"
+provides  = ["load:f", "store:f"]
+
+[[celltype]]
+name   = "wall_adjacent"
+width  = 1
+values = ["clear", "set"]
+
+[[fragment]]
+stage  = "load"
+set    = "f"
+reads  = []
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "store"
+set    = "f"
+reads  = ["f.pop"]
+writes = []
+
+[[pass]]
+name   = "wall_adjacent_tag"
+domain = "cells"
+reads  = ["celltype"]
+writes = ["celltype:wall_adjacent"]
+phase  = ["finalise", "geometry"]
+
+[[pass]]
+name   = "prepare"
+domain = "cells"
+when   = "force:f"
+before = ["init", "fused"]
+reads  = ["celltype", "rho", "u"]
+writes = ["u"]
+phase  = ["finalise"]
+
+[[pass]]
+name   = "init"
+domain = "cells"
+reads  = ["celltype", "rho", "u"]
+writes = ["f"]
+phase  = ["finalise"]

@@ -1,0 +1,8 @@
+[module]
+name = "bad.when_double_bang"
+generator = "streaming.inplace"
+
+[[fragment]]
+stage = "collide"
+set = "f"
+when = "!!force:f"  # @@

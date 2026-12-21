@@ -1,0 +1,9 @@
+[module]
+name      = "access.kinds"
+generator = "streaming.inplace"
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+reads  = ["f.pop", "F", "P.omega", "nb[rho]", "nb", "celltype", "celltype_out", "rho", "u:x"]
+writes = ["f.omega", "F", "bid:payload"]

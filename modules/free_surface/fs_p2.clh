@@ -1,0 +1,13 @@
+const uint ph = CELL_GROUP(celltype, phase);
+const uint mk = CELL_GROUP(celltype, mark);
+const bool cand = (ph == PHASE_I && mk == MARK_DOWN) || (ph == PHASE_G && mk == MARK_NONE);
+bool up = false;
+if (cand) {
+    for (int k = 1; k < Q; k++) {
+        const index_t y = nb_at(CX[k], CY[k], CZ[k]);
+        up = up || CELL_GROUP_AT(celltype, y, mark) == MARK_UP;
+    }
+}
+if (cand && up) {
+    CELL_SET(celltype_out, mark, (ph == PHASE_I) ? MARK_NONE : MARK_NEW);
+}

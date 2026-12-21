@@ -1,0 +1,13 @@
+[module]
+name = "bad.dup_celltype"
+generator = "streaming.inplace"
+
+[[celltype]]
+name = "kind"
+width = 1
+values = ["a"]
+
+[[celltype]]  # @@
+name = "kind"
+width = 1
+values = ["a"]

@@ -1,0 +1,16 @@
+float delta[Q];
+float force_i[Q];
+const float uF = f.u[0] * F[0] + f.u[1] * F[1] + f.u[2] * F[2];
+for (int l = 0; l < Q; l++) {
+    const float cu = CX[l] * f.u[0] + CY[l] * f.u[1] + CZ[l] * f.u[2];
+    const float cF = CX[l] * F[0] + CY[l] * F[1] + CZ[l] * F[2];
+    force_i[l] = W[l] * (3.0f * (cF - uF) + 9.0f * cu * cF);
+    delta[l] = f.pop[l] - f.feq[l] + 0.5f * force_i[l];
+}
+for (int k = 0; k < Q; k++) {
+    float s = 0.0f;
+    for (int l = 0; l < Q; l++) {
+        s = s + P.mrt_q[k * Q + l] * delta[l];
+    }
+    f.pop[k] = (float)(((double)f.pop[k] - (double)s) + (double)force_i[k]);
+}

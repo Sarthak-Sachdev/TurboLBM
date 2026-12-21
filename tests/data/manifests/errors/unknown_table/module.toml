@@ -1,0 +1,6 @@
+[module]
+name = "bad.unknown_table"
+generator = "streaming.inplace"
+
+[[bogus]]  # @@
+name = "x"

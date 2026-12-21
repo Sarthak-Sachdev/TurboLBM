@@ -1,0 +1,20 @@
+if (CELL_GROUP(celltype, phase) == PHASE_I) {
+    bool has_gas = false;
+    bool has_fluid = false;
+    bool has_presc = false;
+    for (int k = 1; k < Q; k++) {
+        const uint ph = CELL_GROUP_AT(celltype, nb[k], phase);
+        const uint kd = CELL_GROUP_AT(celltype, nb[k], kind);
+        has_gas = has_gas || ph == PHASE_G;
+        has_fluid = has_fluid || ph == PHASE_F;
+        has_presc = has_presc || kd == KIND_EQUILIBRIUM;
+    }
+    has_fluid = has_fluid || has_presc;
+    const float mk = FIELD_READ(mass, n);
+    const float rk = f.rho;
+    if (mk > (1.0f + P.mark_epsilon) * rk || !has_gas) {
+        CELL_SET(celltype_out, mark, MARK_UP);
+    } else if (!has_presc && (mk < -P.mark_epsilon * rk || !has_fluid)) {
+        CELL_SET(celltype_out, mark, MARK_DOWN);
+    }
+}

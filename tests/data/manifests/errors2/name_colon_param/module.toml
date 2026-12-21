@@ -1,0 +1,7 @@
+[module]
+name = "bad.name_colon_param"
+generator = "streaming.inplace"
+
+[[param]]
+name = "a:b"  # @@
+type = "f32"

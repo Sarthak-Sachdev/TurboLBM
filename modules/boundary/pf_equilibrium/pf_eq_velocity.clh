@@ -1,0 +1,5 @@
+if (CELL_KIND(celltype) == KIND_EQUILIBRIUM) {
+    f.u[0] = FIELD_READ_C(u, n, 0);
+    f.u[1] = FIELD_READ_C(u, n, 1);
+    f.u[2] = (DIM == 3) ? FIELD_READ_C(u, n, 2) : 0.0f;
+}

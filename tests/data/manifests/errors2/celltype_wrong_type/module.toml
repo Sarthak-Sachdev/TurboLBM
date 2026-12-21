@@ -1,0 +1,8 @@
+[module]
+name = "bad.celltype_wrong_type"
+generator = "streaming.inplace"
+
+[[celltype]]
+name = "kind"
+width = "three"  # @@
+values = ["a"]

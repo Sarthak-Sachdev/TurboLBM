@@ -1,0 +1,15 @@
+[module]
+name     = "force.uniform"
+provides = ["force:f"]
+
+[[param]]
+name    = "body_force"
+type    = "vec3"
+default = [0.0, 0.0, 0.0]
+force   = true
+
+[[fragment]]
+stage  = "force"
+file   = "uniform_force.clh"
+reads  = ["P.body_force"]
+writes = ["F"]

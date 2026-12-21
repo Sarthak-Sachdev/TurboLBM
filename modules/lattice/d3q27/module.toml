@@ -1,0 +1,39 @@
+[module]
+name     = "lattice.d3q27"
+provides = ["moments:f", "velocity:f", "equilibrium:f"]
+
+[[population_set]]
+name      = "f"
+lattice   = "d3q27"
+element   = "f32"
+reference = 1.0
+
+[[fragment]]
+stage  = "moments"
+set    = "f"
+file   = "moments.clh"
+reads  = ["f.pop"]
+writes = ["f.rho", "f.j"]
+
+[[fragment]]
+stage  = "velocity"
+set    = "f"
+file   = "velocity.clh"
+when   = "force:f"
+reads  = ["f.j", "f.rho", "F", "f.prescribed"]
+writes = ["f.u"]
+
+[[fragment]]
+stage  = "velocity"
+set    = "f"
+file   = "velocity_noforce.clh"
+when   = "!force:f"
+reads  = ["f.j", "f.rho", "f.prescribed"]
+writes = ["f.u"]
+
+[[fragment]]
+stage  = "equilibrium"
+set    = "f"
+file   = "equilibrium.clh"
+reads  = ["f.rho", "f.u"]
+writes = ["f.feq"]

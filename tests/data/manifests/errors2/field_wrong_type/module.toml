@@ -1,0 +1,8 @@
+[module]
+name = "bad.field_wrong_type"
+generator = "streaming.inplace"
+
+[[field]]
+name = "rho"
+element = 3  # @@
+kind = "scalar"

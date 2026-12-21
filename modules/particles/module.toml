@@ -1,0 +1,63 @@
+[module]
+name = "particles"
+
+[[lagrangian]]
+name             = "particles"
+attributes       = [
+  { name = "index", type = "i32", components = 3 },
+  { name = "offset", type = "f32", components = 3 },
+  { name = "id", type = "u64" },
+  { name = "active", type = "u8" },
+  { name = "kind", type = "u8" },
+  { name = "force", type = "f32", components = 3 },
+  { name = "u_prev", type = "f32", components = 3 },
+  { name = "u_prev_valid", type = "u8" },
+]
+ghost_attributes = ["id", "index", "offset", "force"]
+ghost_reach      = 2
+capacity         = "P.capacity"
+overflow         = "stop"
+persistence      = "checkpointed"
+
+[[param]]
+name    = "kernel"
+type    = "i32"
+default = 0
+range   = [0.0, 3.0]
+
+[[param]]
+name    = "integrator"
+type    = "i32"
+default = 0
+range   = [0.0, 1.0]
+
+[[param]]
+name    = "capacity"
+type    = "i32"
+default = 0
+range   = [0.0, 2147483647.0]
+
+[[param]]
+name    = "spreading"
+type    = "i32"
+default = 0
+range   = [0.0, 1.0]
+
+[[uses]]
+field = "u"
+where = "box(-2,2)"
+by    = ["particle_step"]
+
+[[uses]]
+field = "celltype"
+where = "box(-2,2)"
+by    = ["particle_step"]
+
+[[pass]]
+name      = "particle_step"
+domain    = "particles(particles)"
+generator = "particles"
+reads     = ["u", "celltype"]
+writes    = ["particles:index", "particles:offset", "particles:active", "particles:u_prev", "particles:u_prev_valid"]
+phase     = ["step"]
+after     = ["fused"]

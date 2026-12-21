@@ -1,0 +1,13 @@
+[module]
+name = "bad.dup_field"
+generator = "streaming.inplace"
+
+[[field]]
+name = "rho"
+element = "f32"
+kind = "scalar"
+
+[[field]]  # @@
+name = "rho"
+element = "f32"
+kind = "scalar"

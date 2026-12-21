@@ -1,0 +1,1332 @@
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block0 celltype	12dd971da04d040d
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block0 f	be59e5bc3696c775
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block0 rho	0492ab6e70fc29b5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block0 u	802205033e812ac3
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block1 celltype	66c39ea221e9a527
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block1 f	309a2fd160a90b61
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block1 rho	9492ca631191d2a8
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x1x1	block1 u	bf47be471b597a81
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block0 celltype	fd6bb1fdf1813845
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block0 f	0b73a4d01bb64359
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block0 rho	1c732e82f205b765
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block0 u	140c9ccc7d172916
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block1 celltype	6791e62214315ed5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block1 f	2972c1a4732d7599
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block1 rho	0aa846e953595c85
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block1 u	de95be01d31225e5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block2 celltype	17a5b4e921a5b94d
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block2 f	34ce691a8690c465
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block2 rho	c20a69218f971035
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block2 u	c16d109d67771e44
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block3 celltype	1513db82f5c175c7
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block3 f	d42eb1e2f81c24b7
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block3 rho	9b9c8ea50e9fac68
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x1	block3 u	820e0f3d2bc616f9
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block0 celltype	aa2620495a527185
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block0 f	a4b89535fe7e2654
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block0 rho	3465fd5f0a65e9e5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block0 u	faa6cc6cb2b65aa5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block1 celltype	d449a7d9ce95c5b5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block1 f	25f2fd72e3f6d0b8
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block1 rho	c7e87ad873963045
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block1 u	f9afd61d29a25bed
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block2 celltype	e711179105941c1d
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block2 f	efa080762c74c17e
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block2 rho	f735b50570346dd5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block2 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block2 u	592fbb4dc6265eb7
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block3 celltype	9772199ffa8bb8cf
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block3 f	db0d5a5558913046
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block3 rho	c5c2cc1f0d824ef8
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block3 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block3 u	7f54a425c9d646fa
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block4 celltype	26dfcaf1ebf42665
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block4 f	c8e9b745ae211a9e
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block4 rho	51803c7d9356b5a5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block4 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block4 u	27b510f38e07dfd2
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block5 celltype	15af65d12de29b05
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block5 f	85e4aa0e5850c9a2
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block5 rho	5d67ce18d6579ce5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block5 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block5 u	755d43dd40aa05ed
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block6 celltype	1a5c0ed5abab0bf5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block6 f	10e3fac33bbd0b99
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block6 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block6 rho	8cb6e85c2c5996c5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block6 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block6 u	2cf47e384b99639e
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block7 celltype	7564c3b3d8f4b67d
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block7 f	8b4fae0362d41ab6
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block7 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block7 rho	44d865fc52872295
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block7 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 2x2x2	block7 u	7602b4f49f408daa
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block0 celltype	3b84d7fe55b54085
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block0 f	c97fa6b0146c194f
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block0 rho	adcd9e6f0d46c7e5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block0 u	4ad586bfd769fd2a
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block1 celltype	3b84d7fe55b54085
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block1 f	ce7d6867557695ce
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block1 rho	adcd9e6f0d46c7e5
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block1 u	6cfeeb8e71f41b61
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block2 celltype	a0524f8aeb873b15
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block2 f	923afa8dcdeb5d2f
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block2 rho	1d7dbef00705bb05
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block2 u	27465fb6b3d7a48d
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block3 celltype	4c3dd3cc19f603dd
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block3 f	792af23d6d9d31f3
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block3 rho	aa9a39837dfad555
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block3 u	294b850d53a65170
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block4 celltype	4c3dd3cc19f603dd
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block4 f	0b7ae47bb9269931
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block4 rho	aa9a39837dfad555
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block4 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block4 u	0619c981d39f1c45
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block5 celltype	b9f3d89d1350db77
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block5 f	56d230bc819617f7
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block5 rho	6eb9aeb96d368cc8
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block5 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_periodic 3x2x1	block5 u	7afef16437392d19
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block0 celltype	ab93f585dd513c60
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block0 f	71b30a720e763a47
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block0 rho	6130a561bcd2e84d
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block0 u	40dfb1782b3ebcac
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block1 celltype	3b1506658b7a725c
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block1 f	8c54dcd2e49b4490
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block1 rho	3e8cbc00b09fa48c
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x1x1	block1 u	0c9b61a303edff07
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block0 celltype	1656465d7dfe8a6a
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block0 f	af037e1a7a73b4b5
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block0 rho	0371f889214ee357
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block0 u	1b13f1b09f58ae39
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block1 celltype	88dc255dab86f90a
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block1 f	e9bc14d40cfaa796
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block1 rho	af2facdbf822075b
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block1 u	19ba11d4204543e3
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block2 celltype	b7d8c74897e7747a
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block2 f	cb347c8d97fa7bcd
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block2 rho	4239426ea3f3594d
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block2 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block2 u	ae6b99179eaffc70
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block3 celltype	34414d987a9346e0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block3 f	a3756aaf0aa17129
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block3 rho	dd9940ee61998d1c
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block3 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block3 u	88046a5973fc8c75
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block4 celltype	2ed2b2d9e333c738
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block4 f	9d4e06b9e47e232c
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block4 rho	e2fd51b044dbf35b
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block4 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block4 u	b291f346fca32c07
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block5 celltype	0e1efec9a2727556
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block5 f	35ef618e07c637f6
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block5 rho	8dcac80610b779c7
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block5 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block5 u	1ad65bea21e3568f
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block6 celltype	9d2c6002c19e2d2d
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block6 f	cad104baf1049788
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block6 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block6 rho	7cb4c447597a51e1
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block6 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block6 u	55d05d7a4c9c66af
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block7 celltype	79c0866bed9cf25d
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block7 f	4f95484a7fc21ea5
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block7 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block7 rho	667ea3fbe20b0521
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block7 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 2x2x2	block7 u	6d2ec1756a3a2d27
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block0 celltype	f79c11711743e3fe
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block0 f	5e90309c64841765
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block0 rho	77cc09c4c3a15473
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block0 u	aa6f2bf7df3358bd
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block1 celltype	4c0ad6e856e012c9
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block1 f	f7da79563caa4bd2
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block1 rho	058156280e0b75f5
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block1 u	3c17568ba6b27f30
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block2 celltype	f36c5d82219a92e8
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block2 f	4afa6c298400fda9
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block2 rho	0d5701d8b6aaf4d7
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block2 u	172494ecd85a337a
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block3 celltype	bd39216457e64b57
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block3 f	e21dd48f5f02580d
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block3 rho	7ba199cae26a7181
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block3 u	39c56fc89effbd04
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block4 celltype	f578c29149520da5
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block4 f	d00c4a8b80538c5c
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block4 rho	00e4212368679441
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block4 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block4 u	28a4842404c6fb58
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block5 celltype	64b1f26d0c70ef0f
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block5 f	f8e3853b03de80a6
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block5 rho	838766b0942e3fe8
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block5 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls 3x2x1	block5 u	fdc0b59f9d49dad4
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block0 celltype	551d1159b75101b2
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block0 f	90cba46455f2cddb
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block0 rho	84a578a29071a375
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block0 u	ed2ade60593b89eb
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block1 celltype	810add1a9a292878
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block1 f	d967ba977bebbb8e
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block1 rho	f7a25f5fdf4f672d
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block1 u	64170e574ec5cfa5
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block2 celltype	9a2016cf71b5c27f
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block2 f	f2300305d7c85bbe
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block2 rho	24a586de90132951
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block2 u	b2edad25a1ed8d62
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block3 celltype	f1254134bb3b4897
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block3 f	b73adef12d99f94a
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block3 rho	3af69e1bbcc55e18
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 2x2x1	block3 u	06a25833b02d3817
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block0 celltype	f79c11711743e3fe
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block0 f	29615301a400c5b0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block0 rho	77cc09c4c3a15473
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block0 u	aa6f2bf7df3358bd
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block1 celltype	4c0ad6e856e012c9
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block1 f	e753cd4c2c882d6d
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block1 rho	058156280e0b75f5
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block1 u	3c17568ba6b27f30
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block2 celltype	f36c5d82219a92e8
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block2 f	07786f59bf1f1c36
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block2 rho	0d5701d8b6aaf4d7
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block2 u	172494ecd85a337a
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block3 celltype	bd39216457e64b57
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block3 f	c8b0932fb559eb1f
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block3 rho	7ba199cae26a7181
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block3 u	39c56fc89effbd04
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block4 celltype	f578c29149520da5
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block4 f	8965b9d2174cf7f6
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block4 rho	00e4212368679441
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block4 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block4 u	28a4842404c6fb58
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block5 celltype	64b1f26d0c70ef0f
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block5 f	d56f8006a703cd6d
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block5 rho	838766b0942e3fe8
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block5 step	500
+Intel(R) Core(TM) i7-14700K	plain_f32_walls_implicit 3x2x1	block5 u	fdc0b59f9d49dad4
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block0 celltype	1656465d7dfe8a6a
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block0 f	8f3d17d716b05803
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block0 rho	1708904f52da4db8
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block0 u	5df8054ccf7f3174
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block1 celltype	88dc255dab86f90a
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block1 f	001310ee80df636e
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block1 rho	78c9f12855f90350
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block1 u	51a37294072a78e9
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block2 celltype	b7d8c74897e7747a
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block2 f	53e4460401b433f0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block2 rho	450161e4b687f6c8
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block2 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block2 u	e44e79397887bdd2
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block3 celltype	34414d987a9346e0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block3 f	366badfc578e51f6
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block3 rho	aec2ac1e8b347cf3
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block3 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block3 u	1858fad5c3b2be72
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block4 celltype	2ed2b2d9e333c738
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block4 f	efb998f0229d2e12
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block4 rho	6c4c9d80aa12d9aa
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block4 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block4 u	811e830ced806857
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block5 celltype	0e1efec9a2727556
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block5 f	823c6fa15b4dc76a
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block5 rho	9a1ea2152ef42616
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block5 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block5 u	a7485e8aff668253
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block6 celltype	9d2c6002c19e2d2d
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block6 f	042b05032e5c5bea
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block6 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block6 rho	797d24f24b450382
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block6 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block6 u	d5d25f61a8220816
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block7 celltype	79c0866bed9cf25d
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block7 f	49c471f3ebfdede8
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block7 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block7 rho	2aad2bb580ee331a
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block7 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 2x2x2	block7 u	11e9afee943636de
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block0 celltype	f79c11711743e3fe
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block0 f	23932e4270a7ce7f
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block0 rho	5adda08c1a508401
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block0 u	25b1719dedcc77d8
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block1 celltype	4c0ad6e856e012c9
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block1 f	ac93a683c2ddce6d
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block1 rho	cf45e47d491d3231
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block1 u	2d0b281b4db41245
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block2 celltype	f36c5d82219a92e8
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block2 f	c25bb02ab569ab50
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block2 rho	5d784e3bf6d09439
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block2 u	c62ff1d8dd573d71
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block3 celltype	bd39216457e64b57
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block3 f	caf7c0c9e72d4deb
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block3 rho	f1a6f2d6c8bd38e0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block3 u	0dca540ae684d3a8
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block4 celltype	f578c29149520da5
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block4 f	3f33106ed5e48bef
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block4 rho	66515010812f2c1d
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block4 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block4 u	2e565eef6633f209
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block5 celltype	64b1f26d0c70ef0f
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block5 f	10302ab738f489e4
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block5 rho	d6203d6ae033d4d3
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block5 step	500
+Intel(R) Core(TM) i7-14700K	plain_f16s_walls 3x2x1	block5 u	8b8a11cc2a320c48
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block0 T	4cf56a3090fe7926
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block0 celltype	abf7cad859f29d95
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block0 f	1de7ab6d3631f17f
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block0 g	9c4e09ffaca98752
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block0 parity g	0
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block0 rho	19bb6345cee3a1b2
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block0 u	b6a810f0b5b2ae94
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block1 T	301289b01545edb8
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block1 celltype	668140ffe88ec4fd
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block1 f	64635db976c4f4ad
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block1 g	63a4656b845fd371
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block1 parity g	0
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block1 rho	0320071008661f0c
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block1 u	3960743a45bad812
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block2 T	9787172707c1912c
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block2 celltype	c1f5ba08ce78eba1
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block2 f	adad5ff27371b5db
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block2 g	8f09876d0e6595a2
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block2 parity g	0
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block2 rho	1b88e0dbf18b89f4
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block2 u	2a72b8bd806b8b47
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block3 T	160adafc235bbe55
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block3 celltype	bd72f878b30eae07
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block3 f	c0bb6a66fe9dfab8
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block3 g	c70a463b5901ce9f
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block3 parity g	0
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block3 rho	4695a8110b3fc496
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	thermal 2x2x1	block3 u	6eae008a6725cded
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block0 T	198a2b2b01deeda9
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block0 celltype	9f594534446d7275
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block0 f	ac31064a2c6066d8
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block0 g	9aeb120363ec6418
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block0 parity g	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block0 rho	26f4525754f8247d
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block0 u	60cbe76c4f7615da
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block1 T	f8b47406306af44c
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block1 celltype	9f594534446d7275
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block1 f	bef522fb34683c8f
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block1 g	9bf6e65c4e073ae0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block1 parity g	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block1 rho	566147685a3a3d10
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block1 u	dd8cb7b6e5641260
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block2 T	a50462014aae4651
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block2 celltype	cba9ab002ee7d8dd
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block2 f	0a227ddcc274888d
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block2 g	25d3bb8e41564574
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block2 parity g	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block2 rho	99b17dcc85ee341e
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block2 u	17f10cf4e6645d02
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block3 T	38c3320757058372
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block3 celltype	edeed373f7fe1ec9
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block3 f	1e2e0b6b91eec41d
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block3 g	ecde56cfe113003c
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block3 parity g	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block3 rho	cc6852962c0202be
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block3 u	063c7c6ce7ab9e67
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block4 T	bc32f848828b5825
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block4 celltype	edeed373f7fe1ec9
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block4 f	3a26dc47801a5017
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block4 g	40f47bd2e2616fa8
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block4 parity g	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block4 rho	0efd35d62359c0f9
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block4 step	500
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block4 u	f219720af7bfef2c
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block5 T	3b0453833634a9b5
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block5 celltype	021ce134632acc77
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block5 f	3071561299f194ef
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block5 g	7ad3a2738b972f15
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block5 parity g	0
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block5 rho	88e82a00c009d558
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block5 step	500
+Intel(R) Core(TM) i7-14700K	thermal 3x2x1	block5 u	88713f4e0161f570
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block0 celltype	c8803c705a3d32f5
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block0 excess_mass	6d53923ceeca20ae
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block0 f	e23517fbe11086d0
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block0 fill_level	9627b65d85db8216
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block0 mass	3bde74df64e69cf9
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block0 rho	560d8f40b131f9c9
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block0 u	49c2d32af7042f39
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block1 celltype	45b06ea08b97f63d
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block1 excess_mass	8d22a69e3b203b8c
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block1 f	fc30ec990f95af45
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block1 fill_level	eca7991fc6c44148
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block1 mass	61ae5abcf2099f14
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block1 rho	ecc0d8121a8f0645
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 2x1x1	block1 u	59814be45011cc2f
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block0 celltype	a55da552aaa088c5
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block0 excess_mass	ca6b0a38578cfb59
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block0 f	9e846b5ed4aab0c3
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block0 fill_level	c98926cd6ccfa516
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block0 mass	977c238cd538eca5
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block0 rho	b44914c07ac50eea
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block0 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block0 u	e38c08ef995c2aa2
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block1 celltype	5c69d52d45a13525
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block1 excess_mass	59c64d0d510ff905
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block1 f	dc59ffed1c1066c4
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block1 fill_level	48e1f811fdd61c82
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block1 mass	06e5d53b6103a010
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block1 rho	00a7ec3ca51b43e5
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block1 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block1 u	fed15b18e9be5420
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block2 celltype	24d20092a43fad75
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block2 excess_mass	1792be7902751e5c
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block2 f	4ce7ec524073d4f2
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block2 fill_level	c65a9d230061646f
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block2 mass	9be7923b99341c60
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block2 rho	cda6243aeeb1954e
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block2 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block2 u	b6397117f173007e
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block3 celltype	e6994d078ca9818d
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block3 excess_mass	01646fa774811024
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block3 f	6244f352c682249e
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block3 fill_level	a99d4687c1ea4f3b
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block3 mass	bf09e5fcb8b30bbd
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block3 rho	37d7b9db2a74b06e
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block3 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block3 u	f7dcdd2fcee813ec
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block4 celltype	03f9e7e8564a63e5
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block4 excess_mass	861a036b464ee2ec
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block4 f	ff55cfe69f563819
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block4 fill_level	35d4e703999d3e1c
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block4 mass	f0d58145821b7cb9
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block4 rho	af3a9f9bba64a6d6
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block4 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block4 u	40322ad474a77f4c
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block5 celltype	42232f2f84e9ccc5
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block5 excess_mass	fc963400416f3e35
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block5 f	08f0c3b3812079b6
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block5 fill_level	e4aaa531ab1c1806
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block5 mass	67f2f3b0c7df7b1d
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block5 rho	aecdc94ded6dcd77
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block5 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block5 u	84190f8dfc083d2d
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block6 celltype	b0de1ef19fae81c5
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block6 excess_mass	bf86da984654d20e
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block6 f	d1d86b048137a500
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block6 fill_level	a2d23ace41fdee11
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block6 mass	b9a1bd5808ac0450
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block6 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block6 rho	febf324af173ec08
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block6 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block6 u	9448b0ddb746e3ab
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block7 celltype	fabdd408101a9135
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block7 excess_mass	440cc66336bff502
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block7 f	0445196785d7a494
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block7 fill_level	a7b45c603c5dcb20
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block7 mass	e9289a6c5d90ce25
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block7 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block7 rho	acac779cb303249c
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block7 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 2x2x2	block7 u	d2001dd579021100
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block0 celltype	dbe1727201727b45
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block0 excess_mass	62e4ceb8e2a7e1ac
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block0 f	6dd4ed648e8ad7dd
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block0 fill_level	0dc72073bbc4fbba
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block0 mass	426a7b10acf44b5d
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block0 rho	5bf00959f7e2fb50
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block0 u	729c60811aca4bbb
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block1 celltype	afccfb333af9c405
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block1 excess_mass	f3d250c34b421320
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block1 f	2331cfeeabe30f92
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block1 fill_level	0c02d8a28c0409bd
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block1 mass	4de3998da245a318
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block1 rho	6bb9404e56440049
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block1 u	64c47444c26fe3ca
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block2 celltype	6522025268adee45
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block2 excess_mass	f88dc65cd7517dd1
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block2 f	2b1874f7c1f58296
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block2 fill_level	a3c5e9df5240466e
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block2 mass	01d1799317e2c239
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block2 rho	86c0891751c8b7be
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block2 u	de44cd5ba967d531
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block3 celltype	52681b6774eabfb5
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block3 excess_mass	6bf969ed79c1c7b2
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block3 f	bb565fcaa4c4688f
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block3 fill_level	f14e682cbcdffc62
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block3 mass	9353553195634dbd
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block3 rho	a56c87744294a3b8
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block3 u	3c685728b2d30725
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block4 celltype	be5905f198aca2b5
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block4 excess_mass	818256914e2b369a
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block4 f	ea59739cb447b06f
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block4 fill_level	801c00701c1e04c8
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block4 mass	0631f1b0b1d2d023
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block4 rho	6da2982a6205f5ba
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block4 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block4 u	87e0855e7d129915
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block5 celltype	58d97b8f3765dfdd
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block5 excess_mass	55dfc0149a86cb7f
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block5 f	542f3b86bdb31c22
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block5 fill_level	bf62b285b86ca562
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block5 mass	f1a966724960aabf
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block5 rho	edabd749d280069e
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block5 step	500
+Intel(R) Core(TM) i7-14700K	free_surface 3x2x1	block5 u	e9d61d5805c2b15f
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block0 celltype	fd6bb1fdf1813845
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block0 f	0b73a4d01bb64359
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block0 force_spread	a2c337b0a39a08a5
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block0 rho	dce833cbdac2784b
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block0 u	64373524f3c762b8
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block1 celltype	6791e62214315ed5
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block1 f	2972c1a4732d7599
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block1 force_spread	5fa7e97190eb3965
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block1 rho	b8374c646f560c11
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block1 u	80ba02010a29c807
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block2 celltype	17a5b4e921a5b94d
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block2 f	34ce691a8690c465
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block2 force_spread	1dca146af1a3f785
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block2 rho	8746c56810b2f6f7
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block2 u	ff63eff009586ac2
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block3 celltype	1513db82f5c175c7
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block3 f	d42eb1e2f81c24b7
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block3 force_spread	f93760c08bc4d6b5
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block3 rho	c25b3735b8b0b0e9
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	block3 u	611c85b1c2a6aed6
+Intel(R) Core(TM) i7-14700K	tracers 2x2x1	positions	536c1b62492583db
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block0 celltype	3b84d7fe55b54085
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block0 f	c97fa6b0146c194f
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block0 force_spread	8280b4d4d336aba5
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block0 rho	e3781446487de3cc
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block0 step	500
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block0 u	bf9ffe7eeea63347
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block1 celltype	3b84d7fe55b54085
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block1 f	ce7d6867557695ce
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block1 force_spread	8280b4d4d336aba5
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block1 rho	637c4e49de496689
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block1 step	500
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block1 u	ca940b0890d7d3b3
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block2 celltype	a0524f8aeb873b15
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block2 f	923afa8dcdeb5d2f
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block2 force_spread	4f9cb306fb151c65
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block2 rho	624458085b5a825e
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block2 step	500
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block2 u	e5e868989bffd91a
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block3 celltype	4c3dd3cc19f603dd
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block3 f	792af23d6d9d31f3
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block3 force_spread	5c4f9f3d32c43245
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block3 rho	0369965c10d67a30
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block3 step	500
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block3 u	e76526d3a725bd88
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block4 celltype	4c3dd3cc19f603dd
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block4 f	0b7ae47bb9269931
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block4 force_spread	5c4f9f3d32c43245
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block4 parity f	0
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block4 rho	621f3b0883c18d3c
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block4 step	500
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block4 u	a093cef14c2f2c58
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block5 celltype	b9f3d89d1350db77
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block5 f	56d230bc819617f7
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block5 force_spread	dcad896172b58575
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block5 parity f	0
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block5 rho	3c22233150f8db5b
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block5 step	500
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	block5 u	b0f230f1d1d4ab54
+Intel(R) Core(TM) i7-14700K	tracers 3x2x1	positions	536c1b62492583db
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block0 celltype	12dd971da04d040d
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block0 f	be59e5bc3696c775
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block0 rho	0492ab6e70fc29b5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block0 u	802205033e812ac3
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block1 celltype	66c39ea221e9a527
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block1 f	309a2fd160a90b61
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block1 rho	9492ca631191d2a8
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x1x1	block1 u	bf47be471b597a81
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block0 celltype	fd6bb1fdf1813845
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block0 f	0b73a4d01bb64359
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block0 rho	1c732e82f205b765
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block0 u	140c9ccc7d172916
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block1 celltype	6791e62214315ed5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block1 f	2972c1a4732d7599
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block1 rho	0aa846e953595c85
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block1 u	de95be01d31225e5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block2 celltype	17a5b4e921a5b94d
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block2 f	34ce691a8690c465
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block2 rho	c20a69218f971035
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block2 u	c16d109d67771e44
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block3 celltype	1513db82f5c175c7
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block3 f	d42eb1e2f81c24b7
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block3 rho	9b9c8ea50e9fac68
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x1	block3 u	820e0f3d2bc616f9
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block0 celltype	aa2620495a527185
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block0 f	a4b89535fe7e2654
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block0 rho	3465fd5f0a65e9e5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block0 u	faa6cc6cb2b65aa5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block1 celltype	d449a7d9ce95c5b5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block1 f	25f2fd72e3f6d0b8
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block1 rho	c7e87ad873963045
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block1 u	f9afd61d29a25bed
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block2 celltype	e711179105941c1d
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block2 f	efa080762c74c17e
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block2 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block2 rho	f735b50570346dd5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block2 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block2 u	592fbb4dc6265eb7
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block3 celltype	9772199ffa8bb8cf
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block3 f	db0d5a5558913046
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block3 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block3 rho	c5c2cc1f0d824ef8
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block3 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block3 u	7f54a425c9d646fa
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block4 celltype	26dfcaf1ebf42665
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block4 f	c8e9b745ae211a9e
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block4 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block4 rho	51803c7d9356b5a5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block4 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block4 u	27b510f38e07dfd2
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block5 celltype	15af65d12de29b05
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block5 f	85e4aa0e5850c9a2
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block5 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block5 rho	5d67ce18d6579ce5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block5 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block5 u	755d43dd40aa05ed
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block6 celltype	1a5c0ed5abab0bf5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block6 f	10e3fac33bbd0b99
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block6 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block6 rho	8cb6e85c2c5996c5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block6 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block6 u	2cf47e384b99639e
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block7 celltype	7564c3b3d8f4b67d
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block7 f	8b4fae0362d41ab6
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block7 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block7 rho	44d865fc52872295
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block7 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 2x2x2	block7 u	7602b4f49f408daa
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block0 celltype	3b84d7fe55b54085
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block0 f	c97fa6b0146c194f
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block0 rho	adcd9e6f0d46c7e5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block0 u	4ad586bfd769fd2a
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block1 celltype	3b84d7fe55b54085
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block1 f	ce7d6867557695ce
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block1 rho	adcd9e6f0d46c7e5
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block1 u	6cfeeb8e71f41b61
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block2 celltype	a0524f8aeb873b15
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block2 f	923afa8dcdeb5d2f
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block2 rho	1d7dbef00705bb05
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block2 u	27465fb6b3d7a48d
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block3 celltype	4c3dd3cc19f603dd
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block3 f	792af23d6d9d31f3
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block3 rho	aa9a39837dfad555
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block3 u	294b850d53a65170
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block4 celltype	4c3dd3cc19f603dd
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block4 f	0b7ae47bb9269931
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block4 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block4 rho	aa9a39837dfad555
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block4 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block4 u	0619c981d39f1c45
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block5 celltype	b9f3d89d1350db77
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block5 f	56d230bc819617f7
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block5 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block5 rho	6eb9aeb96d368cc8
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block5 step	500
+NVIDIA GeForce RTX 5050	plain_f32_periodic 3x2x1	block5 u	7afef16437392d19
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block0 celltype	ab93f585dd513c60
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block0 f	71b30a720e763a47
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block0 rho	6130a561bcd2e84d
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block0 u	40dfb1782b3ebcac
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block1 celltype	3b1506658b7a725c
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block1 f	8c54dcd2e49b4490
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block1 rho	3e8cbc00b09fa48c
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x1x1	block1 u	0c9b61a303edff07
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block0 celltype	1656465d7dfe8a6a
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block0 f	af037e1a7a73b4b5
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block0 rho	0371f889214ee357
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block0 u	1b13f1b09f58ae39
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block1 celltype	88dc255dab86f90a
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block1 f	e9bc14d40cfaa796
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block1 rho	af2facdbf822075b
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block1 u	19ba11d4204543e3
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block2 celltype	b7d8c74897e7747a
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block2 f	cb347c8d97fa7bcd
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block2 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block2 rho	4239426ea3f3594d
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block2 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block2 u	ae6b99179eaffc70
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block3 celltype	34414d987a9346e0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block3 f	a3756aaf0aa17129
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block3 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block3 rho	dd9940ee61998d1c
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block3 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block3 u	88046a5973fc8c75
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block4 celltype	2ed2b2d9e333c738
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block4 f	9d4e06b9e47e232c
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block4 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block4 rho	e2fd51b044dbf35b
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block4 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block4 u	b291f346fca32c07
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block5 celltype	0e1efec9a2727556
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block5 f	35ef618e07c637f6
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block5 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block5 rho	8dcac80610b779c7
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block5 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block5 u	1ad65bea21e3568f
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block6 celltype	9d2c6002c19e2d2d
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block6 f	cad104baf1049788
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block6 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block6 rho	7cb4c447597a51e1
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block6 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block6 u	55d05d7a4c9c66af
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block7 celltype	79c0866bed9cf25d
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block7 f	4f95484a7fc21ea5
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block7 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block7 rho	667ea3fbe20b0521
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block7 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 2x2x2	block7 u	6d2ec1756a3a2d27
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block0 celltype	f79c11711743e3fe
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block0 f	5e90309c64841765
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block0 rho	77cc09c4c3a15473
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block0 u	aa6f2bf7df3358bd
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block1 celltype	4c0ad6e856e012c9
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block1 f	f7da79563caa4bd2
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block1 rho	058156280e0b75f5
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block1 u	3c17568ba6b27f30
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block2 celltype	f36c5d82219a92e8
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block2 f	4afa6c298400fda9
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block2 rho	0d5701d8b6aaf4d7
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block2 u	172494ecd85a337a
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block3 celltype	bd39216457e64b57
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block3 f	e21dd48f5f02580d
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block3 rho	7ba199cae26a7181
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block3 u	39c56fc89effbd04
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block4 celltype	f578c29149520da5
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block4 f	d00c4a8b80538c5c
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block4 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block4 rho	00e4212368679441
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block4 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block4 u	28a4842404c6fb58
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block5 celltype	64b1f26d0c70ef0f
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block5 f	f8e3853b03de80a6
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block5 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block5 rho	838766b0942e3fe8
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block5 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls 3x2x1	block5 u	fdc0b59f9d49dad4
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block0 celltype	551d1159b75101b2
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block0 f	90cba46455f2cddb
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block0 rho	84a578a29071a375
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block0 u	ed2ade60593b89eb
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block1 celltype	810add1a9a292878
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block1 f	d967ba977bebbb8e
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block1 rho	f7a25f5fdf4f672d
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block1 u	64170e574ec5cfa5
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block2 celltype	9a2016cf71b5c27f
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block2 f	f2300305d7c85bbe
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block2 rho	24a586de90132951
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block2 u	b2edad25a1ed8d62
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block3 celltype	f1254134bb3b4897
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block3 f	b73adef12d99f94a
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block3 rho	3af69e1bbcc55e18
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 2x2x1	block3 u	06a25833b02d3817
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block0 celltype	f79c11711743e3fe
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block0 f	29615301a400c5b0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block0 rho	77cc09c4c3a15473
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block0 u	aa6f2bf7df3358bd
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block1 celltype	4c0ad6e856e012c9
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block1 f	e753cd4c2c882d6d
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block1 rho	058156280e0b75f5
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block1 u	3c17568ba6b27f30
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block2 celltype	f36c5d82219a92e8
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block2 f	07786f59bf1f1c36
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block2 rho	0d5701d8b6aaf4d7
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block2 u	172494ecd85a337a
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block3 celltype	bd39216457e64b57
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block3 f	c8b0932fb559eb1f
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block3 rho	7ba199cae26a7181
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block3 u	39c56fc89effbd04
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block4 celltype	f578c29149520da5
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block4 f	8965b9d2174cf7f6
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block4 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block4 rho	00e4212368679441
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block4 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block4 u	28a4842404c6fb58
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block5 celltype	64b1f26d0c70ef0f
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block5 f	d56f8006a703cd6d
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block5 parity f	0
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block5 rho	838766b0942e3fe8
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block5 step	500
+NVIDIA GeForce RTX 5050	plain_f32_walls_implicit 3x2x1	block5 u	fdc0b59f9d49dad4
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block0 celltype	1656465d7dfe8a6a
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block0 f	8f3d17d716b05803
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block0 rho	1708904f52da4db8
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block0 u	5df8054ccf7f3174
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block1 celltype	88dc255dab86f90a
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block1 f	001310ee80df636e
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block1 rho	78c9f12855f90350
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block1 u	51a37294072a78e9
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block2 celltype	b7d8c74897e7747a
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block2 f	53e4460401b433f0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block2 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block2 rho	450161e4b687f6c8
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block2 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block2 u	e44e79397887bdd2
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block3 celltype	34414d987a9346e0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block3 f	366badfc578e51f6
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block3 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block3 rho	aec2ac1e8b347cf3
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block3 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block3 u	1858fad5c3b2be72
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block4 celltype	2ed2b2d9e333c738
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block4 f	efb998f0229d2e12
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block4 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block4 rho	6c4c9d80aa12d9aa
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block4 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block4 u	811e830ced806857
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block5 celltype	0e1efec9a2727556
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block5 f	823c6fa15b4dc76a
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block5 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block5 rho	9a1ea2152ef42616
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block5 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block5 u	a7485e8aff668253
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block6 celltype	9d2c6002c19e2d2d
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block6 f	042b05032e5c5bea
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block6 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block6 rho	797d24f24b450382
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block6 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block6 u	d5d25f61a8220816
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block7 celltype	79c0866bed9cf25d
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block7 f	49c471f3ebfdede8
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block7 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block7 rho	2aad2bb580ee331a
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block7 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 2x2x2	block7 u	11e9afee943636de
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block0 celltype	f79c11711743e3fe
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block0 f	23932e4270a7ce7f
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block0 rho	5adda08c1a508401
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block0 u	25b1719dedcc77d8
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block1 celltype	4c0ad6e856e012c9
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block1 f	ac93a683c2ddce6d
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block1 rho	cf45e47d491d3231
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block1 u	2d0b281b4db41245
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block2 celltype	f36c5d82219a92e8
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block2 f	c25bb02ab569ab50
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block2 rho	5d784e3bf6d09439
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block2 u	c62ff1d8dd573d71
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block3 celltype	bd39216457e64b57
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block3 f	caf7c0c9e72d4deb
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block3 rho	f1a6f2d6c8bd38e0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block3 u	0dca540ae684d3a8
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block4 celltype	f578c29149520da5
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block4 f	3f33106ed5e48bef
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block4 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block4 rho	66515010812f2c1d
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block4 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block4 u	2e565eef6633f209
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block5 celltype	64b1f26d0c70ef0f
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block5 f	10302ab738f489e4
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block5 parity f	0
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block5 rho	d6203d6ae033d4d3
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block5 step	500
+NVIDIA GeForce RTX 5050	plain_f16s_walls 3x2x1	block5 u	8b8a11cc2a320c48
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block0 T	4cf56a3090fe7926
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block0 celltype	abf7cad859f29d95
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block0 f	1de7ab6d3631f17f
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block0 g	9c4e09ffaca98752
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block0 parity g	0
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block0 rho	19bb6345cee3a1b2
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block0 u	b6a810f0b5b2ae94
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block1 T	301289b01545edb8
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block1 celltype	668140ffe88ec4fd
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block1 f	64635db976c4f4ad
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block1 g	63a4656b845fd371
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block1 parity g	0
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block1 rho	0320071008661f0c
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block1 u	3960743a45bad812
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block2 T	9787172707c1912c
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block2 celltype	c1f5ba08ce78eba1
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block2 f	adad5ff27371b5db
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block2 g	8f09876d0e6595a2
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block2 parity g	0
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block2 rho	1b88e0dbf18b89f4
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block2 u	2a72b8bd806b8b47
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block3 T	160adafc235bbe55
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block3 celltype	bd72f878b30eae07
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block3 f	c0bb6a66fe9dfab8
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block3 g	c70a463b5901ce9f
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block3 parity g	0
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block3 rho	4695a8110b3fc496
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	thermal 2x2x1	block3 u	6eae008a6725cded
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block0 T	198a2b2b01deeda9
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block0 celltype	9f594534446d7275
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block0 f	ac31064a2c6066d8
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block0 g	9aeb120363ec6418
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block0 parity g	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block0 rho	26f4525754f8247d
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block0 u	60cbe76c4f7615da
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block1 T	f8b47406306af44c
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block1 celltype	9f594534446d7275
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block1 f	bef522fb34683c8f
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block1 g	9bf6e65c4e073ae0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block1 parity g	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block1 rho	566147685a3a3d10
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block1 u	dd8cb7b6e5641260
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block2 T	a50462014aae4651
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block2 celltype	cba9ab002ee7d8dd
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block2 f	0a227ddcc274888d
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block2 g	25d3bb8e41564574
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block2 parity g	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block2 rho	99b17dcc85ee341e
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block2 u	17f10cf4e6645d02
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block3 T	38c3320757058372
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block3 celltype	edeed373f7fe1ec9
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block3 f	1e2e0b6b91eec41d
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block3 g	ecde56cfe113003c
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block3 parity g	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block3 rho	cc6852962c0202be
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block3 u	063c7c6ce7ab9e67
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block4 T	bc32f848828b5825
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block4 celltype	edeed373f7fe1ec9
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block4 f	3a26dc47801a5017
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block4 g	40f47bd2e2616fa8
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block4 parity f	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block4 parity g	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block4 rho	0efd35d62359c0f9
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block4 step	500
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block4 u	f219720af7bfef2c
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block5 T	3b0453833634a9b5
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block5 celltype	021ce134632acc77
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block5 f	3071561299f194ef
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block5 g	7ad3a2738b972f15
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block5 parity f	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block5 parity g	0
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block5 rho	88e82a00c009d558
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block5 step	500
+NVIDIA GeForce RTX 5050	thermal 3x2x1	block5 u	88713f4e0161f570
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block0 celltype	c8803c705a3d32f5
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block0 excess_mass	6a3ce28216186b4d
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block0 f	33e493dfcb8c5bef
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block0 fill_level	8d27b5b091f6c636
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block0 mass	401d9c0f3eee8a4a
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block0 rho	594a0f3337979358
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block0 step	500
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block0 u	ab96d5a5c54d119e
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block1 celltype	45b06ea08b97f63d
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block1 excess_mass	3091205e1ebf5010
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block1 f	9d6b6be135eba7d6
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block1 fill_level	433e59f3fa071f1f
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block1 mass	cf34afa7d632fcc9
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block1 rho	0a40540d41085870
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block1 step	500
+NVIDIA GeForce RTX 5050	free_surface 2x1x1	block1 u	0b8d13d45ebbd566
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block0 celltype	a55da552aaa088c5
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block0 excess_mass	c9e3e8cf92902f2a
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block0 f	0d296a9b4498e8fe
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block0 fill_level	e80c4611842e1d29
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block0 mass	977c238cd538eca5
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block0 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block0 rho	31bd064e357b30dc
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block0 step	500
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block0 u	1306feb8a07997f9
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block1 celltype	5c69d52d45a13525
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block1 excess_mass	46ca920c283ae4e5
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block1 f	8d31077b7e81e625
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block1 fill_level	df7e964a660ee46f
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block1 mass	26ba5051e4d4aae4
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block1 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block1 rho	a7068c8b791069d4
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block1 step	500
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block1 u	ea18394aef3aceda
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block2 celltype	24d20092a43fad75
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block2 excess_mass	0456a649cb957832
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block2 f	11f1f5380cc1085f
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block2 fill_level	e6fd8d5a7820efaf
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block2 mass	d105e1088ea1f064
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block2 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block2 rho	dc26bded3731b281
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block2 step	500
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block2 u	3d0b217aea64c97f
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block3 celltype	e6994d078ca9818d
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block3 excess_mass	799fd0b06986852f
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block3 f	49733a769ae0b6e3
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block3 fill_level	e092781a6dd016ab
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block3 mass	df96e4bafd66ecca
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block3 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block3 rho	2bd5efb61e258291
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block3 step	500
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block3 u	17a91b8f0f64dbb3
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block4 celltype	03f9e7e8564a63e5
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block4 excess_mass	cc464aee5efb6216
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block4 f	7b311b96ed594771
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block4 fill_level	d0f891626e0fcc9b
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block4 mass	bc5c5b2dcac7a5bd
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block4 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block4 rho	74e46d24c0f2e122
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block4 step	500
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block4 u	cc414acf63775f02
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block5 celltype	42232f2f84e9ccc5
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block5 excess_mass	75055ad298f06b68
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block5 f	0bebfbbfa86a962c
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block5 fill_level	126214e2968082b8
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block5 mass	809d913265a6088b
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block5 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block5 rho	ef355bbd56a27bb7
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block5 step	500
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block5 u	44dc6134560ba0a3
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block6 celltype	b0de1ef19fae81c5
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block6 excess_mass	2b0f2b8acbaf1699
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block6 f	53a04ad713754a38
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block6 fill_level	4870f3e16bcbaeba
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block6 mass	3f8f3f99193a2e23
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block6 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block6 rho	14e1b20eb5bc69eb
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block6 step	500
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block6 u	6548100a762e7c0a
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block7 celltype	fabdd408101a9135
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block7 excess_mass	2380e52c0e543223
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block7 f	7df92386fb1a1190
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block7 fill_level	18c56e96e318f2c6
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block7 mass	1e18c58e922cb4a5
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block7 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block7 rho	55045e1396d2f44d
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block7 step	500
+NVIDIA GeForce RTX 5050	free_surface 2x2x2	block7 u	2c86a36ef6b32084
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block0 celltype	dbe1727201727b45
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block0 excess_mass	b3bc4401c288e816
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block0 f	b97c1b732a1a3a37
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block0 fill_level	a67f76395857e674
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block0 mass	c51de6315759ca71
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block0 rho	a01b289cb902fce7
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block0 u	b7e5faa7253150fd
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block1 celltype	afccfb333af9c405
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block1 excess_mass	18c26c9f4184c3fa
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block1 f	eb65151918e0b9e7
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block1 fill_level	b93131bf380269f9
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block1 mass	d370b0fbb63ee46c
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block1 rho	fc8ba7839fd26e88
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block1 u	3230819980816852
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block2 celltype	6522025268adee45
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block2 excess_mass	ac7cc69ef4465c24
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block2 f	9ae9a0e645facf69
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block2 fill_level	c63ad6fe176814ba
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block2 mass	e9e704068ef2eb73
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block2 rho	15e9c6754a9fc474
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block2 u	dbdac09ea7382178
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block3 celltype	52681b6774eabfb5
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block3 excess_mass	abbcb409b99f9261
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block3 f	bf90392ef35c3fee
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block3 fill_level	997bbf785e59f137
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block3 mass	9782f54b0954879a
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block3 rho	8bd922d5aaeed9d7
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block3 u	ccae1ba576099c8c
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block4 celltype	be5905f198aca2b5
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block4 excess_mass	4717e42177ea0818
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block4 f	f19c6f6233c0c466
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block4 fill_level	4ff73308bf7452bb
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block4 mass	a1670340f5998670
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block4 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block4 rho	48dc95618b932beb
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block4 step	500
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block4 u	28b8ad71d6a7fbc9
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block5 celltype	58d97b8f3765dfdd
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block5 excess_mass	a8a3a59dd3ebd6e3
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block5 f	a9205b12247a7f14
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block5 fill_level	c538591cd090aac9
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block5 mass	98172cc53b6096e3
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block5 parity f	0
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block5 rho	5a23cc2aad60669b
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block5 step	500
+NVIDIA GeForce RTX 5050	free_surface 3x2x1	block5 u	4b2333adc19bb217
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block0 celltype	fd6bb1fdf1813845
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block0 f	0b73a4d01bb64359
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block0 force_spread	a2c337b0a39a08a5
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block0 rho	dce833cbdac2784b
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block0 u	64373524f3c762b8
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block1 celltype	6791e62214315ed5
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block1 f	2972c1a4732d7599
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block1 force_spread	5fa7e97190eb3965
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block1 rho	b8374c646f560c11
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block1 u	80ba02010a29c807
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block2 celltype	17a5b4e921a5b94d
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block2 f	34ce691a8690c465
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block2 force_spread	1dca146af1a3f785
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block2 rho	8746c56810b2f6f7
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block2 u	ff63eff009586ac2
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block3 celltype	1513db82f5c175c7
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block3 f	d42eb1e2f81c24b7
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block3 force_spread	f93760c08bc4d6b5
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block3 rho	c25b3735b8b0b0e9
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	tracers 2x2x1	block3 u	611c85b1c2a6aed6
+NVIDIA GeForce RTX 5050	tracers 2x2x1	positions	536c1b62492583db
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block0 celltype	3b84d7fe55b54085
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block0 f	c97fa6b0146c194f
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block0 force_spread	8280b4d4d336aba5
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block0 parity f	0
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block0 rho	e3781446487de3cc
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block0 step	500
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block0 u	bf9ffe7eeea63347
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block1 celltype	3b84d7fe55b54085
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block1 f	ce7d6867557695ce
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block1 force_spread	8280b4d4d336aba5
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block1 parity f	0
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block1 rho	637c4e49de496689
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block1 step	500
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block1 u	ca940b0890d7d3b3
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block2 celltype	a0524f8aeb873b15
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block2 f	923afa8dcdeb5d2f
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block2 force_spread	4f9cb306fb151c65
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block2 parity f	0
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block2 rho	624458085b5a825e
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block2 step	500
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block2 u	e5e868989bffd91a
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block3 celltype	4c3dd3cc19f603dd
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block3 f	792af23d6d9d31f3
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block3 force_spread	5c4f9f3d32c43245
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block3 parity f	0
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block3 rho	0369965c10d67a30
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block3 step	500
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block3 u	e76526d3a725bd88
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block4 celltype	4c3dd3cc19f603dd
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block4 f	0b7ae47bb9269931
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block4 force_spread	5c4f9f3d32c43245
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block4 parity f	0
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block4 rho	621f3b0883c18d3c
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block4 step	500
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block4 u	a093cef14c2f2c58
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block5 celltype	b9f3d89d1350db77
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block5 f	56d230bc819617f7
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block5 force_spread	dcad896172b58575
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block5 parity f	0
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block5 rho	3c22233150f8db5b
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block5 step	500
+NVIDIA GeForce RTX 5050	tracers 3x2x1	block5 u	b0f230f1d1d4ab54
+NVIDIA GeForce RTX 5050	tracers 3x2x1	positions	536c1b62492583db

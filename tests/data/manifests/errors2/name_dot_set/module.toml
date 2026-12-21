@@ -1,0 +1,8 @@
+[module]
+name = "bad.name_dot_set"
+generator = "streaming.inplace"
+
+[[population_set]]
+name = "f.1"  # @@
+lattice = "d3q19"
+element = "f32"

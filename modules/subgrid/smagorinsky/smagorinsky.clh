@@ -1,0 +1,20 @@
+float pxx = 0.0f, pyy = 0.0f, pzz = 0.0f, pxy = 0.0f, pyz = 0.0f, pxz = 0.0f;
+for (int k = 0; k < Q; k++) {
+    const float d = f.pop[k] - f.feq[k];
+    pxx = pxx + CX[k] * CX[k] * d;
+    pyy = pyy + CY[k] * CY[k] * d;
+    pzz = pzz + CZ[k] * CZ[k] * d;
+    pxy = pxy + CX[k] * CY[k] * d;
+    pyz = pyz + CY[k] * CZ[k] * d;
+    pxz = pxz + CX[k] * CZ[k] * d;
+}
+pxx = pxx + F[0] * f.u[0];
+pyy = pyy + F[1] * f.u[1];
+pzz = pzz + F[2] * f.u[2];
+pxy = pxy + 0.5f * (F[0] * f.u[1] + f.u[0] * F[1]);
+pyz = pyz + 0.5f * (F[1] * f.u[2] + f.u[1] * F[2]);
+pxz = pxz + 0.5f * (F[0] * f.u[2] + f.u[0] * F[2]);
+const float n2 = pxx * pxx + pyy * pyy + pzz * pzz + 2.0f * (pxy * pxy + pyz * pyz + pxz * pxz);
+const float tau0 = 1.0f / P.omega;
+const float tau = 0.5f * (tau0 + sqrt(tau0 * tau0 + 25.4558449f * (P.les_cs * P.les_cs) * sqrt(n2) / f.rho));
+f.omega = P.omega * (tau0 / tau);

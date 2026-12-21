@@ -1,0 +1,24 @@
+[module]
+name     = "collision.mrt.d3q15"
+requires = ["lattice.d3q15", "equilibrium:f", "velocity:f"]
+provides = ["collide:f", "mrt:f"]
+
+[[param]]
+name = "mrt_q"
+type = "f32[225]"
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "../d3q19/mrt_collide.clh"
+when   = "force:f"
+reads  = ["f.pop", "f.feq", "f.u", "F", "P.mrt_q"]
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "../d3q19/mrt_collide_noforce.clh"
+when   = "!force:f"
+reads  = ["f.pop", "f.feq", "P.mrt_q"]
+writes = ["f.pop"]

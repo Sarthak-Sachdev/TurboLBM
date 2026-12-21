@@ -1,0 +1,1 @@
+f.omega = 1.0f / ((3.0f * P.nu_light + h.phi * (3.0f * P.nu_heavy - 3.0f * P.nu_light)) + 0.5f);

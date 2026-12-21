@@ -1,0 +1,9 @@
+const float uu = f.u[0] * f.u[0] + f.u[1] * f.u[1] + f.u[2] * f.u[2];
+float rest = h.phi;
+for (int k = 1; k < h_Q; k++) {
+    const float cu = (float)h_CX[k] * f.u[0] + (float)h_CY[k] * f.u[1] + (float)h_CZ[k] * f.u[2];
+    const float G = h_W[k] * ((3.0f * cu + 4.5f * cu * cu) - 1.5f * uu);
+    h.feq[k] = h.phi * (h_W[k] + G);
+    rest = rest - h.feq[k];
+}
+h.feq[0] = rest;

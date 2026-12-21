@@ -1,0 +1,7 @@
+[module]
+name = "bad.param_single_table"
+generator = "streaming.inplace"
+
+[param]  # @@
+name = "omega"
+type = "f32"

@@ -1,0 +1,8 @@
+[module]
+name = "bad.unknown_key"
+generator = "streaming.inplace"
+
+[[fragment]]
+stage = "collide"
+set = "f"
+colour = "red"  # @@

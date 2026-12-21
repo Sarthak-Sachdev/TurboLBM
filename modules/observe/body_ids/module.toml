@@ -1,0 +1,11 @@
+[module]
+name     = "observe.body_ids"
+requires = ["observe.force"]
+
+[[field]]
+name        = "body_id"
+element     = "u32"
+kind        = "sparse"
+halo        = "none"
+persistence = "checkpointed"
+entries     = { class = "kind:wall | kind:moving_wall", user = true }

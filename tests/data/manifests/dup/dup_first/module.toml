@@ -1,0 +1,3 @@
+[module]
+name = "twin"
+generator = "streaming.inplace"

@@ -1,0 +1,8 @@
+[module]
+name = "bad.default_length"
+generator = "streaming.inplace"
+
+[[param]]
+name = "g"
+type = "vec3"
+default = [0.0, 1.0]  # @@

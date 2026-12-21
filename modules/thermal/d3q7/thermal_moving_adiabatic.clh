@@ -1,0 +1,33 @@
+if (CELL_KIND(celltype) == KIND_FLUID && g_wall_adjacent(celltype)) {
+    float a = 0.0f;
+    bool moving = false;
+    for (int k = 1; k < g_Q; k++) {
+        for (int h = 1; h < Q; h++) {
+            if (CX[h] == -g_CX[k] && CY[h] == -g_CY[k] && CZ[h] == -g_CZ[k]) {
+                const index_t y = nb[h];
+                const uint cy = (uint)FIELD_READ(celltype, y);
+                if ((cy & CT_MASK_kind) == KIND_MOVING_WALL && (cy & CT_MASK_thermal_kind) == THERMAL_KIND_ADIABATIC) {
+                    a = a + ((float)g_CX[k] * FIELD_READ_C(u, y, 0) + (float)g_CY[k] * FIELD_READ_C(u, y, 1) + (float)g_CZ[k] * FIELD_READ_C(u, y, 2));
+                    moving = true;
+                }
+            }
+        }
+    }
+    if (moving) {
+        float S = g.pop[0];
+        for (int k = 1; k < g_Q; k++) S = S + g.pop[k];
+        float Ts = (S + P.T_ref) / (1.0f - a);
+        if (a >= 0.5f) Ts = NAN;
+        for (int k = 1; k < g_Q; k++) {
+            for (int h = 1; h < Q; h++) {
+                if (CX[h] == -g_CX[k] && CY[h] == -g_CY[k] && CZ[h] == -g_CZ[k]) {
+                    const index_t y = nb[h];
+                    const uint cy = (uint)FIELD_READ(celltype, y);
+                    if ((cy & CT_MASK_kind) == KIND_MOVING_WALL && (cy & CT_MASK_thermal_kind) == THERMAL_KIND_ADIABATIC) {
+                        g.pop[k] = g.pop[k] + Ts * ((float)g_CX[k] * FIELD_READ_C(u, y, 0) + (float)g_CY[k] * FIELD_READ_C(u, y, 1) + (float)g_CZ[k] * FIELD_READ_C(u, y, 2));
+                    }
+                }
+            }
+        }
+    }
+}

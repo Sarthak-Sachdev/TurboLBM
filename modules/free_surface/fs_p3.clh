@@ -1,0 +1,26 @@
+float sr = 0.0f;
+float su[3] = {0.0f, 0.0f, 0.0f};
+uint cnt = 0u;
+for (int k = 1; k < Q; k++) {
+    const index_t y = nb_at(CX[k], CY[k], CZ[k]);
+    const uint ph = CELL_GROUP_AT(celltype, y, phase);
+    const uint mk = CELL_GROUP_AT(celltype, y, mark);
+    const uint kd = CELL_GROUP_AT(celltype, y, kind);
+    const bool liquid = (ph == PHASE_F || ph == PHASE_I) && (mk == MARK_NONE || mk == MARK_UP) && kd != KIND_WALL;
+    if (liquid || kd == KIND_EQUILIBRIUM) {
+        sr += FIELD_READ(rho, y);
+        for (int a = 0; a < DIM; a++) su[a] += FIELD_READ_C(u, y, a);
+        cnt += 1u;
+    }
+}
+if (cnt != 0u) {
+    const float fc = (float)cnt;
+    const float r_avg = sr / fc;
+    float u_avg[3] = {0.0f, 0.0f, 0.0f};
+    for (int a = 0; a < DIM; a++) u_avg[a] = su[a] / fc;
+    FIELD_WRITE(rho, n, r_avg);
+    for (int a = 0; a < DIM; a++) FIELD_WRITE_C(u, n, a, u_avg[a]);
+    float eq[Q];
+    f_feq_from_moments(r_avg, u_avg, eq);
+    f_STORE_OUT(n, parity_f, eq);
+}

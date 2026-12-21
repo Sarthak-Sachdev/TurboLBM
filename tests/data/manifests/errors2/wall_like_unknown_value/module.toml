@@ -1,0 +1,10 @@
+[module]
+name = "bad.wall_like_unknown_value"
+generator = "streaming.inplace"
+
+[[celltype]]
+name = "kind"
+width = 2
+values = ["fluid", "wall"]
+not_updated = ["wall"]
+wall_like = ["ghost"]  # @@

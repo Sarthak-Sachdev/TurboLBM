@@ -1,0 +1,1 @@
+h.pop[0] = h.pop[0] + (1.0f - 0.5f * h.omega) * (4.0f * h.phi * (1.0f - h.phi) / P.xi) * h_W[0];

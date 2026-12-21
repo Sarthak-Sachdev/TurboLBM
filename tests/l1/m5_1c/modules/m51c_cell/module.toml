@@ -1,0 +1,27 @@
+[module]
+name = "m51c.cell"
+
+[[celltype]]
+name   = "phase"
+width  = 2
+values = ["none", "F", "I", "G"]
+
+[[celltype]]
+name   = "mark"
+width  = 2
+values = ["none", "up", "down", "new"]
+
+[[uses]]
+field = "celltype"
+part  = "phase"
+where = [[1, 0, 0], [0, 1, 0], [0, 0, -1]]
+by    = ["markpass"]
+
+[[pass]]
+name   = "markpass"
+domain = "cells(phase:I)"
+file   = "mark.clh"
+reads  = ["celltype:phase"]
+writes = ["celltype:mark"]
+phase  = ["step"]
+after  = ["fused"]

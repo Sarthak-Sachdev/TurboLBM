@@ -1,0 +1,4 @@
+[module]
+name = "alpha"
+generator = "streaming.inplace"
+provides = ["load:f"]

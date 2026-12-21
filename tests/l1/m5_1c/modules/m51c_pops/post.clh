@@ -1,0 +1,4 @@
+float p[19];
+f_LOAD_OUT(n, parity_f, p);
+p[1] = p[1] + 0.25f;
+f_STORE_OUT(n, parity_f, p);

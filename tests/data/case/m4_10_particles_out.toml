@@ -1,0 +1,36 @@
+# The particle output of a case file, one key per line: [[output]] kind = "ParticlesOutput" with path, particles, attributes, every, flush. Run by turbolbm-run for 20 steps; the files are the
+# same as those of the equivalent declaration through the API (tests/l1/m4_10c/test_m410_case.cpp).
+
+[simulation]
+shape = [16, 12]
+lattice = "D2Q9"
+devices = "cpu"
+steps = 20
+health = false
+
+[simulation.collision]
+kind = "SRT"
+viscosity = 0.1
+
+[[simulation.modules]]
+kind = "Particles"
+name = "particles"
+coupling = "one_way"
+capacity = 64
+
+[[init]]
+field = "u"
+expression = "0.03, 0.01"
+
+[[particles]]
+set = "particles"
+positions = [[2.5, 3.0, 0.0], [3.5, 8.0, 0.0], [6.25, 5.5, 0.0]]
+kind = "tracer"
+
+[[output]]
+kind = "ParticlesOutput"
+path = "outp"
+particles = "particles"
+attributes = ["id"]
+every = 5
+flush = 100

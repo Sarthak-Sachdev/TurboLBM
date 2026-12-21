@@ -1,0 +1,23 @@
+const int face = P.pf_outflow_face;
+const int dx = (face == 0) ? 1 : (face == 1) ? -1 : 0;
+const int dy = (face == 2) ? 1 : (face == 3) ? -1 : 0;
+const int dz = (face == 4) ? 1 : (face == 5) ? -1 : 0;
+const bool inner = CELL_GROUP_AT(celltype, nb_at(dx, dy, dz), kind) == KIND_FLUID;
+float hm[h_Q];
+float gm[Q];
+h_LOAD_IN(n, parity_h, hm);
+f_LOAD_IN(n, parity_f, gm);
+float un = 0.0f;
+for (int k = 1; k < Q; k++) un = un - (float)(CX[k] * dx + CY[k] * dy + CZ[k] * dz) * gm[k];
+const float lam = inner ? fmax(un, 0.0f) : 0.0f;
+const float r = 1.0f / (1.0f + lam);
+const int e = sparse_find(pf_out_h, n);
+const int ef = sparse_find(pf_out_f, n);
+for (int k = 0; k < h_Q; k++) {
+    const float old = FIELD_READ_C(pf_out_h, e, k);
+    h_WRITE_IN(n, k, parity_h, (lam > 0.0f) ? (old + lam * hm[k]) * r : old);
+}
+for (int k = 0; k < Q; k++) {
+    const float old = FIELD_READ_C(pf_out_f, ef, k);
+    f_WRITE_IN(n, k, parity_f, (lam > 0.0f) ? (old + lam * gm[k]) * r : old);
+}

@@ -1,0 +1,7 @@
+[module]
+name = "bad.unknown_stage"
+generator = "streaming.inplace"
+
+[[fragment]]
+stage = "colide"  # @@
+set = "f"

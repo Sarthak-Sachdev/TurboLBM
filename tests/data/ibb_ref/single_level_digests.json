@@ -1,0 +1,42 @@
+{
+ "cpu_D2Q9": {
+  "rho": "f7408d14c3ac7f3ae51ed6cc9bc22eb3fd9780d92ba578aba8d50bfccaad291a",
+  "u": "c996287d54b3864d336fd3772799dc5852cef6194ef51cd93c46cf979b6017ce",
+  "force": [
+   "0x1.03ac40d800000p-7",
+   "-0x1.7fc6d68000000p-15",
+   "0x0.0p+0"
+  ],
+  "links": 98
+ },
+ "cpu_D3Q19": {
+  "rho": "aa57856f9272378ff9aa9ced77cdb3ca5ed24a2b7f0e6e9fe66f60bca21e4ba3",
+  "u": "5bf2cf5db4643541f7cc15c7050e1cc9c32411c13f13fe1fb6a46a04b4f38121",
+  "force": [
+   "0x1.3fae387069800p-3",
+   "0x1.6018b6a9ad000p-4",
+   "0x1.149ddcb060000p-8"
+  ],
+  "links": 1588
+ },
+ "gpu_D2Q9": {
+  "rho": "f7408d14c3ac7f3ae51ed6cc9bc22eb3fd9780d92ba578aba8d50bfccaad291a",
+  "u": "c996287d54b3864d336fd3772799dc5852cef6194ef51cd93c46cf979b6017ce",
+  "force": [
+   "0x1.03ac40d800000p-7",
+   "-0x1.7fc6d68000000p-15",
+   "0x0.0p+0"
+  ],
+  "links": 98
+ },
+ "gpu_D3Q19": {
+  "rho": "aa57856f9272378ff9aa9ced77cdb3ca5ed24a2b7f0e6e9fe66f60bca21e4ba3",
+  "u": "5bf2cf5db4643541f7cc15c7050e1cc9c32411c13f13fe1fb6a46a04b4f38121",
+  "force": [
+   "0x1.3fae387069800p-3",
+   "0x1.6018b6a9ad000p-4",
+   "0x1.149ddcb060000p-8"
+  ],
+  "links": 1588
+ }
+}

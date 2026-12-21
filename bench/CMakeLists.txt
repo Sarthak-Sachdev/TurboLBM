@@ -1,0 +1,10 @@
+add_executable(turbolbm_bench main.cpp)
+target_link_libraries(turbolbm_bench PRIVATE turbolbm_sim turbolbm_warnings)
+target_compile_definitions(turbolbm_bench PRIVATE TURBOLBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+
+add_executable(turbolbm_m114 m114/main.cpp)
+target_link_libraries(turbolbm_m114 PRIVATE turbolbm_sim turbolbm_warnings)
+target_compile_definitions(turbolbm_m114 PRIVATE TURBOLBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+add_executable(turbolbm_kinfo m114/kinfo.cpp)
+target_link_libraries(turbolbm_kinfo PRIVATE turbolbm_sim turbolbm_warnings OpenCL::OpenCL)
+target_compile_definitions(turbolbm_kinfo PRIVATE TURBOLBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")

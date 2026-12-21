@@ -1,0 +1,21 @@
+double s64 = (double)f.pop[0];
+for (int k = 1; k < Q; k++) s64 = s64 + (double)f.pop[k];
+const double rho64 = s64 + 1.0;
+double j64[3] = {0.0, 0.0, 0.0};
+for (int k = 0; k < Q; k++) {
+    j64[0] = j64[0] + (double)CX[k] * (double)f.pop[k];
+    j64[1] = j64[1] + (double)CY[k] * (double)f.pop[k];
+    j64[2] = j64[2] + (double)CZ[k] * (double)f.pop[k];
+}
+double W64[Q];
+for (int k = 0; k < Q; k++) {
+    const int c2 = CX[k] * CX[k] + CY[k] * CY[k] + CZ[k] * CZ[k];
+    W64[k] = (Q == 9) ? ((c2 == 0) ? 4.0 / 9.0 : ((c2 == 1) ? 1.0 / 9.0 : 1.0 / 36.0)) : ((c2 == 0) ? 1.0 / 3.0 : ((c2 == 1) ? 1.0 / 18.0 : 1.0 / 36.0));
+}
+const double u0 = j64[0] / rho64, u1 = j64[1] / rho64, u2 = j64[2] / rho64;
+const double uu = (u0 * u0 + u1 * u1) + u2 * u2;
+for (int k = 0; k < Q; k++) {
+    const double cu = 3.0 * ((double)CX[k] * u0 + (double)CY[k] * u1 + (double)CZ[k] * u2);
+    const double feq64 = W64[k] * rho64 * (0.5 * (cu * cu - 3.0 * uu) + cu) + W64[k] * (rho64 - 1.0);
+    f.pop[k] = (float)((double)f.pop[k] - (double)f.omega * ((double)f.pop[k] - feq64));
+}

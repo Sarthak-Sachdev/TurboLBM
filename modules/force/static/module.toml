@@ -1,0 +1,20 @@
+[module]
+name     = "force.static"
+provides = ["force:f"]
+
+[[field]]
+name         = "force_static"
+element      = "f32"
+kind         = "vector(3)"
+mirror       = "mirrored"
+halo         = "none"
+persistence  = "checkpointed"
+si_exponents = [-2, -2, 1, 0]
+force        = true
+
+[[fragment]]
+stage  = "force"
+file   = "static_force.clh"
+after  = ["force.uniform"]
+reads  = ["force_static"]
+writes = ["F"]

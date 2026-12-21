@@ -1,0 +1,8 @@
+[module]
+name = "bad.unknown_field_kind"
+generator = "streaming.inplace"
+
+[[field]]
+name = "rho"
+element = "f32"
+kind = "tensor"  # @@

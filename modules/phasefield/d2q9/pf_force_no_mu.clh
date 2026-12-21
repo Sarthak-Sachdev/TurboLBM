@@ -1,0 +1,5 @@
+const float phi = h.phi;
+const float drho = P.rho_heavy - P.rho_light;
+const float mu = (48.0f * P.sigma / P.xi) * phi * (phi - 1.0f) * (phi - 0.5f) - (1.5f * P.sigma * P.xi) * h.lap;
+const float g[3] = { h.gx, h.gy, h.gz };
+for (int a = 0; a < 3; a++) F[a] = F[a] + ((mu * g[a] + f.rho * P.gravity[a]) + (-f.p * (1.0f / 3.0f) * drho * g[a]));

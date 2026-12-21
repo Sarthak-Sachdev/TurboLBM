@@ -1,0 +1,25 @@
+[module]
+name = "new.keys"
+generator = "streaming.inplace"
+
+[[celltype]]
+name = "kind"
+width = 2
+values = ["fluid", "wall", "ghost"]
+not_updated = ["wall", "ghost"]
+wall_like = ["wall"]
+
+[[fragment]]
+stage = "collide"
+set = "f"
+when = "force:f"
+flavours = ["moments-only", "lean"]
+reads = ["celltype:kind", "celltype_out:kind"]
+
+[[fragment]]
+stage = "collide"
+set = "f"
+when = "!force:f"
+
+[[lagrangian]]
+name = "markers"

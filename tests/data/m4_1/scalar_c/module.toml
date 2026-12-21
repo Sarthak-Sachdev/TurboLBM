@@ -1,0 +1,73 @@
+[module]
+name     = "test.scalar_c"
+requires = ["velocity:f"]
+provides = ["scalar_c"]
+
+[[param]]
+name             = "tau_C"
+type             = "f32"
+range            = [0.5, 1.0e30]
+range_open       = true
+
+[[param]]
+name    = "C_ref"
+type    = "f32"
+default = 1.0
+
+[[population_set]]
+name      = "h"
+lattice   = "d2q5"
+element   = "f32"
+reference = "P.C_ref"
+
+[[field]]
+name         = "C"
+element      = "f32"
+kind         = "scalar"
+mirror       = "mirrored"
+halo         = "read"
+persistence  = "derived"
+si_exponents = [0, 0, 0, 1]
+
+[[fragment]]
+stage  = "guard"
+set    = "h"
+file   = "scalar_guard.clh"
+reads  = ["celltype"]
+writes = ["h.update"]
+
+[[fragment]]
+stage  = "moments"
+set    = "h"
+file   = "scalar_moments.clh"
+reads  = ["h.pop", "P.C_ref"]
+writes = ["h.C"]
+
+[[fragment]]
+stage  = "equilibrium"
+set    = "h"
+file   = "scalar_equilibrium.clh"
+reads  = ["h.C", "f.u", "P.C_ref"]
+writes = ["h.feq"]
+
+[[fragment]]
+stage    = "observe"
+set      = "h"
+file     = "scalar_write.clh"
+flavours = ["writing", "moments-only"]
+reads    = ["h.C"]
+writes   = ["C"]
+
+[[fragment]]
+stage  = "relaxation"
+set    = "h"
+file   = "scalar_rate.clh"
+reads  = ["P.tau_C"]
+writes = ["h.omega"]
+
+[[fragment]]
+stage  = "collide"
+set    = "h"
+file   = "scalar_collide.clh"
+reads  = ["h.pop", "h.feq", "h.omega"]
+writes = ["h.pop"]

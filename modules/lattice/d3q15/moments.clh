@@ -1,0 +1,6 @@
+float s = f.pop[0];
+for (int k = 1; k < Q; k++) s = s + f.pop[k];
+f.rho = s + 1.0f;
+f.j[0] = f.pop[1] - f.pop[2] + f.pop[7] - f.pop[8] + f.pop[9] - f.pop[10] + f.pop[11] - f.pop[12] + f.pop[14] - f.pop[13];
+f.j[1] = f.pop[3] - f.pop[4] + f.pop[7] - f.pop[8] + f.pop[9] - f.pop[10] + f.pop[12] - f.pop[11] + f.pop[13] - f.pop[14];
+f.j[2] = f.pop[5] - f.pop[6] + f.pop[7] - f.pop[8] + f.pop[10] - f.pop[9] + f.pop[11] - f.pop[12] + f.pop[13] - f.pop[14];

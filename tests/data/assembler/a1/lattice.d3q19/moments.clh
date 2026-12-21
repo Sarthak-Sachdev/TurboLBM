@@ -1,0 +1,10 @@
+f.rho = 1.0f;
+f.j[0] = 0.0f;
+f.j[1] = 0.0f;
+f.j[2] = 0.0f;
+for (int k = 0; k < Q; k++) {
+    f.rho += f.pop[k];
+    f.j[0] += CX[k] * f.pop[k];
+    f.j[1] += CY[k] * f.pop[k];
+    f.j[2] += CZ[k] * f.pop[k];
+}

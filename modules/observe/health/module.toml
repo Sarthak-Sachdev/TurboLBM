@@ -1,0 +1,3 @@
+[module]
+name     = "observe.health"
+requires = ["velocity:f"]

@@ -1,0 +1,8 @@
+[module]
+name = "bad.unknown_element"
+generator = "streaming.inplace"
+
+[[field]]
+name = "rho"
+element = "f128"  # @@
+kind = "scalar"

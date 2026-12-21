@@ -1,0 +1,14 @@
+float s = f.pop[0];
+for (int k = 1; k < Q; k++) s = s + f.pop[k];
+float feq2[Q];
+const float uu = f.u[0] * f.u[0] + f.u[1] * f.u[1] + f.u[2] * f.u[2];
+const float C = -3.0f * uu;
+const float D0 = s;
+for (int k = 0; k < Q; k++) {
+    const float B = 3.0f * (CX[k] * f.u[0] + CY[k] * f.u[1] + CZ[k] * f.u[2]);
+    const float A = W[k] * f.rho;
+    feq2[k] = A * (0.5f * (B * B + C) + B) + W[k] * D0;
+}
+for (int k = 0; k < Q; k++) {
+    f.pop[k] = f.pop[k] - f.omega * (f.pop[k] - feq2[k]);
+}

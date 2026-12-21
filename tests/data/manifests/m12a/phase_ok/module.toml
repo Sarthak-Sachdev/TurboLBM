@@ -1,0 +1,22 @@
+[module]
+name = "ok.phase"
+generator = "streaming.inplace"
+
+[[pass]]
+name = "p_step"
+domain = "cells"
+phase = ["step"]
+
+[[pass]]
+name = "p_absent"
+domain = "cells"
+
+[[pass]]
+name = "p_all"
+domain = "cells"
+phase = ["finalise", "step", "geometry"]
+
+[[pass]]
+name = "p_geometry"
+domain = "cells"
+phase = ["geometry"]

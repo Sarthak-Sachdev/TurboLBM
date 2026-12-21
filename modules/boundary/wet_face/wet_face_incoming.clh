@@ -1,0 +1,11 @@
+if (CELL_HAS(celltype, wet_face)) {
+    const uint wv = CELL_GROUP(celltype, wet_face);
+    const int kind = (wv == WET_FACE_VELOCITY) ? 1 : ((wv == WET_FACE_PRESSURE) ? 2 : 3);
+    const int s = turbolbm_wf_face((int)xyz.x, (int)xyz.y, (int)xyz.z, P.bnd_nx, P.bnd_ny, P.bnd_nz, P.wf_faces, 1);
+    const int g = turbolbm_wf_face((int)xyz.x, (int)xyz.y, (int)xyz.z, P.bnd_nx, P.bnd_ny, P.bnd_nz, P.wf_faces, 0);
+    const float uz = (DIM == 3) ? FIELD_READ_C(u, n, 2) : 0.0f;
+    float wp[Q];
+    for (int k = 0; k < Q; k++) wp[k] = f.pop[k];
+    turbolbm_wf_rebuild(wp, kind, s, g, FIELD_READ_C(u, n, 0), FIELD_READ_C(u, n, 1), uz, FIELD_READ(rho, n));
+    for (int k = 0; k < Q; k++) f.pop[k] = wp[k];
+}

@@ -1,0 +1,150 @@
+# TurboLBM
+
+TurboLBM is a lattice Boltzmann solver for GPUs. The core is C++20, the compute kernels are OpenCL C assembled at run time from physics modules, and a Python package drives simulations from scripts.
+
+Status: early and under active development. It builds and is tested on Windows with NVIDIA GPUs; other platforms are not supported yet. The Python API may still change.
+
+## Features
+
+- **Lattices:** D2Q9, D3Q15, D3Q19, D3Q27.
+- **Collision models:** SRT (BGK), TRT, MRT (D2Q9, D3Q15, D3Q19), regularised and hybrid recursive regularised, cumulant (D3Q27, D3Q19).
+- **Turbulence:** Smagorinsky and WALE subgrid models, synthetic turbulence inflow.
+- **Boundaries:** walls, moving walls, interpolated bounce-back for curved walls, velocity inlet, pressure outlet, outflow, equilibrium, characteristic and regularised open boundaries, free slip, periodic, sponge layers.
+- **Geometry:** spheres, boxes, cylinders, cones, tori, half-spaces and triangle meshes (STL, OBJ), with boolean combinations; moving bodies and force on bodies.
+- **Multiphysics:** free surface with surface tension, two-phase phase-field model, thermal flow (D2Q5, D3Q7), tracer and two-way coupled particles.
+- **Grid refinement:** nested refined patches.
+- **Storage:** 32-bit populations, or 16-bit compressed storage to halve memory.
+- **Output:** fields, probes, plane samples, running statistics, checkpoints and restart (HDF5).
+- **Graphics (optional):** in-situ images (raster and ray-traced free surface), slices, Q-criterion surfaces, and a live window on Windows.
+
+## Requirements
+
+- Windows 10 or 11, x64.
+- Visual Studio 2022 with the "Desktop development with C++" workload (MSVC, CMake and Ninja come with it). LLVM `clang-cl` is optional (second compiler, used by the `clang` preset).
+- [vcpkg](https://github.com/microsoft/vcpkg), with the `VCPKG_ROOT` environment variable pointing to it. Dependencies (OpenCL, HDF5, toml++, xxHash, doctest) are installed automatically from `vcpkg.json` on the first configure.
+- Python 3.13 with `pip install nanobind numpy pytest` (for the Python package and its tests).
+- A GPU with an OpenCL 1.2 or newer driver (kernels are compiled as OpenCL C 1.2). Tested on NVIDIA GeForce RTX 5050 and Quadro RTX 4000. The Intel OpenCL CPU runtime also works and is used by some tests.
+
+## Build
+
+In PowerShell, from the repository root:
+
+```powershell
+. .\tools\env.ps1
+cmake --preset dev
+cmake --build --preset dev
+```
+
+`tools\env.ps1` finds Visual Studio, sets `VCPKG_ROOT` if it is not set, and picks Python 3.13 for the build (override with `TURBOLBM_PYTHON_EXE`). Other presets: `release` (optimised), `clang` (clang-cl, warnings as errors), `nographics` (solver without the graphics component).
+
+## Quick start (Python)
+
+Add the built package to the Python path:
+
+```powershell
+$env:PYTHONPATH = "build\dev\python"
+```
+
+A lid-driven cavity in 2D:
+
+```python
+import turbolbm as lb
+
+n = 128
+sim = lb.Simulation(shape=(n, n, 1), lattice="D2Q9", collision=lb.TRT(viscosity=0.02), devices="auto")
+sim.boundary("x-", lb.Wall())
+sim.boundary("x+", lb.Wall())
+sim.boundary("y-", lb.Wall())
+sim.boundary("y+", lb.MovingWall((0.1, 0.0, 0.0)))
+
+sim.run(20000)
+u = sim.fields["u"].host()      # numpy array, shape (n, n, 1, 2)
+print(u[n // 2, :, 0, 0])       # x velocity along the vertical centre line
+```
+
+`devices="auto"` uses the first GPU; `"gpu"`, `"cpu"` or `"<platform>:<device>"` select one explicitly. `examples/live_window_demo.py` runs 3D flow past a sphere in a live window.
+
+## Command-line runner
+
+Cases can also be described in a TOML file and run with `turbolbm-run`:
+
+```toml
+[simulation]
+shape = [34, 34]
+lattice = "D2Q9"
+devices = "auto"
+steps = 200
+
+[simulation.collision]
+kind = "TRT"
+viscosity = 0.032
+
+[[boundary]]
+face = "x-"
+condition = "Wall"
+
+[[boundary]]
+face = "x+"
+condition = "Wall"
+
+[[boundary]]
+face = "y-"
+condition = "Wall"
+
+[[boundary]]
+face = "y+"
+condition = "MovingWall"
+velocity = [0.1, 0.0]
+```
+
+```powershell
+build\dev\apps\turbolbm-run\turbolbm-run.exe cavity.toml --steps 1000
+```
+
+`turbolbm-run --help` lists the options, including restart from a checkpoint.
+
+## Tests
+
+```powershell
+ctest --test-dir build\dev -L "^l0$" --output-on-failure
+```
+
+| Label | Content | Device |
+|---|---|---|
+| `l0` | host-side unit tests | none |
+| `l1` | device unit tests and bit-identity checks | OpenCL |
+| `l2` | properties, multi-block runs | OpenCL |
+| `l3` | physical validation against reference solutions | OpenCL |
+| `py` | Python front end | OpenCL |
+
+Device tests run on the OpenCL CPU runtime unless you choose a device: set `TURBOLBM_TEST_DEVICE` to part of the device name (for example `RTX`) for the C++ tests, and `TURBOLBM_DEVICE=gpu` for the Python tests.
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `src/base` | errors, 16-bit codecs, exact sums |
+| `src/backend` | OpenCL devices, program cache |
+| `src/domain` | block partitioning |
+| `src/model` | module manifests, kernel assembler and code generators |
+| `src/render` | optional in-situ graphics |
+| `src/sim` | scheduler, driver, units, geometry, refinement, I/O, public API |
+| `modules` | physics modules: a `module.toml` manifest and OpenCL fragments each |
+| `python` | nanobind extension and the `turbolbm` Python package |
+| `apps/turbolbm-run` | command-line runner |
+| `tests` | test tiers `l0` to `l3` and `py` |
+| `bench` | benchmark harness |
+
+Each `src` layer depends only on the `src` layers listed above it.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and submit changes.
+
+## How it was built
+
+TurboLBM was written from scratch from a written specification and published papers, with much of the code produced by AI coding assistants under human review and an extensive test suite.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

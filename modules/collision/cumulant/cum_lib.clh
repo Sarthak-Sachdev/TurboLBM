@@ -1,0 +1,92 @@
+static inline void turbolbm_cum_lp(const float gm, const float g0, const float gp, const float x, float* k0, float* k1, float* k2)
+{
+    const float sg = gp + gm;
+    const float df = gp - gm;
+    *k0 = sg + g0;
+    *k1 = df - x * *k0;
+    *k2 = (sg - 2.0f * x * df) + (x * x) * *k0;
+}
+
+static inline void turbolbm_cum_lm(const float k0, const float k1, const float k2, const float x, float* pm, float* p0, float* pp)
+{
+    const float x2 = x * x;
+    *p0 = (k0 * (1.0f - x2) - 2.0f * x * k1) - k2;
+    *pm = ((k0 * (x2 - x) + k1 * (2.0f * x - 1.0f)) + k2) * 0.5f;
+    *pp = ((k0 * (x2 + x) + k1 * (2.0f * x + 1.0f)) + k2) * 0.5f;
+}
+
+static inline void turbolbm_cum_collide(float cg[27], const float rho, const float u, const float v, const float w, const float q1x, const float q1y, const float q1z, const float w1, const float w2)
+{
+    const float third = 0.33333334f;
+    const float ninth = 0.11111111f;
+    float cz[27], cy[27], ck[27];
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++) turbolbm_cum_lp(cg[9 * i + 3 * j], cg[9 * i + 3 * j + 1], cg[9 * i + 3 * j + 2], w, &cz[9 * i + 3 * j], &cz[9 * i + 3 * j + 1], &cz[9 * i + 3 * j + 2]);
+    for (int i = 0; i < 3; i++)
+        for (int c = 0; c < 3; c++) turbolbm_cum_lp(cz[9 * i + c], cz[9 * i + 3 + c], cz[9 * i + 6 + c], v, &cy[9 * i + c], &cy[9 * i + 3 + c], &cy[9 * i + 6 + c]);
+    for (int b = 0; b < 3; b++)
+        for (int c = 0; c < 3; c++) turbolbm_cum_lp(cy[3 * b + c], cy[9 + 3 * b + c], cy[18 + 3 * b + c], u, &ck[3 * b + c], &ck[9 + 3 * b + c], &ck[18 + 3 * b + c]);
+    const float drho = ck[0];
+    const float r = 1.0f / rho;
+    const float a200 = ck[18] + (u * u - drho * third);
+    const float a020 = ck[6] + (v * v - drho * third);
+    const float a002 = ck[2] + (w * w - drho * third);
+    const float a110 = ck[12] + u * v;
+    const float a101 = ck[10] + u * w;
+    const float a011 = ck[4] + v * w;
+    const float h = 0.5f * r;
+    const float c1 = w1 * h;
+    const float c2 = w2 * h;
+    const float t = (a200 + a020) + a002;
+    const float gx = -c1 * ((2.0f * a200 - a020) - a002) - c2 * t;
+    const float gy = gx + (3.0f * c1) * (a200 - a020);
+    const float gz = gx + (3.0f * c1) * (a200 - a002);
+    const float s110 = (1.0f - w1) * a110;
+    const float s101 = (1.0f - w1) * a101;
+    const float s011 = (1.0f - w1) * a011;
+    const float q1 = (1.0f - w1) * (a200 - a020) - (3.0f * rho) * (1.0f - 0.5f * w1) * (u * u * gx - v * v * gy);
+    const float q2 = (1.0f - w1) * (a200 - a002) - (3.0f * rho) * (1.0f - 0.5f * w1) * (u * u * gx - w * w * gz);
+    const float ts = (1.0f - w2) * t - (3.0f * rho) * (1.0f - 0.5f * w2) * ((u * u * gx + v * v * gy) + w * w * gz);
+    const float s200 = ((q1 + q2) + ts) * third;
+    const float s020 = s200 - q1;
+    const float s002 = s200 - q2;
+    float cq[27];
+    for (int p = 0; p < 27; p++) cq[p] = 0.0f;
+    cq[9] = q1x;
+    cq[3] = q1y;
+    cq[1] = q1z;
+    cq[18] = s200;
+    cq[6] = s020;
+    cq[2] = s002;
+    cq[12] = s110;
+    cq[10] = s101;
+    cq[4] = s011;
+    cq[22] = s011 * third + (s200 * s011 + 2.0f * s110 * s101) * r;
+    cq[16] = s101 * third + (s020 * s101 + 2.0f * s110 * s011) * r;
+    cq[14] = s110 * third + (s002 * s110 + 2.0f * s101 * s011) * r;
+    cq[24] = (s200 + s020) * third + (s200 * s020 + 2.0f * s110 * s110) * r;
+    cq[20] = (s200 + s002) * third + (s200 * s002 + 2.0f * s101 * s101) * r;
+    cq[8] = (s020 + s002) * third + (s020 * s002 + 2.0f * s011 * s011) * r;
+    const float r3 = r * third;
+    cq[26] = ((((s200 + s020) + s002) * ninth + (((s200 * s020 + s200 * s002) + s020 * s002) + 2.0f * ((s110 * s110 + s101 * s101) + s011 * s011)) * r3) +
+              ((s200 * s020 * s002 + 2.0f * ((s200 * s011 * s011 + s020 * s101 * s101) + s002 * s110 * s110)) + 8.0f * s110 * s101 * s011) * (r * r));
+    const float ce[3] = {1.0f, 0.0f, third};
+    const float mu[3] = {0.0f, -u, u * u};
+    const float mv[3] = {0.0f, -v, v * v};
+    const float mw[3] = {0.0f, -w, w * w};
+    const float bv[3] = {1.0f, -v, third + v * v};
+    const float bw[3] = {1.0f, -w, third + w * w};
+    float cd[27];
+    for (int a = 0; a < 3; a++)
+        for (int b = 0; b < 3; b++)
+            for (int c = 0; c < 3; c++) {
+                const float corr = (mu[a] * bv[b] * bw[c] + ce[a] * mv[b] * bw[c]) + ce[a] * ce[b] * mw[c];
+                cd[9 * a + 3 * b + c] = (drho * (ce[a] * ce[b] * ce[c]) - corr) + cq[9 * a + 3 * b + c];
+            }
+    for (int b = 0; b < 3; b++)
+        for (int c = 0; c < 3; c++) turbolbm_cum_lm(cd[3 * b + c], cd[9 + 3 * b + c], cd[18 + 3 * b + c], u, &cy[3 * b + c], &cy[9 + 3 * b + c], &cy[18 + 3 * b + c]);
+    for (int i = 0; i < 3; i++)
+        for (int c = 0; c < 3; c++) turbolbm_cum_lm(cy[9 * i + c], cy[9 * i + 3 + c], cy[9 * i + 6 + c], v, &cz[9 * i + c], &cz[9 * i + 3 + c], &cz[9 * i + 6 + c]);
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++) turbolbm_cum_lm(cz[9 * i + 3 * j], cz[9 * i + 3 * j + 1], cz[9 * i + 3 * j + 2], w, &cg[9 * i + 3 * j], &cg[9 * i + 3 * j + 1], &cg[9 * i + 3 * j + 2]);
+}

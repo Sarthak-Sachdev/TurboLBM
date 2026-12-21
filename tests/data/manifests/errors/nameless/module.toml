@@ -1,0 +1,6 @@
+[module]
+requires = []
+
+[[fragment]]
+stage = "colide"  # @@
+set = "f"

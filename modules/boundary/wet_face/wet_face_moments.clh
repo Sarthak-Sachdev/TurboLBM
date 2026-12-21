@@ -1,0 +1,16 @@
+if (CELL_HAS(celltype, wet_face)) {
+    const uint wv = CELL_GROUP(celltype, wet_face);
+    if (wv == WET_FACE_VELOCITY) {
+        f.u[0] = FIELD_READ_C(u, n, 0);
+        f.u[1] = FIELD_READ_C(u, n, 1);
+        f.u[2] = (DIM == 3) ? FIELD_READ_C(u, n, 2) : 0.0f;
+        const int s = turbolbm_wf_face((int)xyz.x, (int)xyz.y, (int)xyz.z, P.bnd_nx, P.bnd_ny, P.bnd_nz, P.wf_faces, 1);
+        if (s >= 0) f.u[s / 2] = 0.0f;
+    } else {
+        f.u[0] = f.j[0] / f.rho;
+        f.u[1] = f.j[1] / f.rho;
+        f.u[2] = f.j[2] / f.rho;
+        if (wv == WET_FACE_PRESSURE) f.rho = FIELD_READ(rho, n);
+    }
+    f.prescribed = true;
+}

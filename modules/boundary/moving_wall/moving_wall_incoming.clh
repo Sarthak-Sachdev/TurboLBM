@@ -1,0 +1,12 @@
+if (CELL_HAS(celltype, moving_adjacent)) {
+    for (int k = 1; k < Q; k++) {
+        const index_t y = nb[OPP[k]];
+        if (CELL_KIND(FIELD_READ(celltype, y)) == KIND_MOVING_WALL) {
+            const float ux = FIELD_READ_C(u, y, 0);
+            const float uy = FIELD_READ_C(u, y, 1);
+            const float uz = (DIM == 3) ? FIELD_READ_C(u, y, 2) : 0.0f;
+            const float cu = (float)CX[OPP[k]] * ux + (float)CY[OPP[k]] * uy + (float)CZ[OPP[k]] * uz;
+            f.pop[k] = f.pop[k] - 6.0f * W[k] * cu;
+        }
+    }
+}

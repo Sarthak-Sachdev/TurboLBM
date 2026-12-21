@@ -1,0 +1,1 @@
+if (!f_is_updated(celltype)) f.update = false;

@@ -1,0 +1,37 @@
+[module]
+name     = "boundary.pressure"
+requires = ["boundary.wall", "velocity:f", "one_step:f"]
+
+[[field]]
+name        = "outlet_u_prev"
+element     = "f32"
+kind        = "sparse(3)"
+halo        = "none"
+persistence = "checkpointed"
+entries     = { class = "kind:fluid", near = "kind:pressure", stencil = "lattice(f)" }
+initial     = "u"
+
+[[fragment]]
+stage  = "incoming"
+set    = "f"
+file   = "pressure_incoming.clh"
+before = ["boundary.wall_density_local", "boundary.moving_wall"]
+reads  = ["celltype", "nb", "rho", "outlet_u_prev", "f.pop"]
+writes = ["f.pop"]
+
+[[fragment]]
+stage    = "observe"
+set      = "f"
+file     = "pressure_observe.clh"
+flavours = ["lean", "writing"]
+reads    = ["celltype", "nb", "f.u"]
+writes   = ["outlet_u_prev"]
+
+[[uses]]
+field = "celltype"
+where = "lattice(f)"
+
+[[uses]]
+field   = "rho"
+where   = "lattice(f)"
+classes = ["kind:pressure"]

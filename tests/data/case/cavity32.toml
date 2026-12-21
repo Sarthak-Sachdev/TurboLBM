@@ -1,0 +1,30 @@
+# Reduced lid-driven cavity: N = 32 interior cells (34 x 34 with the wall layer), Re = 100, lid speed 0.1,
+# viscosity 0.1 * 32 / 100 = 0.032, TRT, D2Q9, 200 steps.
+
+[simulation]
+shape = [34, 34]
+lattice = "D2Q9"
+storage = "f32"
+devices = "cpu"
+steps = 200
+
+[simulation.collision]
+kind = "TRT"
+viscosity = 0.032
+
+[[boundary]]
+face = "x-"
+condition = "Wall"
+
+[[boundary]]
+face = "x+"
+condition = "Wall"
+
+[[boundary]]
+face = "y-"
+condition = "Wall"
+
+[[boundary]]
+face = "y+"
+condition = "MovingWall"
+velocity = [0.1, 0.0]

@@ -1,0 +1,63 @@
+[module]
+name = "m51c.gather"
+
+[[param]]
+name    = "scale"
+type    = "f32"
+default = 1.0
+range   = [0.0, 8.0]
+
+[[param]]
+name    = "shift"
+type    = "f32"
+default = 0.0
+range   = [0.0, 8.0]
+
+[[field]]
+name        = "a"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "checkpointed"
+
+[[field]]
+name        = "s"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "read"
+halo_width  = 2
+halo_shape  = "full"
+persistence = "checkpointed"
+
+[[field]]
+name        = "b"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "checkpointed"
+
+[[uses]]
+field = "s"
+where = [[1, 0, 0], [-1, 0, 0], [2, 0, 0], [0, -2, 0], [0, 0, 1]]
+by    = ["gather"]
+
+[[pass]]
+name   = "fill"
+domain = "cells(kind:fluid)"
+file   = "fill.clh"
+reads  = ["a"]
+writes = ["s"]
+phase  = ["step"]
+after  = ["fused"]
+
+[[pass]]
+name   = "gather"
+domain = "cells(kind:fluid)"
+file   = "gather.clh"
+reads  = ["s", "P.scale"]
+writes = ["b"]
+phase  = ["step"]
+after  = ["fill"]

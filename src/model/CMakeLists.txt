@@ -1,0 +1,5 @@
+file(GLOB_RECURSE TURBOLBM_MODEL_SRC CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
+add_library(turbolbm_model STATIC ${TURBOLBM_MODEL_SRC})
+target_include_directories(turbolbm_model PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
+target_link_libraries(turbolbm_model PUBLIC turbolbm_domain)
+target_link_libraries(turbolbm_model PUBLIC tomlplusplus::tomlplusplus)

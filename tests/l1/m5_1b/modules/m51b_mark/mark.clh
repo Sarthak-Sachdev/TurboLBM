@@ -1,0 +1,11 @@
+uint m51b_g = 0u;
+uint m51b_w = 0u;
+uint m51b_c = 0u;
+for (int k = 1; k < Q; k++) {
+    if (CELL_GROUP_AT(celltype, nb[k], phase) == PHASE_G) m51b_g = m51b_g + 1u;
+    if (CELL_HAS_AT(celltype, nb[k], wall_adjacent)) m51b_w = m51b_w + 1u;
+    if (CELL_GROUP_AT(celltype, nb[k], kind) == KIND_WALL) m51b_c = m51b_c + 1u;
+}
+if (CELL_GROUP(celltype, phase) == PHASE_I) {
+    CELL_SET(celltype_out, mark, (m51b_g & 1u) ? ((m51b_c & 1u) ? MARK_NEW : MARK_UP) : (((m51b_w + m51b_c) & 1u) ? MARK_DOWN : MARK_NONE));
+}

@@ -1,0 +1,42 @@
+static inline float turbolbm_open_dn(const float a0, const float a1, const float a2) {
+    return 1.5f * a0 - 2.0f * a1 + 0.5f * a2;
+}
+
+static inline float turbolbm_open_dt_c(const float am, const float ap) {
+    return 0.5f * (ap - am);
+}
+static inline float turbolbm_open_dt_lo(const float a0, const float a1, const float a2) {
+    return 0.5f * (-3.0f * a0 + 4.0f * a1 - a2);
+}
+static inline float turbolbm_open_dt_hi(const float a0, const float am1, const float am2) {
+    return 0.5f * (3.0f * a0 - 4.0f * am1 + am2);
+}
+
+static inline float turbolbm_open_us(void) {
+    return 0.01f;
+}
+
+static inline void turbolbm_open_target(const float k1, const float kt, const float rho_inf, const float s0[4], const float s1[4], const float s2[4], float out[4]) {
+    const float cs2 = 0.33333334f;
+    const float cs = 0.57735026f;
+    const float l5 = (s0[1] + cs) * (cs2 * turbolbm_open_dn(s0[0], s1[0], s2[0]) + s0[0] * cs * turbolbm_open_dn(s0[1], s1[1], s2[1]));
+    const float un_in = fmin(0.0f, s0[1]);
+    const float w_in = fmin(1.0f, -un_in / turbolbm_open_us());
+    const float ke_in = 0.5f * s0[0] * (un_in * un_in + w_in * (s0[2] * s0[2] + s0[3] * s0[3]));
+    const float l1 = k1 * cs2 * (s0[0] - rho_inf) + k1 * ke_in;
+    out[0] = s0[0] - (l5 + l1) / (2.0f * cs2);
+    out[1] = s0[1] - (l5 - l1) / (2.0f * s0[0] * cs);
+    for (int a = 2; a < 4; a++)
+        out[a] = (s0[1] >= 0.0f) ? s0[a] - s0[1] * turbolbm_open_dn(s0[a], s1[a], s2[a]) : s0[a] - kt * w_in * s0[a];
+}
+
+static inline float turbolbm_open_tau(const float tau0, const float cs_les2, const float sv[6]) {
+    const float ss = sv[0] * sv[0] + sv[1] * sv[1] + sv[2] * sv[2] + 2.0f * (sv[3] * sv[3] + sv[4] * sv[4] + sv[5] * sv[5]);
+    return tau0 + 3.0f * cs_les2 * sqrt(2.0f * ss);
+}
+
+static inline float turbolbm_open_neq(const float w, const float cx, const float cy, const float cz, const float pv[6]) {
+    const float cs2 = 0.33333334f;
+    const float qpi = (cx * cx - cs2) * pv[0] + (cy * cy - cs2) * pv[1] + (cz * cz - cs2) * pv[2] + 2.0f * (cx * cy * pv[3] + cx * cz * pv[4] + cy * cz * pv[5]);
+    return (w * 4.5f) * qpi;
+}

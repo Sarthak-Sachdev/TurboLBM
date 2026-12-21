@@ -1,0 +1,52 @@
+# The "drop on wall" case as a case file: 8^3, walls at z = 0 and z = 7, periodic in x and y, rho = 1, u = 0, sigma = 0, no force (the front end adds a zero body force), path A,
+# the fill level phi_in = clamp(0.5 - (|x - (3.5, 3.5, 1.5)| - 2.6), 0, 1) given as an expression; two steps. The same case is driven from Python (tests/py/m5_9/test_m59_case_files.py) and compared bit for bit.
+# Relative paths are resolved against the folder of this file: the tests copy it to their own folder first.
+
+[simulation]
+shape = [8, 8, 8]
+lattice = "D3Q19"
+storage = "f32"
+devices = "cpu"
+steps = 2
+modules_dir = "@MODULES@"
+
+[simulation.collision]
+kind = "TRT"
+viscosity = 0.1
+
+[[simulation.modules]]
+kind = "FreeSurface"
+sigma = 0.0
+
+[[boundary]]
+face = "x-"
+condition = "Periodic"
+
+[[boundary]]
+face = "x+"
+condition = "Periodic"
+
+[[boundary]]
+face = "y-"
+condition = "Periodic"
+
+[[boundary]]
+face = "y+"
+condition = "Periodic"
+
+[[boundary]]
+face = "z-"
+condition = "Wall"
+
+[[boundary]]
+face = "z+"
+condition = "Wall"
+
+[[init]]
+field = "fill_level"
+expression = "min(max(0.5 - (sqrt((x-3.5)**2 + (y-3.5)**2 + (z-1.5)**2) - 2.6), 0), 1)"
+
+[[output]]
+path = "out"
+fields = ["fill_level", "rho", "u"]
+every = 1

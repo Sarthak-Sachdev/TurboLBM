@@ -1,0 +1,33 @@
+[module]
+name     = "boundary.pf_equilibrium"
+requires = ["boundary.wall", "phasefield"]
+
+[[fragment]]
+stage  = "moments"
+set    = "f"
+file   = "pf_eq_moments.clh"
+after  = ["phasefield.d2q9", "phasefield.d3q19"]
+reads  = ["celltype"]
+writes = ["f.p", "f.prescribed"]
+
+[[fragment]]
+stage  = "velocity"
+set    = "f"
+file   = "pf_eq_velocity.clh"
+after  = ["phasefield.d2q9", "phasefield.d3q19"]
+reads  = ["celltype", "u"]
+writes = ["f.u"]
+
+[[fragment]]
+stage  = "outgoing"
+set    = "h"
+file   = "pf_eq_outgoing_h.clh"
+reads  = ["celltype", "h.feq"]
+writes = ["h.pop"]
+
+[[fragment]]
+stage  = "outgoing"
+set    = "f"
+file   = "pf_eq_outgoing_f.clh"
+reads  = ["celltype", "f.feq"]
+writes = ["f.pop"]

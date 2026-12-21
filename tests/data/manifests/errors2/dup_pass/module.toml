@@ -1,0 +1,11 @@
+[module]
+name = "bad.dup_pass"
+generator = "streaming.inplace"
+
+[[pass]]
+name = "p"
+domain = "cells"
+
+[[pass]]  # @@
+name = "p"
+domain = "cells"

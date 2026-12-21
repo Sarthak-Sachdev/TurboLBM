@@ -1,0 +1,16 @@
+static inline float turbolbm_sp_chi(const int x, const int y, const int z, const int nx, const int ny, const int nz, const int faces, const int t, const int bounded, const float chi) {
+    if (((bounded & 1) != 0 && (x == 0 || x == nx - 1)) || ((bounded & 2) != 0 && (y == 0 || y == ny - 1)) || ((bounded & 4) != 0 && (z == 0 || z == nz - 1))) return 0.0f;
+    float out = 0.0f;
+    for (int g = 0; g < 6; g++) {
+        if (((faces >> g) & 1) == 0) continue;
+        const int a = g / 2;
+        const int c = (a == 0) ? x : ((a == 1) ? y : z);
+        const int e = (a == 0) ? nx : ((a == 1) ? ny : nz);
+        const int k = (g % 2 == 0) ? c : e - 1 - c;
+        if (k < 1 || k > t) continue;
+        const float xi = ((float)t + 0.5f - (float)k) / (float)t;
+        const float sig = 12.20703125f * (1.0f - xi) * (xi * xi * xi * xi);
+        out = fmax(out, sig);
+    }
+    return chi * out;
+}

@@ -1,0 +1,89 @@
+[module]
+name     = "boundary.pf_outflow"
+requires = ["boundary.wall", "phasefield"]
+
+[[param]]
+name    = "pf_outflow_face"
+type    = "i32"
+default = 1
+
+[[celltype]]
+name   = "pf_outflow"
+width  = 1
+values = ["clear", "set"]
+
+[[field]]
+name        = "pf_out_h"
+element     = "f32"
+kind        = "sparse(19)"
+halo        = "none"
+persistence = "scratch"
+entries     = { class = "pf_outflow" }
+
+[[field]]
+name        = "pf_out_f"
+element     = "f32"
+kind        = "sparse(19)"
+halo        = "none"
+persistence = "scratch"
+entries     = { class = "pf_outflow" }
+
+[[fragment]]
+stage    = "incoming"
+set      = "h"
+file     = "pf_out_store_h.clh"
+flavours = ["lean", "writing"]
+reads    = ["celltype", "h.pop"]
+writes   = ["pf_out_h"]
+
+[[fragment]]
+stage    = "incoming"
+set      = "f"
+file     = "pf_out_store_f.clh"
+flavours = ["lean", "writing"]
+reads    = ["celltype", "f.pop"]
+writes   = ["pf_out_f"]
+
+[[fragment]]
+stage  = "moments"
+set    = "h"
+file   = "pf_out_moments.clh"
+after  = ["phasefield.d2q9/pf_phase_moments", "phasefield.d3q19/pf_phase_moments"]
+reads  = ["celltype", "nb", "phi", "h.phi", "P.pf_outflow_face"]
+writes = ["h.gx", "h.gy", "h.gz", "h.lap"]
+
+[[pass]]
+name      = "pf_outflow_copy"
+generator = "boundary.pf_outflow.copy"
+domain    = "cells"
+reads     = ["celltype", "h:incoming", "f:incoming", "P.pf_outflow_face"]
+writes    = ["h:incoming", "f:incoming"]
+phase     = ["step"]
+after     = ["fused"]
+before    = ["pf_phi"]
+
+[[pass]]
+name   = "pf_outflow"
+domain = "cells(pf_outflow)"
+file   = "pf_outflow.clh"
+reads  = ["celltype:kind", "pf_out_h", "pf_out_f", "h:incoming", "f:incoming", "P.pf_outflow_face"]
+writes = ["h:incoming", "f:incoming"]
+phase  = ["step"]
+after  = ["pf_outflow_copy"]
+before = ["pf_phi"]
+
+[[uses]]
+field = "phi"
+where = "lattice(h)"
+by    = ["boundary.pf_outflow/pf_out_moments"]
+
+[[uses]]
+field = "celltype"
+where = "lattice(h)"
+by    = ["boundary.pf_outflow/pf_out_moments"]
+
+[[uses]]
+field = "celltype"
+part  = "kind"
+where = "faces"
+by    = ["pf_outflow"]

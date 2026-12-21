@@ -1,0 +1,11 @@
+if (CELL_KIND(celltype) == KIND_FLUID) {
+    const float chi = turbolbm_sp_chi((int)xyz.x, (int)xyz.y, (int)xyz.z, P.sp_nx, P.sp_ny, P.sp_nz, P.sp_faces, P.sp_thickness, P.sp_bounded, P.sp_chi);
+    if (chi > 0.0f) {
+        const float h = 0.5f * chi;
+        const float d = 1.0f + h;
+        f.rho = 1.0f + ((f.rho - 1.0f) + h * (P.sp_rho - 1.0f)) / d;
+        f.j[0] = (f.j[0] + h * P.sp_rho * P.sp_u[0]) / d;
+        f.j[1] = (f.j[1] + h * P.sp_rho * P.sp_u[1]) / d;
+        f.j[2] = (f.j[2] + h * P.sp_rho * P.sp_u[2]) / d;
+    }
+}

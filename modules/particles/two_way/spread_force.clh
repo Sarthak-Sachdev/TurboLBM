@@ -1,0 +1,3 @@
+F[0] += FIELD_READ_C(force_spread, n, 0);
+F[1] += FIELD_READ_C(force_spread, n, 1);
+F[2] += FIELD_READ_C(force_spread, n, 2);

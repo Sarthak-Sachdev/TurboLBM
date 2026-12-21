@@ -1,0 +1,1 @@
+FIELD_WRITE(s, n, FIELD_READ(a, n) * 2.0f + 1.0f);

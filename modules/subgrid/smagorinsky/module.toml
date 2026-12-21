@@ -1,0 +1,33 @@
+[module]
+name      = "subgrid.smagorinsky"
+requires  = ["collide:f"]
+conflicts = ["mrt:f"]
+provides  = ["subgrid:f", "subgrid_local:f"]
+
+[[param]]
+name    = "les_cs"
+type    = "f32"
+default = 0.1
+range   = [0.0, 1.0]
+warn_range       = [0.0, 0.3]
+warn_requirement = "CORE-29"
+
+[[fragment]]
+stage    = "relaxation"
+set      = "f"
+file     = "smagorinsky.clh"
+when     = "force:f"
+flavours = ["lean", "writing", "moments-only"]
+after    = ["collision.srt", "collision.trt", "collision.rr", "collision.hrr", "collision.srt_projected", "collision.trt_projected", "collision.cumulant", "collision.cumulant_d3q19"]
+reads    = ["f.pop", "f.feq", "f.u", "F", "f.rho", "P.omega", "P.les_cs"]
+writes   = ["f.omega"]
+
+[[fragment]]
+stage    = "relaxation"
+set      = "f"
+file     = "smagorinsky_noforce.clh"
+when     = "!force:f"
+flavours = ["lean", "writing", "moments-only"]
+after    = ["collision.srt", "collision.trt", "collision.rr", "collision.hrr", "collision.srt_projected", "collision.trt_projected", "collision.cumulant", "collision.cumulant_d3q19"]
+reads    = ["f.pop", "f.feq", "f.rho", "P.omega", "P.les_cs"]
+writes   = ["f.omega"]

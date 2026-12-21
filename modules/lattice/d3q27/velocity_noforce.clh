@@ -1,0 +1,5 @@
+if (!f.prescribed) {
+    f.u[0] = f.j[0] / f.rho;
+    f.u[1] = f.j[1] / f.rho;
+    f.u[2] = f.j[2] / f.rho;
+}

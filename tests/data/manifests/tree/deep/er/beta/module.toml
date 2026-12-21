@@ -1,0 +1,4 @@
+[module]
+name = "beta"
+generator = "streaming.inplace"
+requires = ["alpha"]

@@ -1,0 +1,12 @@
+static inline float turbolbm_reg_ddx(const int km, const float vm, const int fm, const float vm2, const float q0, const int kp, const float vp, const int fp, const float vp2)
+{
+    if (km == 0 && kp == 0) return 0.5f * (vp - vm);
+    if (km == 0 && kp == 1) return (4.0f / 3.0f) * vp - q0 - vm * (1.0f / 3.0f);
+    if (km == 1 && kp == 0) return vp * (1.0f / 3.0f) + q0 - (4.0f / 3.0f) * vm;
+    if (km == 1 && kp == 1) return vp - vm;
+    if (km == 0 && kp == 2) return fm != 0 ? 0.5f * (3.0f * q0 - 4.0f * vm + vm2) : q0 - vm;
+    if (km == 2 && kp == 0) return fp != 0 ? 0.5f * (-3.0f * q0 + 4.0f * vp - vp2) : vp - q0;
+    if (km == 1 && kp == 2) return 2.0f * (q0 - vm);
+    if (km == 2 && kp == 1) return 2.0f * (vp - q0);
+    return 0.0f;
+}

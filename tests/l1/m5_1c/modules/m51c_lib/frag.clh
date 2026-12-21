@@ -1,0 +1,1 @@
+FIELD_WRITE(c, n, m51c_mix(FIELD_READ(a, n), 1.0f));

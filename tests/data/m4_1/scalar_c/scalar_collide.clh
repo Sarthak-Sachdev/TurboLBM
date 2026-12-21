@@ -1,0 +1,3 @@
+for (int k = 0; k < h_Q; k++) {
+    h.pop[k] = h.pop[k] - h.omega * (h.pop[k] - h.feq[k]);
+}

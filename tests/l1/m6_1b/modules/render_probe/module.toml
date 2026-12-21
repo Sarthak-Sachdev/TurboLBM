@@ -1,0 +1,13 @@
+[module]
+name = "test.render_probe"
+
+[[field]]
+name         = "iso"
+element      = "f32"
+kind         = "scalar"
+mirror       = "mirrored"
+halo         = "read"
+halo_width   = 1
+halo_shape   = "full"
+persistence  = "checkpointed"
+si_exponents = [0, 0, 0, 0]

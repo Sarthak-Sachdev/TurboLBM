@@ -1,0 +1,11 @@
+[module]
+name     = "free_surface.curvature"
+requires = ["free_surface"]
+
+[[field]]
+name        = "curvature"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "scratch"

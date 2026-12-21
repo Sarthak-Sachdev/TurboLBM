@@ -1,0 +1,6 @@
+const float inv = 1.0f / f.rho;
+if (!f.prescribed) {
+    f.u[0] = (f.j[0] + 0.5f * F[0]) * inv;
+    f.u[1] = (f.j[1] + 0.5f * F[1]) * inv;
+    f.u[2] = (f.j[2] + 0.5f * F[2]) * inv;
+}

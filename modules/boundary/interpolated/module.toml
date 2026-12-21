@@ -1,0 +1,32 @@
+[module]
+name     = "boundary.interpolated"
+requires = ["boundary.wall", "one_step:f"]
+
+[[field]]
+name        = "ibb_q"
+element     = "f32"
+kind        = "sparse(19)"
+per_direction = true
+halo        = "none"
+persistence = "checkpointed"
+entries     = { class = "kind:fluid", user = true }
+
+[[fragment]]
+stage  = "incoming"
+set    = "f"
+file   = "ibb_incoming.clh"
+after  = ["boundary.pressure", "boundary.wall_density_local", "boundary.moving_wall", "boundary.stg"]
+reads  = ["celltype", "nb", "ibb_q", "f.pop"]
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "outgoing"
+set    = "f"
+file   = "ibb_outgoing.clh"
+after  = ["boundary.equilibrium", "boundary.sponge"]
+reads  = ["celltype", "nb", "ibb_q", "f.pop"]
+writes = ["f.pop"]
+
+[[uses]]
+field = "celltype"
+where = "lattice(f)"

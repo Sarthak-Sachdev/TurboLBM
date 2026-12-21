@@ -1,0 +1,44 @@
+[module]
+name     = "collision.cumulant"
+requires = ["equilibrium:f", "velocity:f"]
+provides = ["collide:f"]
+
+[[param]]
+name       = "omega"
+type       = "f32"
+range      = [0.0, 2.0]
+range_open = true
+shear_rate = true
+
+[[param]]
+name       = "cum_omega_bulk"
+type       = "f32"
+default    = 1.0
+range      = [0.0, 2.0]
+range_open = true
+
+[[library]]
+file = "cum_lib.clh"
+
+[[fragment]]
+stage  = "relaxation"
+set    = "f"
+file   = "cum_rate.clh"
+reads  = ["P.omega"]
+writes = ["f.omega"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "cum_collide.clh"
+when   = "force:f"
+reads  = ["f.pop", "f.rho", "f.u", "F", "f.omega", "P.cum_omega_bulk"]
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "cum_collide_noforce.clh"
+when   = "!force:f"
+reads  = ["f.pop", "f.rho", "f.u", "f.omega", "P.cum_omega_bulk"]
+writes = ["f.pop"]

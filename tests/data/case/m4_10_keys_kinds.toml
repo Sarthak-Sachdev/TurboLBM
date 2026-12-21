@@ -1,0 +1,44 @@
+# One table of every kind of [[simulation.modules]], each with ITS OWN keys only (one key per line). The test inserts the key of every other kind into every table: each kind accepts its own keys only.
+
+[simulation]
+shape = [12, 10, 8]
+lattice = "D3Q19"
+devices = "cpu"
+steps = 4
+
+[[simulation.modules]]
+kind = "BodyForce"
+vector = [1e-5, 0.0, 0.0]
+
+[[simulation.modules]]
+kind = "Subgrid"
+model = "smagorinsky"
+constant = 0.1
+
+[[simulation.modules]]
+kind = "Thermal"
+tau = 0.8
+beta = 0.2
+gravity = [0.0, -0.01, 0.0]
+T0 = 1.0
+T_ref = 1.0
+storage = "f32"
+
+[[simulation.modules]]
+kind = "Particles"
+name = "particles"
+kernel = "phi2"
+integrator = "euler"
+coupling = "two_way"
+capacity = 256
+
+[[simulation.modules]]
+kind = "PhaseField"
+rho_light = 0.1
+rho_heavy = 1.0
+nu_light = 0.1
+nu_heavy = 0.1
+sigma = 0.001
+xi = 4.0
+mobility = 0.02
+gravity = [0.0, -1e-6, 0.0]

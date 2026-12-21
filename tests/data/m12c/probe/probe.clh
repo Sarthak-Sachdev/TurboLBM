@@ -1,0 +1,3 @@
+FIELD_WRITE(probe_scalar, n, P.probe_p);
+FIELD_WRITE(probe_array, n, P.probe_arr[0] + 10.0f * P.probe_arr[1] + 100.0f * P.probe_arr[2] + 1000.0f * P.probe_arr[3]);
+FIELD_WRITE(probe_int, n, (float)P.probe_n + 0.5f * P.probe_q);

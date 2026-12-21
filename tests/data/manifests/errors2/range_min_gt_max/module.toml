@@ -1,0 +1,8 @@
+[module]
+name = "bad.range_min_gt_max"
+generator = "streaming.inplace"
+
+[[param]]
+name = "omega"
+type = "f32"
+range = [2.0, 0.0]  # @@

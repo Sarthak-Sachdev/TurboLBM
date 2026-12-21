@@ -1,0 +1,11 @@
+build/
+out/
+__pycache__/
+*.pyc
+.venv/
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
+/test-output/
+/bench/results/

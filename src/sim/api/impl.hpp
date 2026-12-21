@@ -1,0 +1,352 @@
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <filesystem>
+#include <map>
+#include <memory>
+#include <optional>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "backend/backend.hpp"
+#include "model/lattice/lattice.hpp"
+#include "turbolbm/turbolbm.hpp"
+#include "sim/api/engine.hpp"
+#include "sim/api/image_decls.hpp"
+#include "sim/core/gpu_stats.hpp"
+#include "sim/geometry/faces.hpp"
+#include "sim/geometry/posed.hpp"
+#include "sim/geometry/shapes.hpp"
+#include "sim/io/checkpoint/checkpoint.hpp"
+#include "sim/io/output/particles.hpp"
+#include "sim/io/output/series.hpp"
+#include "sim/lagrangian/particle_set.hpp"
+#include "sim/refine/multilevel.hpp"
+#include "sim/units/units.hpp"
+
+namespace turbolbm::sim::run {
+struct Manifest;
+}
+
+namespace turbolbm {
+
+struct Simulation::Impl {
+    using Path = std::filesystem::path;
+    static constexpr std::size_t npos = static_cast<std::size_t>(-1);
+
+    struct GeomDecl {
+        ShapeSpec shape;
+        std::string kind;
+        std::optional<std::array<double, 3>> velocity;
+        std::uint32_t force_user = 0;
+        std::optional<std::size_t> motion;
+        std::optional<double> temperature;
+        turbolbm::sim::geo::ShapePtr built;
+    };
+    struct InitDecl {
+        std::string field, expression;
+        std::map<std::string, double> constants;
+        bool si = false;
+    };
+    struct Op {
+        bool geometry = true;
+        std::size_t index = 0;
+        bool fill = false;
+    };
+    struct FillDecl {
+        ShapeSpec shape;
+    };
+    struct FaceDecl {
+        std::string face;
+        FaceCondition cond;
+        turbolbm::sim::geo::FaceSpec spec;
+    };
+    struct BodyInfo {
+        std::uint32_t user = 0;
+        std::array<double, 3> R{};
+        std::uint32_t slot = 0;
+        bool force = false;
+        bool is_force() const { return user != 0 || (slot != 0 && force); }
+    };
+    struct MovingBody {
+        std::uint32_t body = 0;
+        std::uint32_t slot = 0;
+        ShapeSpec shape;
+        Motion motion;
+        bool force = false;
+        double scale = 1.0;
+        turbolbm::sim::geo::ShapePtr declared;
+        double r_max = 0.0;
+        std::array<double, 3> Xv{};
+        double thv = 0.0;
+        std::uint64_t tv = 0;
+        std::array<double, 3> ctr{};
+        std::vector<std::uint64_t> cells;
+        std::vector<std::array<double, 3>> cX;
+        std::vector<double> cth;
+        std::optional<double> temperature;
+    };
+    struct DiagDecl {
+        std::string name;
+        std::uint32_t body = 0;
+        std::uint64_t every = 1, start = 0;
+        std::uint32_t flush = 1000;
+        std::size_t series = npos;
+        std::vector<std::array<double, 7>> rows;
+    };
+    struct OutputDecl {
+        Path path;
+        std::vector<std::string> fields;
+        std::uint64_t every = 1;
+        std::optional<std::array<std::array<std::uint32_t, 3>, 2>> box;
+        std::uint32_t stride = 1;
+        std::vector<std::string> formats;
+        std::string series;
+        std::unique_ptr<turbolbm::sim::out::FieldOutput> writer;
+    };
+    struct ParticleOutDecl {
+        Path path;
+        std::string set;
+        std::vector<std::string> attributes;
+        std::uint64_t every = 1;
+        std::uint32_t flush = 1000;
+        std::vector<std::string> formats;
+        std::string series;
+        turbolbm::sim::lagrangian::SampleSpec spec;
+        std::size_t sampler = npos;
+        std::unique_ptr<turbolbm::sim::out::ParticleOutput> writer;
+    };
+    struct PendingParticles {
+        std::string set, kind;
+        std::vector<std::array<double, 3>> positions, force;
+        bool si = false;
+    };
+    struct CheckpointDecl {
+        Path path;
+        std::uint64_t every = 0;
+        std::uint32_t keep = 2;
+    };
+
+    struct Needs {
+        bool moving = false, pressure = false, equilibrium = false, open = false;
+        bool wet = false, ibb = false;
+        bool outflow = false;
+        int outflow_face = -1, outflow_faces = 0;
+    };
+    Needs needs() const;
+    bool thermal_on() const { return opt.thermal.has_value(); }
+    std::vector<std::string> test_faults;
+    bool pf_on() const { return opt.phase_field.has_value(); }
+    void check_cum_declarations() const;
+    void check_reg_declarations() const;
+    void check_wale_declarations() const;
+    void check_open_declarations() const;
+    void add_open_model(turbolbm::model::ModelConfig&) const;
+    std::string open_describe() const;
+    void check_bnd_declarations() const;
+    void add_bnd_model(turbolbm::model::ModelConfig&) const;
+    void check_bnd_model(const turbolbm::model::ModelConfig&, const turbolbm::model::ModuleRegistry&) const;
+    void check_ibb_cells(const turbolbm::sim::geo::Grid&, const std::vector<std::int32_t>& src, const std::string& where = "") const;
+    std::uint64_t ibb_list(const turbolbm::sim::geo::Grid&, const std::vector<std::int32_t>& src, turbolbm::sim::api::Engine&) const;
+    struct IbbRows {
+        std::vector<std::uint64_t> cells;
+        std::vector<std::array<float, 27>> rows;
+    };
+    IbbRows ibb_rows(const turbolbm::sim::geo::Grid&, const std::vector<std::int32_t>& src, const std::array<double, 3>& origin, const std::array<double, 3>& step) const;
+    static std::vector<std::byte> ibb_payload(const IbbRows&, std::uint32_t components);
+    std::string bnd_describe() const;
+    std::uint64_t ibb_entries = 0;
+    std::vector<std::array<std::uint64_t, 2>> ibb_patch_entries;
+
+    Options opt;
+    const turbolbm::Lattice* lat = nullptr;
+    int dim = 3;
+    std::optional<turbolbm::sim::Units> units;
+    std::vector<GeomDecl> geoms;
+    std::vector<ShapeSpec> restored_smooth;
+    std::vector<InitDecl> inits;
+    std::vector<Op> ops;
+    std::vector<FillDecl> fills;
+    std::vector<FaceDecl> faces;
+    std::optional<std::array<double, 3>> body_force;
+    std::optional<double> subgrid_cs;
+    std::string subgrid_model;
+    std::optional<SyntheticTurbulence> stg_force;
+    std::optional<SyntheticTurbulence> stg_velocity;
+    std::vector<BodyInfo> bodies;
+    std::uint32_t n_force = 0;
+    std::vector<DiagDecl> diags;
+    std::vector<OutputDecl> outs;
+    std::vector<ParticleOutDecl> pouts;
+    std::vector<turbolbm::Images> images;
+    std::optional<turbolbm::Window> window;
+    std::vector<PendingParticles> pending_particles;
+    std::optional<CheckpointDecl> ckpt;
+    std::vector<std::pair<std::string, std::vector<double>>> params;
+    std::vector<MovingBody> moving;
+    bool jump_warned = false;
+    std::uint64_t empty_base = 0;
+    std::uint64_t empty_logged = 0;
+    std::uint64_t body_moves = 0;
+    double body_move_seconds = 0.0;
+    std::uint64_t chunk_t0 = 0;
+
+    bool finalized = false;
+    bool stopped_flag = false;
+    StopReason stop_why = StopReason::none;
+    std::string status = "running";
+    std::string started_utc, ended_utc, message;
+    std::uint64_t last_written_ckpt = 0;
+    bool has_ckpt = false;
+    std::string script_sha;
+    std::optional<std::pair<std::string, std::string>> script_record_only;
+    Path modules_path;
+    std::shared_ptr<turbolbm::backend::Device> device;
+    std::unique_ptr<turbolbm::sim::api::Engine> engine;
+    std::vector<turbolbm::sim::refine::PatchDecl> refinements;
+    std::vector<turbolbm::sim::refine::PatchGeometry> refine_geoms;
+    std::unique_ptr<turbolbm::sim::refine::MultiLevelEngine> ml_engine;
+    std::unique_ptr<turbolbm::sim::GpuFieldOps> gpu_ops;
+    std::vector<turbolbm::sim::SpanwiseStatsBuffer> spanwise_stats;
+    std::vector<std::unique_ptr<turbolbm::sim::api::ImageRuntime>> image_rt;
+    std::unique_ptr<turbolbm::sim::api::WindowRuntime> window_rt;
+    bool restore_halo_only = false;
+    std::vector<turbolbm::sim::Warning> own_warnings;
+    std::map<std::string, std::uint64_t> read_at;
+
+    explicit Impl(Options);
+
+    void require_open(const char* call) const;
+    void add_body_force(std::array<double, 3>);
+    void add_subgrid(std::string model, double constant);
+    void add_synthetic_turbulence(const SyntheticTurbulence&);
+    Body geometry_add(const ShapeSpec&, std::string kind, std::optional<std::array<double, 3>> velocity, bool force_body, std::optional<double> temperature);
+    Body geometry_add_moving(const ShapeSpec&, const Motion&, bool force_body, std::optional<double> temperature);
+    void boundary(std::string face, const FaceCondition&);
+    void init(std::string field, std::string expression, std::map<std::string, double> constants, bool si);
+    void diagnostic_force(std::string name, Body, std::uint64_t every, std::uint32_t flush, std::uint64_t start);
+    std::vector<std::array<double, 7>> diagnostic_values(const std::string& name);
+    Simulation::ForceValue forces(Body);
+    void output_fields(std::string path, std::vector<std::string> fields, std::uint64_t every, std::optional<std::array<std::array<std::uint32_t, 3>, 2>> box, std::uint32_t stride, std::vector<std::string> formats);
+    void checkpoint(std::filesystem::path path, std::uint64_t every, std::uint32_t keep);
+    void output_images(const Images&);
+    void live_window(const Window&);
+    bool show();
+    bool show_headless = false;
+    std::vector<turbolbm::Images> image_views() const;
+    void set_parameter(std::string name, std::vector<double> value);
+    std::vector<std::string> field_names();
+    FieldArray field_host(const std::string& name);
+    void field_upload(const std::string& name, const FieldArray& base, const FieldArray& edited);
+    std::string describe();
+    std::vector<std::string> warnings();
+    std::uint64_t time() const { return ml_engine ? ml_engine->step() : (engine ? engine->step() : 0); }
+
+    std::uint32_t add_refinement(std::array<std::uint32_t, 3> lo, std::array<std::uint32_t, 3> hi, std::uint32_t parent);
+    std::size_t patch_count() const;
+    RefinementPatch patch_info(std::size_t patch) const;
+    FieldArray field_host_patch(const std::string& name, std::size_t patch);
+    FieldArray field_slice(const std::string& name, const std::vector<std::uint32_t>& z_indices, std::size_t patch,
+                           std::optional<std::array<std::uint32_t, 4>> xy_box);
+    ProbeLines probe_lines_z(const std::string& name, const std::vector<std::array<std::uint32_t, 2>>& ij_list, std::size_t patch);
+    void spanwise_stats_reset(std::size_t patch);
+    void spanwise_stats_accum(std::size_t patch);
+    SpanwiseStats spanwise_stats_read(std::size_t patch);
+    std::uint64_t patch_time(std::size_t patch) const;
+    void finalize_refined();
+    void check_ibb_interfaces(std::size_t patch, const turbolbm::sim::geo::Grid& grid, const std::vector<std::int32_t>& src, const std::vector<std::uint8_t>* thermal_rule = nullptr) const;
+    bool buoyancy_active(const std::string& name = {}, const std::vector<double>& value = {}) const;
+    void run_refined(std::uint64_t steps);
+    void restart_refined(const turbolbm::sim::ckpt::Loaded&);
+    void write_checkpoint_refined();
+    Simulation::ForceValue forces_refined(Body b);
+
+    void fill(const ShapeSpec&);
+    FsMass mass_total();
+    FsCurvature curvature_sums(double kappa_t);
+    void check_output_fields() const;
+    void fs_check_declarations() const;
+    void pf_check_declarations() const;
+    void fs_fill_one(const FillDecl&, std::vector<float>& out) const;
+    void fs_prepare_read(const std::string& field);
+    void fs_add_modules(turbolbm::model::ModelConfig&) const;
+    bool fs_on() const { return opt.free_surface.has_value(); }
+    FieldArray fs_phase_view();
+    void fs_refuse_host_write(const std::string& field) const;
+
+    void finalize();
+    turbolbm::model::ModelConfig build_config() const;
+    std::array<bool, 3> periodic_axes() const;
+    std::vector<std::shared_ptr<turbolbm::backend::Device>> open_engine_devices() const;
+    turbolbm::sim::DriverOptions driver_options() const;
+    void after_open();
+    void check_script();
+    void undo_open();
+
+    const Particles& particle_decl(const std::string& name) const;
+    void particles_add(const std::string& set, std::vector<std::array<double, 3>> positions, std::string kind, std::vector<std::array<double, 3>> force, bool si);
+    void particles_set_force(const std::string& set, std::vector<std::uint64_t> ids, std::vector<std::array<double, 3>> forces);
+    turbolbm::sim::lagrangian::ParticleImage particles_image(const std::string& set);
+    void output_particles(std::string path, std::string set, std::vector<std::string> attributes, std::uint64_t every, std::uint32_t flush, std::vector<std::string> formats);
+    void apply_pending_particles();
+    void open_particle_samplers();
+    void sample_particles(std::uint64_t t);
+    void flush_particle_outputs();
+    void check_thermal_particles() const;
+    std::string particles_text() const;
+
+    void check_images_model(const turbolbm::model::ModelConfig&, const turbolbm::model::ModuleRegistry&) const;
+    void open_images();
+    turbolbm::sim::api::BodySample body_sample() const;
+    std::vector<ShapeSpec> smooth_shapes() const;
+    std::string images_describe() const;
+    void images_fill_manifest(turbolbm::sim::run::Manifest&) const;
+    void drain_images();
+    std::string images_text() const;
+
+    void run(std::uint64_t steps);
+    void run_until(std::uint64_t end_step);
+    void write_checkpoint();
+    void write_outputs(std::uint64_t t);
+    void drain_outputs();
+    void flush_diagnostics();
+    void flush_diagnostic(DiagDecl&);
+    void write_manifests(const std::string& status_now, const std::optional<turbolbm::sim::HealthReport>& health = std::nullopt, bool strict = false);
+    std::vector<Path> manifest_dirs() const;
+
+    std::string front_end_text() const;
+    void restart_from(turbolbm::sim::ckpt::Loaded&&, const MotionFunctions&, bool repartition_asked = false, const std::optional<std::vector<Images>>& images = std::nullopt);
+    void restart_impl(turbolbm::sim::ckpt::Loaded&&, const MotionFunctions&, bool repartition_asked, const std::optional<std::vector<Images>>& images);
+
+    std::string motion_text() const;
+    void motion_restore(const void* root_table, const MotionFunctions&);
+    void moving_finalise(const std::vector<std::uint8_t>& owner, const std::vector<std::uint8_t>& kind, const std::vector<std::uint8_t>& kind_before);
+    void moving_lists(const std::vector<std::uint8_t>& kind, turbolbm::sim::api::Engine&);
+    std::uint64_t plan_motion(std::uint64_t t0, std::uint64_t n);
+    void set_wall_tables(std::uint64_t t0, std::uint64_t n, turbolbm::sim::api::Engine* target = nullptr);
+    void revoxelise(std::uint64_t t);
+    std::array<double, 3> shifted_torque(const MovingBody&, const turbolbm::sim::ForceResult&) const;
+    std::uint64_t empty_total() const;
+    std::vector<std::uint8_t> raster_moving_full(const MovingBody&) const;
+    turbolbm::sim::geo::ShapePtr posed_shape(const MovingBody&, double t) const;
+    turbolbm::sim::ForceBody force_body_of(const BodyInfo&) const;
+};
+
+struct SimulationTestAccess {
+    static Simulation::Impl& impl(Simulation& s) { return *s.impl_; }
+};
+
+Options options_from_front_end(const std::string& front_end_table);
+std::pair<std::string, std::string> script_from_front_end(const std::string& front_end_table);
+
+turbolbm::sim::geo::ShapePtr build_shape(const ShapeSpec&);
+bool has_mesh(const ShapeSpec&);
+
+std::optional<std::array<int, 3>> output_dim(const std::string& field);
+
+turbolbm::model::Elem elem_parse(const std::string&);
+
+}

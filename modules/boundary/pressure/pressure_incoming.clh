@@ -1,0 +1,19 @@
+if (CELL_KIND(celltype) == KIND_FLUID && f_wall_adjacent(celltype)) {
+    int e = -1;
+    float uw0 = 0.0f, uw1 = 0.0f, uw2 = 0.0f, uu = 0.0f;
+    for (int k = 1; k < Q; k++) {
+        const index_t y = nb[OPP[k]];
+        if (CELL_KIND(FIELD_READ(celltype, y)) == KIND_PRESSURE) {
+            if (e < 0) {
+                e = sparse_find(outlet_u_prev, n);
+                uw0 = FIELD_READ_C(outlet_u_prev, e, 0);
+                uw1 = FIELD_READ_C(outlet_u_prev, e, 1);
+                uw2 = FIELD_READ_C(outlet_u_prev, e, 2);
+                uu = uw0 * uw0 + uw1 * uw1 + uw2 * uw2;
+            }
+            const float rw = FIELD_READ(rho, y);
+            const float cu = (float)CX[k] * uw0 + (float)CY[k] * uw1 + (float)CZ[k] * uw2;
+            f.pop[k] = -f.pop[k] + 2.0f * W[k] * (rw - 1.0f) + 2.0f * W[k] * rw * (4.5f * cu * cu - 1.5f * uu);
+        }
+    }
+}

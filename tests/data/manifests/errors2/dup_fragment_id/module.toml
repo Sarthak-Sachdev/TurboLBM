@@ -1,0 +1,11 @@
+[module]
+name = "bad.dup_fragment_id"
+generator = "streaming.inplace"
+
+[[fragment]]
+stage = "collide"
+set = "f"
+
+[[fragment]]  # @@
+stage = "collide"
+set = "f"

@@ -1,0 +1,5 @@
+if (!f.prescribed) {
+    f.u[0] = fmin(fmax(f.u[0], -P.velocity_clamp), P.velocity_clamp);
+    f.u[1] = fmin(fmax(f.u[1], -P.velocity_clamp), P.velocity_clamp);
+    f.u[2] = fmin(fmax(f.u[2], -P.velocity_clamp), P.velocity_clamp);
+}

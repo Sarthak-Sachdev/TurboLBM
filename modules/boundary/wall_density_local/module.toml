@@ -1,0 +1,11 @@
+[module]
+name     = "boundary.wall_density_local"
+requires = ["boundary.moving_wall"]
+provides = ["wall_density_local:f"]
+
+[[fragment]]
+stage  = "incoming"
+set    = "f"
+file   = "wall_density.clh"
+reads  = ["celltype", "f.pop"]
+writes = ["f.rho_w"]

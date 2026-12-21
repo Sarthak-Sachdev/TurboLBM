@@ -1,0 +1,28 @@
+float prj_d[Q];
+for (int k = 0; k < Q; k++) prj_d[k] = f.pop[k] - f.feq[k];
+float prj_r = prj_d[0];
+for (int k = 1; k < Q; k++) prj_r = prj_r + prj_d[k];
+float prj_s = f.pop[0];
+for (int k = 1; k < Q; k++) prj_s = prj_s + f.pop[k];
+prj_r = prj_r - (prj_s - ((prj_s + 1.5f) - 1.5f));
+float prj_j0 = 0.0f, prj_j1 = 0.0f, prj_j2 = 0.0f;
+for (int k = 0; k < Q; k++) {
+    prj_j0 = prj_j0 + CX[k] * prj_d[k];
+    prj_j1 = prj_j1 + CY[k] * prj_d[k];
+    prj_j2 = prj_j2 + CZ[k] * prj_d[k];
+}
+prj_j0 = prj_j0 + 0.5f * F[0];
+prj_j1 = prj_j1 + 0.5f * F[1];
+prj_j2 = prj_j2 + 0.5f * F[2];
+for (int k = 0; k < Q; k++) {
+    const float prj_c = CX[k] * prj_j0 + CY[k] * prj_j1 + CZ[k] * prj_j2;
+    prj_d[k] = prj_d[k] - W[k] * (prj_r + 3.0f * prj_c);
+}
+const float keep = 1.0f - 0.5f * f.omega;
+for (int k = 0; k < Q; k++) {
+    const float cu = CX[k] * f.u[0] + CY[k] * f.u[1] + CZ[k] * f.u[2];
+    const float cF = CX[k] * F[0]   + CY[k] * F[1]   + CZ[k] * F[2];
+    const float uF = f.u[0] * F[0]  + f.u[1] * F[1]  + f.u[2] * F[2];
+    const float source = W[k] * (3.0f * (cF - uF) + 9.0f * cu * cF);
+    f.pop[k] = f.pop[k] - f.omega * prj_d[k] + keep * source;
+}

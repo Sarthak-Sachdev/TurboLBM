@@ -1,0 +1,6 @@
+const float uu = f.u[0] * f.u[0] + f.u[1] * f.u[1] + f.u[2] * f.u[2];
+for (int k = 0; k < Q; k++) {
+    const float cu = (float)CX[k] * f.u[0] + (float)CY[k] * f.u[1] + (float)CZ[k] * f.u[2];
+    const float G = W[k] * ((3.0f * cu + 4.5f * cu * cu) - 1.5f * uu);
+    f.feq[k] = W[k] * f.p + G;
+}

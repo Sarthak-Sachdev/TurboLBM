@@ -1,0 +1,3 @@
+[module]
+name     = "observe.force"
+requires = ["boundary.wall", "velocity:f"]

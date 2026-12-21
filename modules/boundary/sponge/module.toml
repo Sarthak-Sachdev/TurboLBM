@@ -1,0 +1,71 @@
+[module]
+name     = "boundary.sponge"
+requires = ["boundary.wall", "velocity:f"]
+
+[[param]]
+name    = "sp_faces"
+type    = "i32"
+default = 0
+
+[[param]]
+name    = "sp_thickness"
+type    = "i32"
+default = 4
+
+[[param]]
+name    = "sp_bounded"
+type    = "i32"
+default = 0
+
+[[param]]
+name    = "sp_nx"
+type    = "i32"
+default = 0
+
+[[param]]
+name    = "sp_ny"
+type    = "i32"
+default = 0
+
+[[param]]
+name    = "sp_nz"
+type    = "i32"
+default = 0
+
+[[param]]
+name    = "sp_chi"
+type    = "f32"
+default = 0.0
+range   = [0.0, 8.0]
+
+[[param]]
+name       = "sp_rho"
+type       = "f32"
+default    = 1.0
+range      = [0.0, 10.0]
+range_open = true
+
+[[param]]
+name    = "sp_u"
+type    = "f32[3]"
+default = [0.0, 0.0, 0.0]
+range   = [-1.0, 1.0]
+
+[[library]]
+file = "sponge_lib.clh"
+
+[[fragment]]
+stage  = "moments"
+set    = "f"
+file   = "sponge_moments.clh"
+after  = ["lattice.d2q9", "lattice.d3q19", "boundary.equilibrium", "boundary.stg", "boundary.wet_face"]
+reads  = ["celltype", "f.rho", "f.j", "P.sp_faces", "P.sp_thickness", "P.sp_bounded", "P.sp_nx", "P.sp_ny", "P.sp_nz", "P.sp_chi", "P.sp_rho", "P.sp_u"]
+writes = ["f.rho", "f.j"]
+
+[[fragment]]
+stage  = "outgoing"
+set    = "f"
+file   = "sponge_outgoing.clh"
+after  = ["boundary.equilibrium"]
+reads  = ["celltype", "f.pop", "f.feq", "P.sp_faces", "P.sp_thickness", "P.sp_bounded", "P.sp_nx", "P.sp_ny", "P.sp_nz", "P.sp_chi", "P.sp_rho", "P.sp_u"]
+writes = ["f.pop"]

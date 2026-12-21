@@ -1,0 +1,23 @@
+if (CELL_KIND(celltype) == KIND_FLUID && g_wall_adjacent(celltype)) {
+    int e = -1;
+    int e_u = -1;
+    float Tp = 0.0f, up0 = 0.0f, up1 = 0.0f, up2 = 0.0f;
+    for (int k = 1; k < g_Q; k++) {
+        for (int h = 1; h < Q; h++) {
+            if (CX[h] == -g_CX[k] && CY[h] == -g_CY[k] && CZ[h] == -g_CZ[k]) {
+                if (CELL_KIND(FIELD_READ(celltype, nb[h])) == KIND_PRESSURE) {
+                    if (e < 0) {
+                        e = sparse_find(thermal_outlet_T, n);
+                        e_u = sparse_find(outlet_u_prev, n);
+                        Tp = FIELD_READ(thermal_outlet_T, e);
+                        up0 = FIELD_READ_C(outlet_u_prev, e_u, 0);
+                        up1 = FIELD_READ_C(outlet_u_prev, e_u, 1);
+                        up2 = FIELD_READ_C(outlet_u_prev, e_u, 2);
+                    }
+                    const float cu = (float)g_CX[k] * up0 + (float)g_CY[k] * up1 + (float)g_CZ[k] * up2;
+                    g.pop[k] = g_W[k] * (Tp - P.T_ref) + g_W[k] * Tp * cu * (g_Q == 7 ? 4.0f : 3.0f);
+                }
+            }
+        }
+    }
+}

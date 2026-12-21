@@ -1,0 +1,21 @@
+float N[3][3];
+for (int a = 0; a < 3; a++)
+    for (int b = 0; b < 3; b++) N[a][b] = 0.0f;
+for (int k = 0; k < Q; k++) {
+    const float c[3] = { (float)CX[k], (float)CY[k], (float)CZ[k] };
+    const float d = f.pop[k] - f.feq[k];
+    for (int a = 0; a < 3; a++)
+        for (int b = 0; b < 3; b++) N[a][b] = N[a][b] + c[a] * c[b] * d;
+}
+const float tr = (N[0][0] + N[1][1] + N[2][2]) / (float)DIM;
+for (int a = 0; a < DIM; a++) N[a][a] = N[a][a] - tr;
+const float keep = (1.0f - f.omega) * 4.5f;
+const float fh = 1.5f / f.rho;
+for (int k = 0; k < Q; k++) {
+    const float c[3] = { (float)CX[k], (float)CY[k], (float)CZ[k] };
+    float cnc = 0.0f;
+    for (int a = 0; a < 3; a++)
+        for (int b = 0; b < 3; b++) cnc = cnc + c[a] * N[a][b] * c[b];
+    const float cF = (c[0] * F[0] + c[1] * F[1]) + c[2] * F[2];
+    f.pop[k] = (f.feq[k] + keep * (W[k] * cnc)) + fh * (W[k] * cF);
+}

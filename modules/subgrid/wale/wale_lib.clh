@@ -1,0 +1,45 @@
+static inline float turbolbm_wale_ddx(const int km, const float vm, const int fm, const float vm2, const float q0, const int kp, const float vp, const int fp, const float vp2)
+{
+    if (km == 0 && kp == 0) return 0.5f * (vp - vm);
+    if (km == 0 && kp == 1) return (4.0f / 3.0f) * vp - q0 - vm * (1.0f / 3.0f);
+    if (km == 1 && kp == 0) return vp * (1.0f / 3.0f) + q0 - (4.0f / 3.0f) * vm;
+    if (km == 1 && kp == 1) return vp - vm;
+    if (km == 0 && kp == 2) return fm != 0 ? 0.5f * (3.0f * q0 - 4.0f * vm + vm2) : q0 - vm;
+    if (km == 2 && kp == 0) return fp != 0 ? 0.5f * (-3.0f * q0 + 4.0f * vp - vp2) : vp - q0;
+    if (km == 1 && kp == 2) return 2.0f * (q0 - vm);
+    if (km == 2 && kp == 1) return 2.0f * (vp - q0);
+    return 0.0f;
+}
+
+static inline float turbolbm_wale_op(const float g[9])
+{
+    float gmax = 0.0f;
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++) {
+            const float a = fabs(g[3 * i + j]);
+            gmax = (a > gmax || a != a) ? a : gmax;
+        }
+    if (!(gmax >= 0.0f)) return gmax;
+    if (gmax == 0.0f) return 0.0f;
+    float h[9];
+    for (int i = 0; i < 9; i++) h[i] = g[i] / gmax;
+    float h2[9];
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++) {
+            float s = h[3 * i] * h[j];
+            s = s + h[3 * i + 1] * h[3 + j];
+            s = s + h[3 * i + 2] * h[6 + j];
+            h2[3 * i + j] = s;
+        }
+    const float third = (h2[0] + h2[4] + h2[8]) * (1.0f / 3.0f);
+    float a = 0.0f, b = 0.0f;
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++) {
+            const float s = 0.5f * (h[3 * i + j] + h[3 * j + i]);
+            const float sd = 0.5f * (h2[3 * i + j] + h2[3 * j + i]) - (i == j ? third : 0.0f);
+            a = a + s * s;
+            b = b + sd * sd;
+        }
+    const float sb = sqrt(b);
+    return gmax * (b * sb) / (a * a * sqrt(a) + b * sqrt(sb));
+}

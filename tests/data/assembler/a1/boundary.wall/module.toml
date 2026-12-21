@@ -1,0 +1,16 @@
+[module]
+name = "boundary.wall"
+
+[[celltype]]
+name        = "kind"
+width       = 3
+values      = ["fluid", "wall", "moving_wall", "equilibrium", "pressure"]
+wall_like   = ["wall", "moving_wall", "pressure"]
+not_updated = ["wall", "moving_wall", "pressure"]
+
+[[fragment]]
+stage  = "guard"
+set    = "f"
+file   = "wall_guard.clh"
+reads  = ["celltype"]
+writes = ["f.update"]

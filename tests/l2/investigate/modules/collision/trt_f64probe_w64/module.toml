@@ -1,0 +1,41 @@
+[module]
+name     = "collision.trt_f64probe_w64"
+requires = ["equilibrium:f", "velocity:f"]
+provides = ["collide:f"]
+
+[[param]]
+name  = "omega"
+type  = "f32"
+range = [0.0, 2.0]
+range_open = true
+shear_rate = true
+
+[[param]]
+name    = "trt_lambda"
+type    = "f32"
+default = 0.1875
+range   = [0.0, 100.0]
+range_open = true
+
+[[fragment]]
+stage  = "relaxation"
+set    = "f"
+file   = "trt_rate.clh"
+reads  = ["P.omega"]
+writes = ["f.omega"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "trt_collide.clh"
+when   = "force:f"
+reads  = ["f.pop", "f.feq", "f.u", "F", "f.omega", "P.trt_lambda"]
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "trt_collide_noforce.clh"
+when   = "!force:f"
+reads  = ["f.pop", "f.omega", "P.trt_lambda"]
+writes = ["f.pop"]

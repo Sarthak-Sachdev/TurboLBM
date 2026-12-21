@@ -1,0 +1,21 @@
+[module]
+name     = "subgrid.nu_t"
+requires = ["subgrid:f"]
+
+[[field]]
+name         = "nu_t"
+element      = "f32"
+kind         = "scalar"
+mirror       = "mirrored"
+persistence  = "derived"
+si_exponents = [2, -1, 0, 0]
+output       = true
+
+[[fragment]]
+stage    = "relaxation"
+set      = "f"
+file     = "nu_t.clh"
+flavours = ["writing", "moments-only"]
+after    = ["subgrid.smagorinsky", "subgrid.wale", "collision.rr", "collision.hrr", "collision.cumulant", "collision.cumulant_d3q19"]
+reads    = ["P.omega", "f.omega"]
+writes   = ["nu_t"]

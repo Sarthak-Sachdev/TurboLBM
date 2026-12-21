@@ -1,0 +1,35 @@
+[module]
+name     = "boundary.moving_wall"
+requires = ["boundary.wall", "velocity:f"]
+
+[[celltype]]
+name   = "moving_adjacent"
+width  = 1
+values = ["clear", "set"]
+rule   = { class = "kind:fluid", near = "kind:moving_wall", stencil = "lattice(f)" }
+
+[[fragment]]
+stage  = "incoming"
+set    = "f"
+file   = "moving_wall_incoming.clh"
+when   = "!wall_density_local:f"
+reads  = ["celltype", "nb", "u", "f.pop"]
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "incoming"
+set    = "f"
+file   = "moving_wall_incoming_local.clh"
+when   = "wall_density_local:f"
+after  = ["boundary.wall_density_local"]
+reads  = ["celltype", "nb", "u", "f.pop", "f.rho_w"]
+writes = ["f.pop"]
+
+[[uses]]
+field = "celltype"
+where = "lattice(f)"
+
+[[uses]]
+field   = "u"
+where   = "lattice(f)"
+classes = ["kind:moving_wall"]

@@ -1,0 +1,33 @@
+# The key `tau` of Thermal (the alternative of alpha), and the equilibrium boundary with its temperature, one key per line.
+
+[simulation]
+shape = [12, 10, 8]
+lattice = "D3Q19"
+devices = "cpu"
+steps = 4
+
+[[simulation.modules]]
+kind = "Thermal"
+tau = 0.8
+
+[[boundary]]
+face = "x-"
+condition = "EquilibriumBoundary"
+density = 1.0
+velocity = [0.02, 0.0, 0.0]
+temperature = 1.2
+
+[[boundary]]
+face = "x+"
+condition = "EquilibriumBoundary"
+density = 1.0
+velocity = [0.02, 0.0, 0.0]
+temperature = 1.2
+
+[[boundary]]
+face = "y-"
+condition = "Wall"
+
+[[boundary]]
+face = "y+"
+condition = "Wall"

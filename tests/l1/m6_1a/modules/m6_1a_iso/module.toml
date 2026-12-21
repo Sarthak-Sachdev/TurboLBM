@@ -1,0 +1,12 @@
+[module]
+name = "m6_1a.iso"
+
+[[field]]
+name        = "iso"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "read"
+halo_width  = 1
+halo_shape  = "full"
+persistence = "checkpointed"

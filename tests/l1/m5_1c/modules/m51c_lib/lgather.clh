@@ -1,0 +1,5 @@
+float acc = 0.0f;
+acc += FIELD_READ(s, nb_at(1, 0, 0));
+acc += FIELD_READ(s, nb_at(0, 1, 0));
+acc += FIELD_READ(s, nb_at(-1, 0, 0));
+FIELD_WRITE(b, n, m51c_mix(acc, 3.0f));

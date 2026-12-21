@@ -1,0 +1,58 @@
+const float stg_px = P.stg_meta[9]  + ((float)xyz.x) * P.stg_meta[12];
+const float stg_py = P.stg_meta[10] + ((float)xyz.y) * P.stg_meta[12];
+const float stg_pz = (DIM == 3) ? (P.stg_meta[11] + ((float)xyz.z) * P.stg_meta[12]) : 0.0f;
+if (stg_px >= P.stg_meta[0] && stg_px <= P.stg_meta[3] &&
+    stg_py >= P.stg_meta[1] && stg_py <= P.stg_meta[4] &&
+    (DIM == 2 || (stg_pz >= P.stg_meta[2] && stg_pz <= P.stg_meta[5]))) {
+    float stg_w = 1.0f;
+    const float stg_rx = P.stg_meta[6];
+    if (stg_rx > 0.0f) {
+        const float d = fmin(stg_px - P.stg_meta[0], P.stg_meta[3] - stg_px);
+        if (d < stg_rx) stg_w *= 0.5f * (1.0f - cos(3.14159265f * d / stg_rx));
+    }
+    const float stg_ry = P.stg_meta[7];
+    if (stg_ry > 0.0f) {
+        const float d = fmin(stg_py - P.stg_meta[1], P.stg_meta[4] - stg_py);
+        if (d < stg_ry) stg_w *= 0.5f * (1.0f - cos(3.14159265f * d / stg_ry));
+    }
+    if (DIM == 3) {
+        const float stg_rz = P.stg_meta[8];
+        if (stg_rz > 0.0f) {
+            const float d = fmin(stg_pz - P.stg_meta[2], P.stg_meta[5] - stg_pz);
+            if (d < stg_rz) stg_w *= 0.5f * (1.0f - cos(3.14159265f * d / stg_rz));
+        }
+    }
+    const float stg_scale = stg_w * P.stg_meta[14];
+    const int stg_nm = (int)P.stg_meta[15];
+    if (stg_scale != 0.0f && stg_nm > 0) {
+        const uint stg_s0 = (uint)(step_number & 0x3FFul);
+        const uint stg_s1 = (uint)((step_number >> 10) & 0x3FFul);
+        const uint stg_s2 = (uint)((step_number >> 20) & 0x3FFul);
+        const float stg_dt = P.stg_meta[13];
+        const float stg_inv2pi = 0.15915494309189534f;
+        const float stg_two_pi = 6.2831853071795865f;
+        float fx = 0.0f, fy = 0.0f, fz = 0.0f;
+        for (int m = 0; m < stg_nm; ++m) {
+            const int b = 8 * m;
+            const float kx = P.stg_modes[b];
+            const float ky = P.stg_modes[b + 1];
+            const float kz = P.stg_modes[b + 2];
+            const float f0 = (kx * P.stg_uc[0] + ky * P.stg_uc[1] + kz * P.stg_uc[2] + P.stg_modes[b + 3]) * stg_dt * stg_inv2pi;
+            const float f0_w = f0 - floor(f0);
+            float f1 = f0_w * 1024.0f;
+            f1 -= floor(f1);
+            float f2 = f1 * 1024.0f;
+            f2 -= floor(f2);
+            float cyc = (float)stg_s0 * f0_w + (float)stg_s1 * f1 + (float)stg_s2 * f2;
+            cyc -= floor(cyc);
+            const float arg = kx * stg_px + ky * stg_py + kz * stg_pz - stg_two_pi * cyc + P.stg_modes[b + 7];
+            const float c = cos(arg);
+            fx += P.stg_modes[b + 4] * c;
+            fy += P.stg_modes[b + 5] * c;
+            if (DIM == 3) fz += P.stg_modes[b + 6] * c;
+        }
+        F[0] += stg_scale * fx;
+        F[1] += stg_scale * fy;
+        if (DIM == 3) F[2] += stg_scale * fz;
+    }
+}

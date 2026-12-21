@@ -1,0 +1,11 @@
+[module]
+name = "bad.dup_param"
+generator = "streaming.inplace"
+
+[[param]]
+name = "omega"
+type = "f32"
+
+[[param]]  # @@
+name = "omega"
+type = "f32"

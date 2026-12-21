@@ -1,0 +1,7 @@
+[module]
+name = "bad.unknown_param_type"
+generator = "streaming.inplace"
+
+[[param]]
+name = "g"
+type = "vec4"  # @@

@@ -1,0 +1,70 @@
+[module]
+name = "m51c.lib"
+
+[[library]]
+file = "mix.clh"
+
+[[field]]
+name        = "a"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "checkpointed"
+
+[[field]]
+name        = "c"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "checkpointed"
+
+[[field]]
+name        = "s"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "read"
+halo_width  = 1
+halo_shape  = "faces"
+persistence = "checkpointed"
+
+[[field]]
+name        = "b"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "checkpointed"
+
+[[uses]]
+field = "s"
+where = [[1, 0, 0], [0, 1, 0], [-1, 0, 0]]
+by    = ["lgather"]
+
+[[fragment]]
+stage  = "observe"
+set    = "f"
+file   = "frag.clh"
+flavours = ["lean", "writing"]
+reads  = ["a"]
+writes = ["c"]
+
+[[pass]]
+name   = "fill"
+domain = "cells"
+file   = "fill.clh"
+reads  = ["a"]
+writes = ["s"]
+phase  = ["step"]
+after  = ["fused"]
+
+[[pass]]
+name   = "lgather"
+domain = "cells"
+file   = "lgather.clh"
+reads  = ["s"]
+writes = ["b"]
+phase  = ["step"]
+after  = ["fill"]

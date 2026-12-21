@@ -1,0 +1,75 @@
+# Case equals API: the same declarations are made in tests/l1/case/test_case.cpp through the C++ API.
+# Relative paths ("out", "ckpt") are resolved against the folder of this file.
+
+[simulation]
+shape = [16, 12, 10]
+lattice = "D3Q19"
+storage = "f32"
+devices = "cpu"
+steps = 40
+
+[simulation.collision]
+kind = "TRT"
+viscosity = 0.1
+
+[[simulation.modules]]
+kind = "BodyForce"
+vector = [2e-5, 0.0, 0.0]
+
+[[boundary]]
+face = "y-"
+condition = "Wall"
+
+[[boundary]]
+face = "y+"
+condition = "Wall"
+
+[[boundary]]
+face = "z-"
+condition = "Wall"
+
+[[geometry]]
+shape = "Sphere"
+center = [6.0, 6.0, 5.0]
+radius = 2.5
+kind = "wall"
+name = "ball"
+
+[[init]]
+field = "u"
+expression = "U*(1-(y/H)**2)*0.1, 0, 0"
+[init.constants]
+U = 0.2
+H = 12.0
+
+[[boundary]]
+face = "x-"
+condition = "VelocityInlet"
+velocity = [0.02, 0.0, 0.0]
+
+[[boundary]]
+face = "z+"
+condition = "MovingWall"
+velocity = [0.05, 0.0, 0.0]
+
+[[boundary]]
+face = "x+"
+condition = "PressureOutlet"
+density = 1.0
+
+[[diagnostic]]
+kind = "BodyForce"
+name = "drag"
+body = "ball"
+every = 5
+
+[[output]]
+kind = "Fields"
+path = "out"
+fields = ["rho", "u"]
+every = 20
+
+[checkpoint]
+path = "ckpt"
+every = 40
+keep = 2

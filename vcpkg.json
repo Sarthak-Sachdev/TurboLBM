@@ -1,0 +1,12 @@
+{
+  "name": "turbolbm",
+  "version-string": "0.0.0",
+  "builtin-baseline": "0d9d4684352ba8de70bdf251c6fc9a3c464fa12b",
+  "dependencies": [
+    "opencl",
+    "tomlplusplus",
+    "xxhash",
+    "doctest",
+    { "name": "hdf5", "default-features": false, "features": [ "szip", "zlib" ] }
+  ]
+}

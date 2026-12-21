@@ -1,0 +1,1 @@
+if (CELL_KIND(celltype) != KIND_EQUILIBRIUM) FIELD_WRITE(T, n, g.T);

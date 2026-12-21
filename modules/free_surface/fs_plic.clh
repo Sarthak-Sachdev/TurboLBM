@@ -1,0 +1,32 @@
+static inline float fs_plic_d0(float V0, float nx, float ny, float nz) {
+  float ax = fabs(nx), ay = fabs(ny), az = fabs(nz);
+  float S = ax + ay + az;
+  float n1 = fmin(ax, fmin(ay, az));
+  float n3 = fmax(ax, fmax(ay, az));
+  float n2 = fmax(fmin(ax, ay), fmin(fmax(ax, ay), az));
+  float V = (V0 < 0.5f) ? V0 : 1.0f - V0;
+  float m1 = n1 / S, m2 = n2 / S, m3 = n3 / S;
+  float m12 = m1 + m2;
+  float alpha;
+  if (m12 <= 2.0f * m3 * V) {
+    alpha = m3 * V + 0.5f * m12;
+  } else {
+    float V1 = m1 * m1 / (6.0f * m2 * m3);
+    if (V1 <= V && (V < V1 + (m2 - m1) / (2.0f * m3) || m1 < 1.17549435e-38f)) {
+      alpha = 0.5f * (m1 + sqrt(m1 * m1 + 8.0f * m2 * m3 * (V - V1)));
+    } else if (V < V1) {
+      alpha = cbrt(6.0f * m1 * m2 * m3 * V);
+    } else {
+      alpha = fmax(0.5f * m1 + sqrt(fmax(72.0f * m2 * m3 * V - 3.0f * m1 * m1, 0.0f)) / 6.0f, m2);
+      for (int k = 0; k < 2; ++k) {
+        float e2 = alpha - m2;
+        float e3 = fmax(alpha - m3, 0.0f);
+        float H = 3.0f * alpha * alpha - 3.0f * m1 * alpha + m1 * m1 - (e2 * e2 * e2 + e3 * e3 * e3) / m1 - 6.0f * m2 * m3 * V;
+        float Hp = 6.0f * alpha - 3.0f * m1 - 3.0f * (e2 * e2 + e3 * e3) / m1;
+        alpha = fmin(fmax(alpha - H / Hp, m2), 0.5f);
+      }
+    }
+  }
+  float sgn = V0 > 0.5f ? 1.0f : (V0 < 0.5f ? -1.0f : 0.0f);
+  return S * sgn * (0.5f - alpha);
+}

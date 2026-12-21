@@ -1,0 +1,88 @@
+static inline float fs_kappa(const float phi[27], uint cand) {
+  float gx = 0.0f, gy = 0.0f, gz = 0.0f;
+  for (int i = 0; i < 27; ++i) {
+    if (i == 13) continue;
+    const int ex = i % 3 - 1, ey = (i / 3) % 3 - 1, ez = i / 9 - 1;
+    const int s2 = ex * ex + ey * ey + ez * ez;
+    const float p = (s2 == 1 ? 4.0f : (s2 == 2 ? 2.0f : 1.0f)) * phi[i];
+    gx += p * (float)ex;
+    gy += p * (float)ey;
+    gz += p * (float)ez;
+  }
+  const float gg = gx * gx + gy * gy + gz * gz;
+  if (!(gg > 9.5367431640625e-07f)) return 0.0f;
+  const float ginv = 1.0f / sqrt(gg);
+  const float nx = -gx * ginv, ny = -gy * ginv, nz = -gz * ginv;
+  float cx = ny * 0.75921047f - nz * 0.32704452f;
+  float cy = nz * 0.56270900f - nx * 0.75921047f;
+  float cz = nx * 0.32704452f - ny * 0.56270900f;
+  float cc = cx * cx + cy * cy + cz * cz;
+  if (cc <= 9.765625e-04f) {
+    cx = -nz;
+    cy = 0.0f;
+    cz = nx;
+    cc = cx * cx + cz * cz;
+  }
+  const float cinv = 1.0f / sqrt(cc);
+  const float byx = cx * cinv, byy = cy * cinv, byz = cz * cinv;
+  const float bxx = byy * nz - byz * ny;
+  const float bxy = byz * nx - byx * nz;
+  const float bxz = byx * ny - byy * nx;
+  const float d00 = fs_plic_d0(phi[13], nx, ny, nz);
+  float M[5][5], b[5];
+  for (int k = 0; k < 5; ++k) {
+    b[k] = 0.0f;
+    for (int l = 0; l < 5; ++l) M[k][l] = 0.0f;
+  }
+  int np = 0;
+  for (int i = 0; i < 27; ++i) {
+    if (i == 13 || ((cand >> i) & 1u) == 0u) continue;
+    const float f = phi[i];
+    if (!(f > 0.0f && f < 1.0f)) continue;
+    ++np;
+    const float ex = (float)(i % 3 - 1), ey = (float)((i / 3) % 3 - 1), ez = (float)(i / 9 - 1);
+    const float x = ex * bxx + ey * bxy + ez * bxz;
+    const float y = ex * byx + ey * byy + ez * byz;
+    const float z = (ex * nx + ey * ny + ez * nz) + fs_plic_d0(f, nx, ny, nz) - d00;
+    float q[5];
+    q[0] = x * x;
+    q[1] = y * y;
+    q[2] = x * y;
+    q[3] = x;
+    q[4] = y;
+    for (int k = 0; k < 5; ++k) {
+      for (int l = k; l < 5; ++l) M[k][l] += q[k] * q[l];
+      b[k] += z * q[k];
+    }
+  }
+  if (np < 6) return 0.0f;
+  float Mk[5];
+  for (int k = 0; k < 5; ++k) Mk[k] = M[k][k];
+  for (int k = 0; k < 5; ++k)
+    for (int l = 0; l < k; ++l) M[k][l] = M[l][k];
+  int used = 5;
+  for (int k = 0; k < 5; ++k) {
+    const float piv = M[k][k];
+    if (!isfinite(piv) || !(piv > 1.0e-3f * Mk[k])) {
+      used = k;
+      break;
+    }
+    for (int r = k + 1; r < 5; ++r) {
+      const float f = M[r][k] / piv;
+      for (int l = k; l < 5; ++l) M[r][l] -= f * M[k][l];
+      b[r] -= f * b[k];
+    }
+  }
+  if (used == 0) return 0.0f;
+  float xs[5] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+  for (int r = 4; r >= 0; --r) {
+    if (r >= used) continue;
+    float s = b[r];
+    for (int l = r + 1; l < used; ++l) s -= M[r][l] * xs[l];
+    xs[r] = s / M[r][r];
+  }
+  const float den = sqrt(xs[3] * xs[3] + xs[4] * xs[4] + 1.0f);
+  const float kap = (xs[0] * (xs[4] * xs[4] + 1.0f) + xs[1] * (xs[3] * xs[3] + 1.0f) - xs[2] * xs[3] * xs[4]) / (den * den * den);
+  if (!isfinite(kap)) return 0.0f;
+  return fmin(fmax(kap, -1.0f), 1.0f);
+}

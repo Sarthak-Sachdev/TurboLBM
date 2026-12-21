@@ -1,0 +1,61 @@
+[module]
+name     = "test.probe"
+requires = ["collision.srt"]
+
+[[param]]
+name  = "probe_p"
+type  = "f32"
+default = 0.25
+range = [0.0, 8.0]
+
+[[param]]
+name  = "probe_q"
+type  = "f32"
+default = 1.0
+range = [0.0, 4.0]
+range_open = true
+
+[[param]]
+name    = "probe_n"
+type    = "i32"
+default = 3
+
+[[param]]
+name = "probe_arr"
+type = "f32[4]"
+
+[[field]]
+name         = "probe_scalar"
+element      = "f32"
+kind         = "scalar"
+mirror       = "mirrored"
+persistence  = "derived"
+si_exponents = [0, 0, 0, 0]
+output       = true
+
+[[field]]
+name         = "probe_array"
+element      = "f32"
+kind         = "scalar"
+mirror       = "mirrored"
+persistence  = "derived"
+si_exponents = [0, 0, 0, 0]
+output       = true
+
+[[field]]
+name         = "probe_int"
+element      = "f32"
+kind         = "scalar"
+mirror       = "mirrored"
+persistence  = "derived"
+si_exponents = [0, 0, 0, 0]
+output       = true
+
+[[fragment]]
+stage    = "relaxation"
+set      = "f"
+file     = "probe.clh"
+flavours = ["writing", "moments-only"]
+after    = ["collision.srt"]
+reads    = ["P.probe_p", "P.probe_q", "P.probe_n", "P.probe_arr"]
+writes   = ["probe_scalar", "probe_array", "probe_int"]

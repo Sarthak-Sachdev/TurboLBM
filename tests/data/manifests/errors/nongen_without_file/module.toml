@@ -1,0 +1,6 @@
+[module]
+name = "bad.nongen_without_file"
+
+[[fragment]]  # @@
+stage = "collide"
+set = "f"

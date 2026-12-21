@@ -1,0 +1,8 @@
+[module]
+name = "bad.gen_with_file_pass"
+generator = "streaming.inplace"
+
+[[pass]]
+name = "p"
+domain = "cells"
+file = "present.clh"  # @@

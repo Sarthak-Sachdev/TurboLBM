@@ -1,0 +1,1 @@
+FIELD_WRITE(nu_t, n, (P.omega - f.omega) / (3.0f * P.omega * f.omega));

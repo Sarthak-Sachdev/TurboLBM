@@ -1,0 +1,51 @@
+[module]
+name     = "subgrid.wale"
+requires = ["collide:f", "velocity:f"]
+provides = ["subgrid:f", "subgrid_field:f"]
+
+[[param]]
+name             = "wale_cw"
+type             = "f32"
+default          = 0.5
+range            = [0.0, 4.0]
+warn_range       = [0.0, 1.0]
+warn_requirement = "WALE-3"
+
+[[field]]
+name        = "wale_nu_t"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "checkpointed"
+
+[[library]]
+file = "wale_lib.clh"
+
+[[fragment]]
+stage    = "relaxation"
+set      = "f"
+file     = "wale_relax.clh"
+flavours = ["lean", "writing", "moments-only"]
+after    = ["collision.srt", "collision.trt", "collision.rr", "collision.hrr", "collision.srt_projected", "collision.trt_projected", "collision.cumulant", "collision.cumulant_d3q19"]
+reads    = ["P.omega", "wale_nu_t"]
+writes   = ["f.omega"]
+
+[[pass]]
+name      = "wale_nu"
+generator = "subgrid.wale.nu"
+domain    = "cells(kind:fluid)"
+reads     = ["u", "celltype", "P.wale_cw"]
+writes    = ["wale_nu_t"]
+phase     = ["step"]
+after     = ["fused"]
+
+[[uses]]
+field = "u"
+where = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [2, 0, 0], [-2, 0, 0], [0, 2, 0], [0, -2, 0], [0, 0, 2], [0, 0, -2]]
+by    = ["wale_nu"]
+
+[[uses]]
+field = "celltype"
+where = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [2, 0, 0], [-2, 0, 0], [0, 2, 0], [0, -2, 0], [0, 0, 2], [0, 0, -2]]
+by    = ["wale_nu"]

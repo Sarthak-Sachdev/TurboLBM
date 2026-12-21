@@ -1,0 +1,7 @@
+const int cm_p[19] = {13, 22, 4, 16, 10, 14, 12, 25, 1, 23, 3, 17, 9, 19, 7, 21, 5, 15, 11};
+float cm_g[27];
+for (int p = 0; p < 27; p++) cm_g[p] = 0.0f;
+for (int k = 0; k < 19; k++) cm_g[cm_p[k]] = f.pop[k];
+turbolbm_cum_collide(cm_g, f.rho, f.u[0], f.u[1], f.u[2], 0.0f, 0.0f, 0.0f, f.omega, P.cum_omega_bulk);
+turbolbm_cum_prune(cm_g);
+for (int k = 0; k < 19; k++) f.pop[k] = cm_g[cm_p[k]];

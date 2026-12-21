@@ -1,0 +1,4 @@
+for (int k = 0; k < g_Q; k++) {
+    const float cu = g_CX[k] * f.u[0] + g_CY[k] * f.u[1] + g_CZ[k] * f.u[2];
+    g.feq[k] = g_W[k] * (g.T - P.T_ref) + g_W[k] * g.T * cu * 4.0f;
+}

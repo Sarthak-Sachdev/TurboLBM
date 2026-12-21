@@ -1,0 +1,5 @@
+uint cnt = 0u;
+if (CELL_GROUP_AT(celltype, nb_at(1, 0, 0), phase) == PHASE_G) cnt = cnt + 1u;
+if (CELL_GROUP_AT(celltype, nb_at(0, 1, 0), phase) == PHASE_G) cnt = cnt + 1u;
+if (CELL_GROUP_AT(celltype, nb_at(0, 0, -1), phase) == PHASE_G) cnt = cnt + 1u;
+CELL_SET(celltype_out, mark, (cnt & 1u) ? MARK_UP : MARK_DOWN);

@@ -1,0 +1,9 @@
+[module]
+name = "bad.halo_width_3"
+generator = "streaming.inplace"
+
+[[field]]
+name = "rho"
+element = "f32"
+kind = "scalar"
+halo_width = 3  # @@

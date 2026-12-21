@@ -1,0 +1,43 @@
+float pin[Q];
+float pout[Q];
+f_LOAD_IN(n, parity_f, pin);
+f_LOAD_OUT(n, parity_f, pout);
+int opp[Q];
+for (int k = 0; k < Q; k++) opp[k] = OPP[k];
+const uint own = CELL_GROUP(celltype, phase);
+const float phi_n = FIELD_READ(fill_level, n);
+float sum_mex = 0.0f;
+float sum_ex = 0.0f;
+uint gas_links = 0u;
+for (int k = 1; k < Q; k++) {
+    const index_t y = nb_at(CX[k], CY[k], CZ[k]);
+    const uint kd = CELL_GROUP_AT(celltype, y, kind);
+    const uint py = CELL_GROUP_AT(celltype, y, phase);
+    sum_mex += FIELD_READ(excess_mass, y);
+    const float phi_y = (py == PHASE_I) ? FIELD_READ(fill_level, y) : 0.0f;
+    const float a = fs_link_weight(own, py, kd, phi_n, phi_y);
+    const float dl = pin[OPP[k]] - pout[k];
+    sum_ex += (a != 0.0f) ? a * dl : 0.0f;
+    if (own == PHASE_I && py == PHASE_G && kd != KIND_WALL) gas_links |= 1u << k;
+}
+float rho_t = pin[0];
+for (int k = 1; k < Q; k++) rho_t = rho_t + pin[k];
+const float m_new = (own == PHASE_F) ? ((FIELD_READ(mass, n) - (rho_t + 1.0f)) + (sum_mex + sum_ex)) : (FIELD_READ(mass, n) + (sum_mex + sum_ex));
+FIELD_WRITE(mass, n, m_new);
+if (gas_links != 0u) {
+    float frc[3];
+    frc[0] = P.body_force[0];
+    frc[1] = P.body_force[1];
+    frc[2] = P.body_force[2];
+    float urec[3];
+    fs_u_rec(pout, frc, P.velocity_clamp, urec);
+    float kappa = 0.0f;
+    if (P.sigma != 0.0f) kappa = FIELD_READ(surface_curvature, n);
+    const float rho_g = fs_rho_gas(kappa, P.sigma);
+    float eq[Q];
+    f_feq_from_moments(rho_g, urec, eq);
+    for (int k = 1; k < Q; k++) {
+        const float r = fs_recon_in(eq[k], eq[opp[k]], pout[k]);
+        if (((gas_links >> k) & 1u) != 0u) f_WRITE_IN(n, OPP[k], parity_f, r);
+    }
+}

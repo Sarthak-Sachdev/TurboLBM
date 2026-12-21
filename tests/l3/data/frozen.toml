@@ -1,0 +1,1289 @@
+['C1/f32']
+designer = 6.797e-06
+factor = 1.5
+kind = 'round-off'
+measured = 6.796789521752481e-06
+reference_spec = 6.797e-06
+source = 'device'
+threshold = 1.1e-05
+
+['C2/local/f32']
+designer = 7.933e-06
+factor = 1.5
+kind = 'round-off'
+measured = 7.974664871694374e-06
+reference_spec = 7.933e-06
+source = 'device'
+threshold = 1.2e-05
+
+['C2/reference']
+factor = 1.0
+kind = 'band'
+low = 0.045
+source = 'spec'
+threshold = 0.05
+
+['P2/mrt_trt/f32']
+factor = 1.5
+kind = 'discretisation'
+measured = 4.178029131731804e-05
+published = 3.5e-05
+reference_spec = 3.5e-05
+source = 'device'
+threshold = 6.3e-05
+
+['P2/mrt_unity/f32']
+designer = 1.25e-05
+factor = 1.5
+kind = 'discretisation'
+measured = 4.417773354684067e-05
+published = 3.5e-05
+reference_spec = 3.5e-05
+source = 'device'
+threshold = 6.7e-05
+
+['P2/srt/f32']
+designer = 0.00056716
+factor = 1.5
+kind = 'round-off'
+measured = 0.0004338434314333995
+published = 0.00045
+reference_spec = 0.00061058
+source = 'device'
+threshold = 0.00068
+
+['P2/trt/f32']
+designer = 0.00029335
+factor = 1.5
+kind = 'round-off'
+measured = 0.00028802597331464223
+published = 0.00027
+reference_spec = 0.00028594
+source = 'device'
+threshold = 0.00044
+
+['P2/trt_analytic/f32']
+designer = 5.246e-05
+factor = 1.5
+kind = 'round-off'
+measured = 7.211081097676426e-06
+reference_spec = 5.2e-05
+source = 'device'
+threshold = 1.1e-05
+
+['P3/d3q15/mrt_trt/f32']
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0033713467397286957
+published = 0.003
+reference_spec = 0.003
+source = 'device'
+threshold = 0.0051
+
+['P3/d3q15/srt/f32']
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0031726433490993047
+published = 0.003
+reference_spec = 0.003
+source = 'device'
+threshold = 0.0048
+
+['P3/d3q15/trt/f32']
+designer = 0.00346
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0034583465131287996
+published = 0.003
+reference_spec = 0.003
+source = 'device'
+threshold = 0.0052
+
+['P3/d3q19/mrt_trt/f32']
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0016852814235513536
+published = 0.0016
+reference_spec = 0.0016
+source = 'device'
+threshold = 0.0026
+
+['P3/d3q19/srt/f32']
+designer = 0.001647
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0016424362728719407
+published = 0.0016
+reference_spec = 0.0016
+source = 'device'
+threshold = 0.0025
+
+['P3/d3q19/trt/f32']
+designer = 0.001725
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0017217329305643924
+published = 0.00164
+reference_spec = 0.00164
+source = 'device'
+threshold = 0.0026
+
+['P3/d3q27/srt/f32']
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0024725814609218933
+published = 0.0025
+reference_spec = 0.0025
+source = 'device'
+threshold = 0.0038
+
+['P3/d3q27/trt/f32']
+designer = 0.0027
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0026999177087252023
+published = 0.0025
+reference_spec = 0.0025
+source = 'device'
+threshold = 0.0041
+
+[S1]
+factor = 1.5
+kind = 'discretisation'
+measured = 0.013490323667418746
+published = 0.014
+reason = '256^3 two-array population buffer exceeds the largest allocation of the RTX 5050; frozen from the in-place run, bit-identical by VAL-3'
+reference_spec = 0.014
+source = 'device'
+threshold = 0.021
+variant = 'inplace'
+
+[S2]
+factor = 1.5
+kind = 'discretisation'
+measured = 0.009578058097762403
+published = 0.009
+reason = '256^3 two-array population buffer exceeds the largest allocation of the RTX 5050; frozen from the in-place run, bit-identical by VAL-3'
+reference_spec = 0.009
+source = 'device'
+threshold = 0.015
+variant = 'inplace'
+
+[S3]
+designer = 0.0026
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0003410843850991732
+reason = '256^3 two-array population buffer exceeds the largest allocation of the RTX 5050; frozen from the in-place run, bit-identical by VAL-3'
+reference_spec = 0.01
+source = 'device'
+threshold = 0.00052
+variant = 'inplace'
+
+['SW1/nu']
+designer = 0.0011762
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0011762754685835652
+reference_spec = 0.001176
+source = 'device'
+threshold = 0.0018
+
+['SW1/nu_bulk']
+designer = 0.007991
+factor = 1.5
+kind = 'discretisation'
+measured = 0.006618742141372591
+reference_spec = 0.007991
+source = 'device'
+threshold = 0.01
+
+['TG/srt']
+designer = 0.00102682
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0010268712682697113
+reference_spec = 0.001027
+source = 'device'
+threshold = 0.0016
+
+['TG/trt_mrt']
+designer = 0.00073444
+factor = 1.5
+kind = 'discretisation'
+measured = 0.0007344487463363104
+reference_spec = 0.00073445
+source = 'device'
+threshold = 0.0012
+
+[baseline]
+'C1/d2q9/mrt_trt/tau0.9/local_f32' = 1.7991206288706475e-07
+'C1/d2q9/mrt_trt/tau0.9/reference_f32' = 1.7991206288706475e-07
+'C1/d2q9/srt/tau0.9/local_f32' = 3.1519473222096904e-06
+'C1/d2q9/srt/tau0.9/reference_f32' = 3.1519473222096904e-06
+'C1/d2q9/trt/tau0.9/local_f32' = 1.790178971094483e-06
+'C1/d2q9/trt/tau0.9/reference_f32' = 1.790178971094483e-06
+'C1/d3q15/mrt_trt/tau0.9/local_f32' = 4.062540882077195e-07
+'C1/d3q15/mrt_trt/tau0.9/reference_f32' = 4.062540882077195e-07
+'C1/d3q15/srt/tau0.9/local_f32' = 5.496405665205739e-06
+'C1/d3q15/srt/tau0.9/reference_f32' = 5.496405665205739e-06
+'C1/d3q15/trt/tau0.9/local_f32' = 1.0452160671143377e-06
+'C1/d3q15/trt/tau0.9/reference_f32' = 1.0452160671143377e-06
+'C1/d3q19/mrt_trt/tau0.9/local_f32' = 1.160205315824536e-07
+'C1/d3q19/mrt_trt/tau0.9/reference_f32' = 1.160205315824536e-07
+'C1/d3q19/srt/tau0.9/local_f32' = 3.9801305388552795e-06
+'C1/d3q19/srt/tau0.9/reference_f32' = 3.9801305388552795e-06
+'C1/d3q19/trt/tau0.9/local_f32' = 2.174519884218466e-06
+'C1/d3q19/trt/tau0.9/reference_f32' = 2.174519884218466e-06
+'C1/d3q27/srt/tau0.9/local_f32' = 6.796789521752481e-06
+'C1/d3q27/srt/tau0.9/reference_f32' = 6.796789521752481e-06
+'C1/d3q27/trt/tau0.9/local_f32' = 3.2373848976625795e-06
+'C1/d3q27/trt/tau0.9/reference_f32' = 3.2373848976625795e-06
+'C2/d2q9/mrt_trt/tau0.9/local_f32' = 3.085772264261375e-07
+'C2/d2q9/srt/tau0.9/local_f32' = 4.2877533792445005e-06
+'C2/d2q9/trt/tau0.9/local_f32' = 2.40103733125316e-06
+'C2/d3q15/mrt_trt/tau0.9/local_f32' = 2.500403390022041e-07
+'C2/d3q15/srt/tau0.9/local_f32' = 6.601440716426885e-06
+'C2/d3q15/trt/tau0.9/local_f32' = 4.561371257496234e-06
+'C2/d3q19/mrt_trt/tau0.9/local_f32' = 3.648222379816295e-07
+'C2/d3q19/srt/tau0.9/local_f32' = 4.237613812572828e-06
+'C2/d3q19/trt/tau0.9/local_f32' = 2.3639334997045476e-06
+'C2/d3q27/srt/tau0.9/local_f32' = 7.974664871694374e-06
+'C2/d3q27/trt/tau0.9/local_f32' = 5.152274996481146e-06
+'P2/d2q9/mrt_trt/tau1' = 4.178029131731804e-05
+'P2/d2q9/mrt_unity/tau1' = 4.417773354684067e-05
+'P2/d2q9/srt/tau1' = 0.0004338434314333995
+'P2/d2q9/trt/tau1' = 0.00028802597331464223
+'P2/d2q9/trt/tau1/analytic' = 7.211081097676426e-06
+'P2/d2q9/trt/tau1/static_field' = 0.00028802597331464223
+'P3/d3q15/mrt_trt/tau1' = 0.0033713467397286957
+'P3/d3q15/srt/tau1' = 0.0031726433490993047
+'P3/d3q15/trt/tau1' = 0.0034583465131287996
+'P3/d3q19/mrt_trt/tau1' = 0.0016852814235513536
+'P3/d3q19/srt/tau1' = 0.0016424362728719407
+'P3/d3q19/trt/tau1' = 0.0017217329305643924
+'P3/d3q27/srt/tau1' = 0.0024725814609218933
+'P3/d3q27/trt/tau1' = 0.0026999177087252023
+'P3R/d3q19/trt/tau3.47619/R15' = 0.012491543996186705
+'S1/d3q19/trt/tau3.5/L256_R8' = 0.013490323667418746
+'S2/d3q19/trt/tau3.5/L256_R16' = 0.009578058097762403
+'S3/d3q19/trt/tau3.5/L256_R8' = 0.0003410843850991732
+'S3/d3q19/trt/tau3.5/L64_R4' = 0.002599437481809879
+'SW1/d2q9/mrt_trt/tau0.6/nu' = 0.0003694269678614637
+'SW1/d2q9/mrt_trt/tau0.6/nu_bulk' = 0.0025345889049439574
+'SW1/d2q9/mrt_trt/tau0.8/nu' = 0.00011264817370282287
+'SW1/d2q9/mrt_trt/tau0.8/nu_bulk' = 0.0021050366513259977
+'SW1/d2q9/mrt_trt/tau1.2/nu' = 0.001176179502121455
+'SW1/d2q9/mrt_trt/tau1.2/nu_bulk' = 0.0032822978052677865
+'SW1/d2q9/mrt_trt_nb2nu/tau0.6/nu' = 0.0003699388118051372
+'SW1/d2q9/mrt_trt_nb2nu/tau0.6/nu_bulk' = 0.000271831807189038
+'SW1/d2q9/mrt_trt_nb2nu/tau0.8/nu' = 0.00011262608766460236
+'SW1/d2q9/mrt_trt_nb2nu/tau0.8/nu_bulk' = 0.0009223139021805604
+'SW1/d2q9/mrt_trt_nb2nu/tau1.2/nu' = 0.0011761823858011944
+'SW1/d2q9/mrt_trt_nb2nu/tau1.2/nu_bulk' = 0.004539928025306672
+'SW1/d2q9/srt/tau0.6/nu' = 0.0007273832481187181
+'SW1/d2q9/srt/tau0.6/nu_bulk' = 0.00033813412920280506
+'SW1/d2q9/srt/tau0.8/nu' = 0.0005044449573774479
+'SW1/d2q9/srt/tau0.8/nu_bulk' = 0.0013583846251206122
+'SW1/d2q9/srt/tau1.2/nu' = 0.0007767359516721584
+'SW1/d2q9/srt/tau1.2/nu_bulk' = 0.006323250373684308
+'SW1/d2q9/trt/tau0.6/nu' = 0.0003791254444658332
+'SW1/d2q9/trt/tau0.6/nu_bulk' = 0.0014800624938542395
+'SW1/d2q9/trt/tau0.8/nu' = 0.00011960874766792085
+'SW1/d2q9/trt/tau0.8/nu_bulk' = 0.0011305472032274722
+'SW1/d2q9/trt/tau1.2/nu' = 0.001171869772579326
+'SW1/d2q9/trt/tau1.2/nu_bulk' = 0.0028201871599811135
+'SW1/d3q15/mrt_trt/tau0.6/nu' = 0.0003695867766505545
+'SW1/d3q15/mrt_trt/tau0.6/nu_bulk' = 0.0024248213933306673
+'SW1/d3q15/mrt_trt/tau0.8/nu' = 0.00011269175450345781
+'SW1/d3q15/mrt_trt/tau0.8/nu_bulk' = 0.00215691505883453
+'SW1/d3q15/mrt_trt/tau1.2/nu' = 0.001176110257864682
+'SW1/d3q15/mrt_trt/tau1.2/nu_bulk' = 0.003363839951977754
+'SW1/d3q15/mrt_trt_nb2nu/tau0.6/nu' = 0.0003694962286487913
+'SW1/d3q15/mrt_trt_nb2nu/tau0.6/nu_bulk' = 0.0005249413450013618
+'SW1/d3q15/mrt_trt_nb2nu/tau0.8/nu' = 0.00011270105255500873
+'SW1/d3q15/mrt_trt_nb2nu/tau0.8/nu_bulk' = 0.0002535830810309614
+'SW1/d3q15/mrt_trt_nb2nu/tau1.2/nu' = 0.0011762754685835652
+'SW1/d3q15/mrt_trt_nb2nu/tau1.2/nu_bulk' = 0.0017414222698750592
+'SW1/d3q15/srt/tau0.6/nu' = 0.0007272778024640658
+'SW1/d3q15/srt/tau0.6/nu_bulk' = 0.00036397893959894123
+'SW1/d3q15/srt/tau0.8/nu' = 0.0005045403656465108
+'SW1/d3q15/srt/tau0.8/nu_bulk' = 0.0012732526043655046
+'SW1/d3q15/srt/tau1.2/nu' = 0.0007769225119763634
+'SW1/d3q15/srt/tau1.2/nu_bulk' = 0.006572308530360393
+'SW1/d3q15/trt/tau0.6/nu' = 0.00037960116434598845
+'SW1/d3q15/trt/tau0.6/nu_bulk' = 0.0014736718749714939
+'SW1/d3q15/trt/tau0.8/nu' = 0.00011967837899751199
+'SW1/d3q15/trt/tau0.8/nu_bulk' = 0.0024922071490061093
+'SW1/d3q15/trt/tau1.2/nu' = 0.0011720588128203424
+'SW1/d3q15/trt/tau1.2/nu_bulk' = 0.002018512795042726
+'SW1/d3q19/mrt_trt/tau0.6/nu' = 0.0003694099531624806
+'SW1/d3q19/mrt_trt/tau0.6/nu_bulk' = 0.0025771907003453443
+'SW1/d3q19/mrt_trt/tau0.8/nu' = 0.00011253820006174031
+'SW1/d3q19/mrt_trt/tau0.8/nu_bulk' = 0.0021669055612429933
+'SW1/d3q19/mrt_trt/tau1.2/nu' = 0.0011761811305335268
+'SW1/d3q19/mrt_trt/tau1.2/nu_bulk' = 0.0033733767680659277
+'SW1/d3q19/mrt_trt_nb2nu/tau0.6/nu' = 0.00036978030186418653
+'SW1/d3q19/mrt_trt_nb2nu/tau0.6/nu_bulk' = 0.0003640049932134293
+'SW1/d3q19/mrt_trt_nb2nu/tau0.8/nu' = 0.00011257823194066319
+'SW1/d3q19/mrt_trt_nb2nu/tau0.8/nu_bulk' = 0.0006843272203391759
+'SW1/d3q19/mrt_trt_nb2nu/tau1.2/nu' = 0.001176150451071667
+'SW1/d3q19/mrt_trt_nb2nu/tau1.2/nu_bulk' = 0.0028949084874103637
+'SW1/d3q19/srt/tau0.6/nu' = 0.0007270304689104279
+'SW1/d3q19/srt/tau0.6/nu_bulk' = 0.001596182733973217
+'SW1/d3q19/srt/tau0.8/nu' = 0.0005051602667018873
+'SW1/d3q19/srt/tau0.8/nu_bulk' = 0.0035339431085730233
+'SW1/d3q19/srt/tau1.2/nu' = 0.0007768132414458506
+'SW1/d3q19/srt/tau1.2/nu_bulk' = 0.005755765379397815
+'SW1/d3q19/trt/tau0.6/nu' = 0.00037913276452661293
+'SW1/d3q19/trt/tau0.6/nu_bulk' = 0.006618742141372591
+'SW1/d3q19/trt/tau0.8/nu' = 0.00011962493655381934
+'SW1/d3q19/trt/tau0.8/nu_bulk' = 0.0012479199754464876
+'SW1/d3q19/trt/tau1.2/nu' = 0.0011717828046091672
+'SW1/d3q19/trt/tau1.2/nu_bulk' = 0.0025706739416850866
+'SW1/d3q27/srt/tau0.6/nu' = 0.0007308570242787749
+'SW1/d3q27/srt/tau0.6/nu_bulk' = 0.003958915477616287
+'SW1/d3q27/srt/tau0.8/nu' = 0.0005044677843522027
+'SW1/d3q27/srt/tau0.8/nu_bulk' = 0.0003749253911309314
+'SW1/d3q27/srt/tau1.2/nu' = 0.0007764485482357752
+'SW1/d3q27/srt/tau1.2/nu_bulk' = 0.005438700892553383
+'SW1/d3q27/trt/tau0.6/nu' = 0.00037947089909318166
+'SW1/d3q27/trt/tau0.6/nu_bulk' = 0.00464880660511624
+'SW1/d3q27/trt/tau0.8/nu' = 0.00011937602560641025
+'SW1/d3q27/trt/tau0.8/nu_bulk' = 0.002522622253957829
+'SW1/d3q27/trt/tau1.2/nu' = 0.001172204765747642
+'SW1/d3q27/trt/tau1.2/nu_bulk' = 0.0021778335637712143
+'TG/d2q9/mrt_trt/tau0.8' = 0.0007344358528050037
+'TG/d2q9/srt/tau0.8' = 0.001026621913527469
+'TG/d2q9/trt/tau0.8' = 0.0007310851309956987
+'TG/d3q15/mrt_trt/tau0.8' = 0.0007344487463363104
+'TG/d3q15/srt/tau0.8' = 0.001026652156261929
+'TG/d3q15/trt/tau0.8' = 0.0007310286437881379
+'TG/d3q19/mrt_trt/tau0.8' = 0.0007344371332569655
+'TG/d3q19/srt/tau0.8' = 0.001026537710313872
+'TG/d3q19/trt/tau0.8' = 0.0007311100070632847
+'TG/d3q27/srt/tau0.8' = 0.0010268712682697113
+'TG/d3q27/trt/tau0.8' = 0.0007311852525688934
+'smoke S4L64/d3q19/trt/tau3.5/L64_R4' = 0.02369406598332898
+
+[provenance]
+commit = '1c72124e5284514a12662af81a27e0b2bc9a9794'
+date = '2026-11-18T20:37:55Z'
+device = 'NVIDIA GeForce RTX 5050'
+driver = '617.14'
+platform = 'OpenCL 3.0 CUDA 13.4.96'
+preset = 'dev'
+variant = 'two_array'
+
+['smoke/P3R15']
+designer = 0.01249
+factor = 1.5
+kind = 'discretisation'
+measured = 0.012491543996186705
+reference_spec = 0.01249
+source = 'device'
+threshold = 0.019
+
+['smoke/S3L64']
+designer = 0.0026
+factor = 1.5
+kind = 'discretisation'
+measured = 0.002599437481809879
+reference_spec = 0.002599
+source = 'device'
+threshold = 0.0039
+
+['smoke/S4L64']
+designer = 0.02369
+factor = 1.5
+kind = 'discretisation'
+measured = 0.02369406598332898
+reference_spec = 0.02369
+source = 'device'
+threshold = 0.036
+
+[cavity.provenance]
+device = 'NVIDIA GeForce RTX 5050'
+vendor = ''
+driver = '617.14'
+platform = 'OpenCL 3.0 CUDA 13.4.96'
+is_cpu = false
+platform_index = 0
+device_index = 0
+date = '2026-11-19T07:23:23Z'
+commit = '07a0cfdceae0ebb554721d20c88b1edf707933e0'
+preset = 'dev'
+variant = 'two_array (streaming.two_array)'
+device_string = 'gpu'
+identity_source = '[[device]] of the run_manifest.toml of the run itself (IO-25); the manifest leaves vendor empty'
+nvidia_smi_informational = 'NVIDIA GeForce RTX 5050, 617.14'
+
+[cavity.re100]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_measured = 0.008280290256440587
+measured = 0.008280290256440587
+threshold = 0.013
+baseline = 0.008280290256440587
+steps_reference = 24000
+steps_production = 24000
+error_extended_400000 = 0.008290650773048358
+N = 128
+Re = 100
+published = 'none (Ghia states no error level)'
+
+[cavity.re1000]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_measured = 0.015488381485342761
+measured = 0.015488381485342761
+threshold = 0.024
+baseline = 0.015488381485342761
+steps_reference = 173000
+steps_production = 173000
+error_extended_400000 = 0.015628788675069616
+N = 256
+Re = 1000
+published = 'none (Ghia states no error level)'
+
+[cylinder.provenance]
+device = 'NVIDIA GeForce RTX 5050'
+vendor = ''
+driver = '617.14'
+platform = 'OpenCL 3.0 CUDA 13.4.96'
+is_cpu = false
+platform_index = 0
+device_index = 0
+date = '2026-11-19T07:23:23Z'
+commit = '07a0cfdceae0ebb554721d20c88b1edf707933e0'
+preset = 'dev'
+variant = 'two_array (streaming.two_array)'
+device_string = 'gpu'
+identity_source = '[[device]] of the run_manifest.toml of the run itself (IO-25); the manifest leaves vendor empty'
+nvidia_smi_informational = 'NVIDIA GeForce RTX 5050, 617.14'
+
+[cylinder.cd]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_measured = 0.0053386430754274496
+measured = 0.0053386430754274496
+published = 0.0017921146953404636
+reference_spec = 0.0017921146953404636
+threshold = 0.0081
+baseline = 0.0053386430754274496
+steps_reference = 55000
+steps_production = 55000
+
+[cylinder.dp]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_measured = 0.03261086129790215
+measured = 0.03261086129790215
+published = 0.0017035775127768708
+reference_spec = 0.0017035775127768708
+threshold = 0.049
+baseline = 0.03261086129790215
+steps_reference = 55000
+steps_production = 55000
+
+[oscillating.provenance]
+device = 'NVIDIA GeForce RTX 5050'
+vendor = ''
+driver = '617.14'
+platform = 'OpenCL 3.0 CUDA 13.4.96'
+is_cpu = false
+platform_index = 0
+device_index = 0
+date = '2026-11-19T11:20:19Z'
+commit = 'b2262fe1f251edb1c1ec8b00643707f4cfe46f11'
+preset = 'dev'
+variant = 'two_array (streaming.two_array)'
+device_string = 'gpu'
+identity_source = '[[device]] of the run_manifest.toml of the run itself (IO-25); the manifest leaves vendor empty'
+nvidia_smi_informational = 'NVIDIA GeForce RTX 5050, 617.14'
+
+[oscillating.cd]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_measured = 0.001630407239383066
+measured = 0.001630407239383066
+published = 0.02
+threshold = 0.0025
+baseline = 0.001630407239383066
+steps_reference = 12000
+steps_production = 12000
+
+[oscillating.cm]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_measured = 0.013830676426764882
+measured = 0.013830676426764882
+published = 0.02
+threshold = 0.021
+baseline = 0.013830676426764882
+steps_reference = 12000
+steps_production = 12000
+
+[oscillating.drift_d20]
+kind = 'baseline only (reported)'
+source = 'device'
+reference_measured = 0.0001783670781734248
+baseline = 0.0001783670781734248
+rule_0p07_umax2 = 0.00017500000000000005
+steps_production = 6000
+
+[oscillating.drift_d40]
+kind = 'baseline only (reported)'
+source = 'device'
+reference_measured = 0.00017529848141778492
+baseline = 0.00017529848141778492
+rule_0p07_umax2 = 0.00017500000000000005
+steps_production = 12000
+
+[thermal.T1a_d3q7_tau0p6]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 0.0001566032945586772
+reference_spec = 0.00015699999999999999
+threshold = 0.00024
+
+[thermal.T1a_d3q7_tau1p0]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 3.2451241089588924e-05
+reference_spec = 3.2499999999999997e-05
+threshold = 4.9e-05
+
+[thermal.T1a_d3q7_tau1p5]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 1.0189498601809673e-05
+reference_spec = 1.0200000000000001e-05
+threshold = 1.6e-05
+
+[thermal.T1a_d2q5_tau0p6]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 0.00010231202147329403
+reference_spec = 0.000102
+threshold = 0.00016
+
+[thermal.T1a_d2q5_tau1p0]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 2.3328469365526115e-05
+reference_spec = 2.3300000000000001e-05
+threshold = 3.5e-05
+
+[thermal.T1a_d2q5_tau1p5]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 7.3255212851601845e-06
+reference_spec = 7.3300000000000001e-06
+threshold = 1.1e-05
+
+[thermal.T1b]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 0
+reference_spec = 5.9604644775390625e-08
+threshold = 9e-08
+
+[thermal.T2]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 0.0097
+threshold = 0.0144
+
+[thermal.T3_d3q7_v]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 5.1823093816238952e-08
+reference_spec = 5.2000000000000002e-08
+threshold = 7.8e-08
+
+[thermal.T3_d3q7_dx]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 5.0044882637934052e-07
+reference_spec = 4.9999999999999998e-07
+threshold = 7.6e-07
+
+[thermal.T3_d3q7_dy]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 3.9869460932706602e-07
+reference_spec = 3.9999999999999998e-07
+threshold = 6e-07
+
+[thermal.T3_d2q5_v]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 2.5366275524518755e-08
+reference_spec = 2.4999999999999999e-08
+threshold = 3.9e-08
+
+[thermal.T3_d2q5_dx]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 6.066220719080917e-07
+reference_spec = 6.0999999999999998e-07
+threshold = 9.1e-07
+
+[thermal.T3_d2q5_dy]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 2.29662750816928e-07
+reference_spec = 2.2999999999999999e-07
+threshold = 3.5e-07
+
+[thermal.T4a]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 2.30e-4
+threshold = 3.45e-4
+
+[thermal.T4b1600]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 3.06e-2
+threshold = 4.59e-2
+
+[thermal.T4b3200]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 7.87e-5
+threshold = 1.18e-4
+
+[thermal.T4c]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 0.00011801719665527344
+reference_spec = 0.000118
+threshold = 0.00018
+
+[thermal.T5abc]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 0
+reference_spec = 5.9604644775390625e-08
+threshold = 9e-08
+
+[thermal.T5d_slab]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 1.29e-3
+threshold = 1.94e-3
+
+[thermal.T5d_block]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 3.31e-4
+threshold = 4.97e-4
+
+[thermal.T5d_cube]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 9.0e-4
+threshold = 1.35e-3
+
+[particles.P1]
+kind = 'identity'
+source = 'spec'
+factor = 1.5
+reference_spec = 0.0
+threshold = 0.0
+
+[particles.P2b]
+kind = 'relative'
+source = 'spec'
+factor = 1.5
+reference_spec = 0.0
+threshold = 1.0e-6
+
+[particles.P3_euler_phi2]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 9.92e-2
+threshold = 1.49e-1
+
+[particles.P3_euler_phi3]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 9.92e-2
+threshold = 1.49e-1
+
+[particles.P3_euler_phi4]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 9.92e-2
+threshold = 1.49e-1
+
+[particles.P3_euler_phi4p]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 9.91e-2
+threshold = 1.49e-1
+
+[particles.P3_ab_phi2]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 2.63e-4
+threshold = 3.95e-4
+
+[particles.P3_ab_phi3]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 2.62e-4
+threshold = 3.93e-4
+
+[particles.P3_ab_phi4]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 2.61e-4
+threshold = 3.92e-4
+
+[particles.P3_ab_phi4p]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 3.43e-3
+threshold = 5.15e-3
+
+[particles.P3_interp_phi2]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 1.8109856674536923e-07
+reference_spec = 1.3e-07
+threshold = 2.8e-07
+
+[particles.P3_interp_phi3]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 3.8144007812114056e-07
+reference_spec = 3.1199999999999999e-07
+threshold = 5.8e-07
+
+[particles.P3_interp_phi4]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 3.8804229156679053e-07
+reference_spec = 2.2399999999999999e-07
+threshold = 5.9e-07
+
+[particles.P3_interp_phi4p]
+kind = 'disc.'
+source = 'spec'
+factor = 1.5
+reference_spec = 1.76e-3
+threshold = 2.64e-3
+
+[particles.P4a_phi2]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 3.8980110736840477e-08
+reference_spec = 4.3999999999999997e-08
+threshold = 5.9e-08
+
+[particles.P4a_phi3]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 1.3797769448098699e-07
+reference_spec = 1.4000000000000001e-07
+threshold = 2.1e-07
+
+[particles.P4a_phi4]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 1.4031851689965788e-07
+reference_spec = 1.4000000000000001e-07
+threshold = 2.2e-07
+
+[particles.P4a_phi4p]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 1.571413430595603e-07
+reference_spec = 1.6e-07
+threshold = 2.4e-07
+
+[particles.P4b_phi2]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 1.5527396759429571e-06
+reference_spec = 1.5600000000000001e-06
+threshold = 2.4e-06
+
+[particles.P4b_phi3]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 1.5074687095170449e-06
+reference_spec = 1.5200000000000001e-06
+threshold = 2.3e-06
+
+[particles.P4b_phi4]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 1.5493843667229498e-06
+reference_spec = 1.55e-06
+threshold = 2.4e-06
+
+[particles.P4b_phi4p]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 1.5356617438821933e-06
+reference_spec = 1.55e-06
+threshold = 2.4e-06
+
+[particles.P5]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 5.3584575653076172e-05
+reference_spec = 5.3999999999999998e-05
+threshold = 8.1e-05
+
+[particles.P6a]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 4.4465481097155646e-06
+reference_spec = 4.3000000000000003e-06
+threshold = 6.7e-06
+
+[particles.P6b]
+kind = 'round-off'
+source = 'device'
+factor = 1.5
+measured = 1.3147294035630571e-08
+reference_spec = 1.3000000000000001e-08
+threshold = 2e-08
+
+[m4_provenance]
+device = 'NVIDIA GeForce RTX 5050'
+driver = '617.14'
+platform = 'OpenCL 3.0 CUDA 13.4.96'
+date = '2026-11-22'
+commit = '40d0ce4 (branch wp/m4-gate; the freeze ran on the working tree on top of 655332b4cd426d1a59b286e60309e9b03327463a, the direct parent, which became this commit)'
+preset = 'dev'
+variant = 'thermal rows: streaming.two_array for both population sets, one block; particle rows: production particle passes, one block'
+rule = 'threshold = ceil2(1.5 R), R = measured (2^-24 where the measurement is 0); no row measured more than twice its reference (no finding)'
+
+[free_surface.provenance]
+device = 'NVIDIA GeForce RTX 5050'
+driver = '617.14'
+platform = 'OpenCL 3.0 CUDA 13.4.96'
+date = '2026-11-22T11:19:57Z'
+commit = 'f27f4100a4c7b9531a6c9eff1755114753f01252 (the commit of the measured tree; rig corrected: mark_epsilon manifest default 0.01)'
+preset = 'dev'
+variant = 'inplace (production, streaming.inplace), f32, D3Q19 SRT'
+note = 'no reference variant in version 1: round-off references keep factor 10 against max(surrogate, measurement)'
+
+[free_surface.faucet_D]
+kind = 'round-off'
+source = 'device'
+factor = 10.0
+reference_spec = 14.01
+measured = 0.162976030773837
+threshold = 150.0
+threshold_spec = 150.0
+steps_production = 100000
+
+[free_surface.faucet_band]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_spec = 2.0
+published = 2.0
+measured = 0.035107074580476905
+threshold = 3.0
+threshold_spec = 3.0
+steps_production = 100000
+
+[free_surface.short_mass_D]
+kind = 'round-off'
+source = 'device'
+factor = 10.0
+reference_spec = 14.01
+measured = 0.31851663418446474
+threshold = 150.0
+threshold_spec = 150.0
+steps_production = 2000
+
+[free_surface.curv_static_E_r8]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_spec = 0.0425
+measured = 0.04161301245341451
+threshold = 0.064
+threshold_spec = 0.064
+steps_production = 0
+
+[free_surface.curv_static_E_r16]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_spec = 0.0549
+measured = 0.05373821077404528
+threshold = 0.083
+threshold_spec = 0.083
+steps_production = 0
+
+[free_surface.curv_static_bias_r8]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_spec = 0.0115
+measured = 0.010073512891434211
+threshold = 0.018
+threshold_spec = 0.018
+steps_production = 0
+
+[free_surface.curv_static_bias_r16]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_spec = 0.0087
+measured = 0.008126643580600224
+threshold = 0.014
+threshold_spec = 0.014
+steps_production = 0
+
+[free_surface.curv_relaxed_E_r8]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_spec = 0.0121
+measured = 0.0032172299194747093
+threshold = 0.019
+threshold_spec = 0.019
+steps_production = 100000
+
+[free_surface.curv_relaxed_E_r16]
+kind = 'discretisation'
+source = 'device'
+status = 'protocol changed (1e5 steps, mean of E over 5e4 to 1e5, mark_epsilon 0.01); reference = measured window mean, threshold = standard factor x max(stated reference, measured mean); the stated reference comes from the old protocol'
+factor = 1.5
+reference_spec = 0.0106
+reference_measured = 0.01518077380353564
+measured = 0.01518077380353564
+threshold = 0.023
+threshold_spec = 0.023
+steps_production = 100000
+
+[free_surface.curv_relaxed_E_r32]
+kind = 'discretisation'
+source = 'device'
+status = 'protocol changed (1e5 steps, mean of E over 5e4 to 1e5, mark_epsilon 0.01); reference = measured window mean, threshold = standard factor x max(stated reference, measured mean); the stated reference comes from the old protocol'
+factor = 1.5
+reference_spec = 0.0104
+reference_measured = 0.02355709778612773
+measured = 0.02355709778612773
+threshold = 0.036
+threshold_spec = 0.036
+steps_production = 100000
+
+[free_surface.curv_relaxed_E_r128]
+kind = 'discretisation'
+source = 'spec'
+factor = 1.5
+reference_spec = 0.15
+published = 0.15
+threshold = 0.23
+
+[free_surface.plane_kappa]
+kind = 'discretisation'
+source = 'device'
+factor = 1.5
+reference_spec = 0.011
+published = 0.011
+measured = 5.960005610048451e-05
+threshold = 0.017
+threshold_spec = 0.017
+steps_production = 0
+
+[free_surface.plane_kappa_symm]
+kind = 'round-off'
+source = 'device'
+factor = 10.0
+reference_spec = 1e-07
+measured = 2.1043117497236119e-10
+threshold = 1e-06
+threshold_spec = 1e-06
+steps_production = 0
+
+[free_surface.plateau_k_peak]
+kind = 'band'
+source = 'device'
+factor = 1.0
+reference_spec = 0.00031
+published = 0.000475
+low = 0.00031
+measured = 0.00047719850115346055
+threshold = 0.00072
+threshold_spec = 0.00072
+steps_production = 3000
+
+[graphics.provenance]
+commit = '6d44e6d'
+note = 'the constants of the working tree of commit 6d44e6d (with the uncommitted freeze edits) were used; first measured on 363125f'
+preset = 'dev'
+date = '2026-11-23'
+device_cpu = 'Intel(R) Core(TM) i7-14700K (CPU OpenCL runtime)'
+driver_cpu = '2025.20.6.0.04_224945'
+platform_cpu = 'OpenCL 3.0 WINDOWS'
+device_gpu = 'NVIDIA GeForce RTX 5050'
+driver_gpu = '617.14'
+platform_gpu = 'OpenCL 3.0 CUDA 13.4.96'
+frame_cpu = '160 x 120'
+frame_gpu = '160 x 120 (built-in size; no switch for 320 x 240 exists in the rigs)'
+rule = 'threshold = ceil2(2 x measured) (rounded up to two significant digits, as the earlier sections), never above the chapter-10 estimate (R-13); count-based rows: frozen share x pixel count >= 2 x measured count; measured 0: count floor of 1 pixel (I4 mask) or the exact level (I5 colour, 1 LSB)'
+rows = 16
+
+[graphics.I1_depth_rel]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_2_img: I1 wall box'
+quantity = 'worst relative depth error of the covered pixels against the float64 reference point'
+factor = 2.0
+threshold_spec = 1e-05
+measured_cpu = 3.29897e-07
+measured_gpu = 3.29897e-07
+threshold = 6.6e-07
+commit = '6d44e6d'
+
+[graphics.I1_exempt_share]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_2_img: I1 wall box'
+quantity = 'share of the frame exempt at the edges (C-30; placeholder 0.06)'
+factor = 2.0
+threshold_spec = 0.06
+measured_cpu = 0.000364583
+measured_gpu = 0.000364583
+threshold = 0.00073
+commit = '6d44e6d'
+note = '7 of 19200 pixels'
+
+[graphics.I2_depth_rel]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_3_img: I2 plane'
+quantity = 'worst relative depth error against the plane z = 15.37'
+factor = 2.0
+threshold_spec = 1e-05
+measured_cpu = 2.8383e-07
+measured_gpu = 2.8383e-07
+threshold = 5.7e-07
+commit = '6d44e6d'
+note = 'the test file carries the larger of I2 and I3 (I3_depth_rel)'
+
+[graphics.I2_exempt_share]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_3_img: I2 plane'
+quantity = 'share of the frame exempt at the edges (C-30)'
+factor = 2.0
+threshold_spec = 0.06
+measured_cpu = 0.000104167
+measured_gpu = 0.000104167
+threshold = 0.00021
+commit = '6d44e6d'
+note = '2 of 19200 pixels; the test file carries the larger of I2 and I3 (I3_exempt_share)'
+
+[graphics.I3_depth_rel]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_3_img: I3 sphere'
+quantity = 'worst relative depth error against the float64 reference mesh'
+factor = 2.0
+threshold_spec = 1e-05
+measured_cpu = 1.19318e-06
+measured_gpu = 1.19318e-06
+threshold = 2.4e-06
+commit = '6d44e6d'
+
+[graphics.I3_exempt_share]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_3_img: I3 sphere'
+quantity = 'share of the frame exempt at the edges (C-30)'
+factor = 2.0
+threshold_spec = 0.06
+measured_cpu = 0.0021875
+measured_gpu = 0.0021875
+threshold = 0.0044
+commit = '6d44e6d'
+note = '42 of 19200 pixels'
+
+[graphics.I3_mesh_vs_sphere]
+kind = 'capped at the estimate'
+source = 'device'
+test = 'turbolbm_m6_3_img: I3 sphere'
+quantity = 'worst depth of the frame (0.0979895 on both devices) and of the reference mesh (0.0980044) against the analytic sphere, pixels more than 1 px inside the silhouette, in cells (C-39; placeholder 0.15)'
+factor = 2.0
+threshold_spec = 0.15
+measured_cpu = 0.0980044
+measured_gpu = 0.0980044
+threshold = 0.15
+commit = '6d44e6d'
+note = '2 x measured = 0.196 is above the estimate: capped at the estimate (rule R-13); not a finding (measured below the estimate); source constant unchanged'
+
+[graphics.I3_silhouette_share]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_3_img: I3 sphere'
+quantity = 'share of the covered pixels in which the silhouette differs from the analytic sphere (2 of 1982)'
+factor = 2.0
+threshold_spec = 0.01
+measured_cpu = 0.00100908
+measured_gpu = 0.00100908
+threshold = 0.0021
+commit = '6d44e6d'
+
+[graphics.I4_depth]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_4a_img: I4 primary ray'
+quantity = 'worst depth difference of the raytraced frame against the raster frame of I3, in cells (1982 common pixels)'
+factor = 2.0
+threshold_spec = 0.02
+measured_cpu = 0.000114441
+measured_gpu = 0.000114441
+threshold = 0.00023
+commit = '6d44e6d'
+note = 'the related F1 periodic-wrap case measures 0.000118256 against the same constant and stays below it'
+
+[graphics.I4_mask_share]
+kind = 'freeze (count floor)'
+source = 'device'
+test = 'turbolbm_m6_4a_img: I4 primary ray'
+quantity = 'share of the pixels of the frame whose coverage differs between the raytraced and the raster frame (0 of 19200)'
+factor = 2.0
+threshold_spec = 0.005
+measured_cpu = 0.0
+measured_gpu = 0.0
+threshold = 0.00011
+commit = '6d44e6d'
+note = 'measured 0 on both devices: count floor, threshold = ceil2(2 x max(measured count, 1 pixel) / 19200) = 1.1e-4, at most 2 pixels of 19200; the estimate 0.005 would let 96 pixels differ'
+
+[graphics.I5_colour_lsb]
+kind = 'kept at the estimate (measured 0)'
+source = 'device'
+test = 'turbolbm_m6_4b_img: I5 flat water'
+quantity = 'worst colour channel difference of the hit pixels against the float64 colour, in LSB (4801 pixels compared)'
+factor = 2.0
+threshold_spec = 1.0
+measured_cpu = 0.0
+measured_gpu = 0.0
+threshold = 1.0
+commit = '6d44e6d'
+note = 'measured 0 on both devices: 2 x 0 = 0 would demand bit equality of FP32 colour with float64; kept at 1 LSB, the exact level (decision of the maintainers; source constant unchanged)'
+
+[graphics.I5_exempt_share]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_4b_img: I5 flat water'
+quantity = 'share of the frame exempt at the edges (C-30)'
+factor = 2.0
+threshold_spec = 0.06
+measured_cpu = 0.00348958
+measured_gpu = 0.00348958
+threshold = 0.007
+commit = '6d44e6d'
+note = '67 of 19200 pixels'
+
+[graphics.I5_reflectance_R]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_4b_l0: GFX-30 optics (host, 200000 random hits; no device involved)'
+quantity = 'worst difference of the Schlick reflectance R, FP32 text against float64'
+factor = 2.0
+threshold_spec = 0.0001
+measured_cpu = 3.49756e-05
+measured_gpu = 3.49756e-05
+threshold = 7e-05
+commit = '6d44e6d'
+note = 'measured on the host only (the l0 test has no device), identical on MSVC and clang; the value in the GPU column is that host value'
+
+[graphics.I9_depth_rel]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_2_img: I9 near-plane clipping'
+quantity = 'worst relative depth error against the clipped float64 polygon, larger of the two triangles (4.33065e-06 and 2.2167e-06), C-70'
+factor = 2.0
+threshold_spec = 1e-05
+measured_cpu = 4.33065e-06
+measured_gpu = 4.33065e-06
+threshold = 8.7e-06
+commit = '6d44e6d'
+
+[graphics.I9_exempt_share]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_2_img: I9 near-plane clipping'
+quantity = 'share of the frame exempt at the edges, larger of the two triangles (0.00479167 = 92 pixels and 0.00234375 = 45 pixels)'
+factor = 2.0
+threshold_spec = 0.06
+measured_cpu = 0.00479167
+measured_gpu = 0.00479167
+threshold = 0.0096
+commit = '6d44e6d'
+
+[graphics.I6_depth_rel]
+kind = 'freeze'
+source = 'device'
+test = 'turbolbm_m6_5_img: I6 tracers'
+quantity = 'worst relative depth error of 99 tracer pixels against |x - p|'
+factor = 2.0
+threshold_spec = 1e-06
+measured_cpu = 9.61098e-08
+measured_gpu = 9.61098e-08
+threshold = 2e-07
+commit = '6d44e6d'

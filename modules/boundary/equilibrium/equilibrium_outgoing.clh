@@ -1,0 +1,3 @@
+if (CELL_KIND(celltype) == KIND_EQUILIBRIUM) {
+    for (int k = 0; k < Q; k++) f.pop[k] = f.feq[k];
+}

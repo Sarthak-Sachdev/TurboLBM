@@ -1,0 +1,88 @@
+[module]
+name     = "particles.two_way"
+requires = ["particles"]
+provides = ["force:f"]
+
+[[field]]
+name         = "force_spread"
+element      = "f32"
+kind         = "vector(3)"
+halo         = "none"
+persistence  = "checkpointed"
+si_exponents = [-2, -2, 1, 0]
+force        = true
+
+[[fragment]]
+stage  = "force"
+file   = "spread_force.clh"
+after  = ["force.static", "force.uniform"]
+reads  = ["force_spread"]
+writes = ["F"]
+
+[[uses]]
+field = "particles:index"
+where = "box(-2,1)"
+by    = ["spread_gather"]
+
+[[uses]]
+field = "particles:offset"
+where = "box(-2,1)"
+by    = ["spread_gather"]
+
+[[uses]]
+field = "particles:id"
+where = "box(-2,1)"
+by    = ["spread_gather"]
+
+[[uses]]
+field = "particles:force"
+where = "box(-2,1)"
+by    = ["spread_gather"]
+
+[[uses]]
+field = "particles:active"
+where = "box(-2,1)"
+by    = ["spread_gather"]
+
+[[uses]]
+field = "particles:kind"
+where = "box(-2,1)"
+by    = ["spread_gather"]
+
+[[pass]]
+name      = "spread_gather"
+domain    = "cells"
+generator = "particles"
+reads     = ["particles:index", "particles:offset", "particles:id", "particles:force", "particles:active", "particles:kind", "celltype"]
+writes    = ["force_spread"]
+phase     = ["step"]
+after     = ["particle_step"]
+when      = "!spreading:fast"
+
+[[fragment]]
+stage    = "observe"
+file     = "zero_spread.clh"
+flavours = ["lean", "writing"]
+when     = "spreading:fast"
+reads    = ["force_spread"]
+writes   = ["force_spread"]
+
+[[uses]]
+field = "force_spread"
+where = "box(-2,2)"
+by    = ["spread_scatter"]
+
+[[uses]]
+field = "celltype"
+where = "box(-2,2)"
+by    = ["spread_scatter"]
+
+[[pass]]
+name      = "spread_scatter"
+domain    = "particles(particles)"
+generator = "particles"
+reads     = ["particles:index", "particles:offset", "particles:force", "particles:active", "particles:kind", "celltype"]
+writes    = ["force_spread"]
+phase     = ["step"]
+after     = ["particle_step"]
+when      = "spreading:fast"

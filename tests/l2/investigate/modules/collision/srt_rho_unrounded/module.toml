@@ -1,0 +1,34 @@
+[module]
+name     = "collision.srt_rho_unrounded"
+requires = ["equilibrium:f", "velocity:f"]
+provides = ["collide:f"]
+
+[[param]]
+name  = "omega"
+type  = "f32"
+range = [0.0, 2.0]
+range_open = true
+shear_rate = true
+
+[[fragment]]
+stage  = "relaxation"
+set    = "f"
+file   = "srt_rate.clh"
+reads  = ["P.omega"]
+writes = ["f.omega"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "srt_collide.clh"
+when   = "force:f"
+reads  = ["f.pop", "f.feq", "f.u", "F", "f.omega"]
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "srt_collide_noforce.clh"
+when   = "!force:f"
+reads  = ["f.pop", "f.u", "f.rho", "f.omega"]
+writes = ["f.pop"]

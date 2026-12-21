@@ -1,0 +1,13 @@
+[module]
+name = "bad.dup_set"
+generator = "streaming.inplace"
+
+[[population_set]]
+name = "f"
+lattice = "d3q19"
+element = "f32"
+
+[[population_set]]  # @@
+name = "f"
+lattice = "d3q19"
+element = "f32"

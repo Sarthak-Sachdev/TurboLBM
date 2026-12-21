@@ -1,0 +1,4 @@
+if (CELL_HAS(celltype, pf_outflow)) {
+    const int e = sparse_find(pf_out_h, n);
+    for (int k = 0; k < h_Q; k++) FIELD_WRITE_C(pf_out_h, e, k, h.pop[k]);
+}

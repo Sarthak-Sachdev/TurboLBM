@@ -1,0 +1,3 @@
+float s = h.pop[0];
+for (int k = 1; k < h_Q; k++) s = s + h.pop[k];
+h.C = s + P.C_ref;

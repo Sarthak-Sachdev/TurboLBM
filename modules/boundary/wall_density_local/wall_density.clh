@@ -1,0 +1,5 @@
+if (CELL_HAS(celltype, moving_adjacent)) {
+    float s = f.pop[0];
+    for (int k = 1; k < Q; k++) s = s + f.pop[k];
+    f.rho_w = s + 1.0f;
+}

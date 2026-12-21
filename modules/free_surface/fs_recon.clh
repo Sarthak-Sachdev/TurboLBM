@@ -1,0 +1,33 @@
+static inline float fs_gas_pressure(void) {
+  return 0.33333334f;
+}
+static inline float fs_rho_gas(float kappa, float sigma) {
+  return 3.0f * fs_gas_pressure() - 6.0f * sigma * kappa;
+}
+static inline float fs_clamp_comp(float v, float c) {
+  return fmin(fmax(v, -c), c);
+}
+static inline float fs_link_weight(uint own_phase, uint nb_phase, uint nb_kind, float phi_own, float phi_nb) {
+  if (nb_kind == KIND_WALL) return 0.0f;
+  if (own_phase == PHASE_F) return 1.0f;
+  if (nb_kind == KIND_EQUILIBRIUM) return 1.0f;
+  if (nb_phase == PHASE_F) return 1.0f;
+  if (nb_phase == PHASE_I) return 0.5f * (phi_own + phi_nb);
+  return 0.0f;
+}
+static inline float fs_recon_in(float eq_i, float eq_ibar, float out_i) {
+  return eq_i + eq_ibar - out_i;
+}
+static inline void fs_u_rec(const float pout[Q], const float frc[3], float c, float urec[3]) {
+  float s = 0.0f, jx = 0.0f, jy = 0.0f, jz = 0.0f;
+  for (int k = 0; k < Q; k++) {
+    s += pout[k];
+    jx += pout[k] * (float)CX[k];
+    jy += pout[k] * (float)CY[k];
+    jz += pout[k] * (float)CZ[k];
+  }
+  const float rho_rec = 1.0f + s;
+  urec[0] = fs_clamp_comp(jx / rho_rec + frc[0] / (2.0f * rho_rec), c);
+  urec[1] = fs_clamp_comp(jy / rho_rec + frc[1] / (2.0f * rho_rec), c);
+  urec[2] = fs_clamp_comp(jz / rho_rec + frc[2] / (2.0f * rho_rec), c);
+}

@@ -1,0 +1,8 @@
+[module]
+name = "bad.flavour_underscore"
+generator = "streaming.inplace"
+
+[[fragment]]
+stage = "collide"
+set = "f"
+flavours = ["moments_only"]  # @@

@@ -1,0 +1,30 @@
+const float phi = h.phi;
+const float drho = P.rho_heavy - P.rho_light;
+const float mu = (48.0f * P.sigma / P.xi) * phi * (phi - 1.0f) * (phi - 0.5f) - (1.5f * P.sigma * P.xi) * h.lap;
+const float g[3] = { h.gx, h.gy, h.gz };
+float Fa[3];
+for (int a = 0; a < 3; a++) Fa[a] = (mu * g[a] + f.rho * P.gravity[a]) + (-f.p * (1.0f / 3.0f) * drho * g[a]);
+float up[3];
+for (int a = 0; a < 3; a++) up[a] = f.j[a] + Fa[a] / (2.0f * f.rho);
+float N[3][3];
+for (int a = 0; a < 3; a++)
+    for (int b = 0; b < 3; b++) N[a][b] = 0.0f;
+for (int k = 1; k < Q; k++) {
+    const float c[3] = { (float)CX[k], (float)CY[k], (float)CZ[k] };
+    for (int a = 0; a < 3; a++)
+        for (int b = 0; b < 3; b++) N[a][b] = N[a][b] + c[a] * c[b] * f.pop[k];
+}
+for (int a = 0; a < 3; a++)
+    for (int b = 0; b < 3; b++) N[a][b] = N[a][b] - up[a] * up[b];
+for (int a = 0; a < DIM; a++) N[a][a] = N[a][a] - f.p * (1.0f / 3.0f);
+const float tau = 3.0f * P.nu_light + phi * (3.0f * P.nu_heavy - 3.0f * P.nu_light);
+const float om = 1.0f / (tau + 0.5f);
+const float tr = (N[0][0] + N[1][1] + N[2][2]) / (float)DIM;
+for (int a = 0; a < DIM; a++) N[a][a] = N[a][a] - tr;
+for (int a = 0; a < 3; a++)
+    for (int b = 0; b < 3; b++) N[a][b] = om * N[a][b];
+for (int a = 0; a < DIM; a++) N[a][a] = N[a][a] + tr;
+for (int a = 0; a < 3; a++) {
+    const float Fmu = -tau * drho * ((N[a][0] * g[0] + N[a][1] * g[1]) + N[a][2] * g[2]);
+    F[a] = F[a] + (Fa[a] + Fmu);
+}

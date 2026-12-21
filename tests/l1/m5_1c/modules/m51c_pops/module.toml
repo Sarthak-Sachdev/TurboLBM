@@ -1,0 +1,20 @@
+[module]
+name = "m51c.pops"
+
+[[pass]]
+name   = "pre"
+domain = "cells(kind:fluid)"
+file   = "pre.clh"
+reads  = ["f:incoming"]
+writes = ["f:incoming"]
+phase  = ["step"]
+before = ["fused"]
+
+[[pass]]
+name   = "post"
+domain = "cells(kind:fluid)"
+file   = "post.clh"
+reads  = ["f:outgoing"]
+writes = ["f:outgoing"]
+phase  = ["step"]
+after  = ["fused"]

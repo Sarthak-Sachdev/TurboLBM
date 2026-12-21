@@ -1,0 +1,17 @@
+#include "model/gen_streaming/emit_common.hpp"
+
+namespace turbolbm::model::inplace {
+
+void emit_load_in_function(Emitter& e, const SetPlan& p) {
+    emit_head(e, "static inline void " + p.s + "_load_in(const index_t n, const uint4 xyz, const uint parity, const GLOBAL pop_" + p.s + "_t* restrict pop_" + p.s +
+           ", float pop[" + std::to_string(p.q) + "]) {");
+    e.indent(1);
+    emit_ab_prologue(e, p);
+    emit_nb_prologue(e, p, false);
+    for (int k = 0; k < p.q; ++k)
+        e.line("pop[" + std::to_string(k) + "] = pop_" + p.s + "_ld(pop_" + p.s + ", " + load_address_text(p, k) + ");");
+    e.indent(-1);
+    e.line("}");
+}
+
+}

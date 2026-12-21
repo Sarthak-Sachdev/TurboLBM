@@ -1,0 +1,36 @@
+# A small thermal case for turbolbm-run: hot wall at y-, adiabatic wall at y+, periodic in x, T read back from the output (D2Q9 + D2Q5).
+
+[simulation]
+shape = [16, 12]
+lattice = "D2Q9"
+devices = "cpu"
+steps = 10
+health = false
+
+[simulation.collision]
+kind = "SRT"
+viscosity = 0.1
+
+[[simulation.modules]]
+kind = "Thermal"
+tau = 0.8
+beta = 0.2
+gravity = [0.0, -0.01, 0.0]
+
+[[init]]
+field = "T"
+expression = "1.0"
+
+[[boundary]]
+face = "y-"
+condition = "Wall"
+temperature = 1.5
+
+[[boundary]]
+face = "y+"
+condition = "Wall"
+
+[[output]]
+path = "out"
+fields = ["rho", "u", "T"]
+every = 5

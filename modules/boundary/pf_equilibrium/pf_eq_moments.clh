@@ -1,0 +1,4 @@
+if (CELL_KIND(celltype) == KIND_EQUILIBRIUM) {
+    f.p = 0.0f;
+    f.prescribed = true;
+}

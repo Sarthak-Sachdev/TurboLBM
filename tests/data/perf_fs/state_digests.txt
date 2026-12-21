@@ -1,0 +1,182 @@
+Intel(R) Core(TM) i7-14700K	a 1 block	block0 celltype	90fcf1b19e0a2f83
+Intel(R) Core(TM) i7-14700K	a 1 block	block0 excess_mass	736f3b3b10b52675
+Intel(R) Core(TM) i7-14700K	a 1 block	block0 f	d09f0f6f3bd26351
+Intel(R) Core(TM) i7-14700K	a 1 block	block0 fill_level	b595413c4fc1b416
+Intel(R) Core(TM) i7-14700K	a 1 block	block0 mass	a82c17e7c6723e9a
+Intel(R) Core(TM) i7-14700K	a 1 block	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	a 1 block	block0 rho	de5da7a15087def3
+Intel(R) Core(TM) i7-14700K	a 1 block	block0 step	500
+Intel(R) Core(TM) i7-14700K	a 1 block	block0 u	fc363a29804a1831
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block0 celltype	704251d6f15e9143
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block0 excess_mass	cd94becb71e0f43b
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block0 f	bb39cd356690718e
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block0 fill_level	4414e904c6ec4b06
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block0 mass	6ad8c90562d270be
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block0 rho	e451b677b655e1cb
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block0 step	500
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block0 u	602178e5aed345cb
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block1 celltype	2af8d342bb009ca3
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block1 excess_mass	e6273a624dde1f40
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block1 f	1299fb12ee93240f
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block1 fill_level	21ad49659f85bd64
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block1 mass	c55c3b8e55058e07
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block1 rho	79549d70709cc435
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block1 step	500
+Intel(R) Core(TM) i7-14700K	a 2 blocks	block1 u	ef5a1a81e1361ced
+Intel(R) Core(TM) i7-14700K	b 1 block	block0 celltype	f7a7a66ba1db9563
+Intel(R) Core(TM) i7-14700K	b 1 block	block0 excess_mass	d5a3080205026b4a
+Intel(R) Core(TM) i7-14700K	b 1 block	block0 f	118bce279e885708
+Intel(R) Core(TM) i7-14700K	b 1 block	block0 fill_level	3e71388c6f293e88
+Intel(R) Core(TM) i7-14700K	b 1 block	block0 mass	5cbbfac32072f7d2
+Intel(R) Core(TM) i7-14700K	b 1 block	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	b 1 block	block0 rho	5d771c129640c66a
+Intel(R) Core(TM) i7-14700K	b 1 block	block0 step	500
+Intel(R) Core(TM) i7-14700K	b 1 block	block0 u	4c72dcf9433b98a4
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block0 celltype	fdc4e75c4bca9303
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block0 excess_mass	8286493f5b56f783
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block0 f	6152929e655363ac
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block0 fill_level	60d16b1f0f20b3f2
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block0 mass	dd65d9abdd1aa54f
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block0 rho	500962451fb9ae89
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block0 step	500
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block0 u	cb210274d1778b69
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block1 celltype	7c6bac7d33a21503
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block1 excess_mass	f46a0dc01a867673
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block1 f	fefb414290f32539
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block1 fill_level	244b8ddfe1623865
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block1 mass	e8137c36bdc9d310
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block1 parity f	0
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block1 rho	fbb64df41df57c7d
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block1 step	500
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block1 u	99e9801bc1e58a50
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block2 celltype	9260e4b8c7fb25c3
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block2 excess_mass	30e55a9256e767d5
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block2 f	84f5a3467304390f
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block2 fill_level	1bb2147816205241
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block2 mass	13e353357bcf4a2c
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block2 parity f	0
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block2 rho	d2ed73c0c58ea055
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block2 step	500
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block2 u	ddfe80d20e2afd3b
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block3 celltype	0fc06fd39492b7e3
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block3 excess_mass	b2894fe1b5bd1ffd
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block3 f	529200c13a71ae76
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block3 fill_level	c1c63427083e7706
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block3 mass	49b32f4c5315381e
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block3 parity f	0
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block3 rho	bea331cadd057868
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block3 step	500
+Intel(R) Core(TM) i7-14700K	b 2 x 2 blocks	block3 u	7f997c950c36f7a6
+Intel(R) Core(TM) i7-14700K	a0 1 block	block0 celltype	31e52378d2399803
+Intel(R) Core(TM) i7-14700K	a0 1 block	block0 excess_mass	1027c4afdabc1a8e
+Intel(R) Core(TM) i7-14700K	a0 1 block	block0 f	edc00a9bb2b977ec
+Intel(R) Core(TM) i7-14700K	a0 1 block	block0 fill_level	3b67261b0eedb750
+Intel(R) Core(TM) i7-14700K	a0 1 block	block0 mass	3b67261b0eedb750
+Intel(R) Core(TM) i7-14700K	a0 1 block	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	a0 1 block	block0 rho	9cfb47b7a6310383
+Intel(R) Core(TM) i7-14700K	a0 1 block	block0 step	500
+Intel(R) Core(TM) i7-14700K	a0 1 block	block0 u	0fc227e681d6334a
+NVIDIA GeForce RTX 5050	a 1 block	block0 celltype	84c5d16e778df6c3
+NVIDIA GeForce RTX 5050	a 1 block	block0 excess_mass	d6db9087d6ea93d4
+NVIDIA GeForce RTX 5050	a 1 block	block0 f	6678a71cc571a5fb
+NVIDIA GeForce RTX 5050	a 1 block	block0 fill_level	dc6bce34521c1e76
+NVIDIA GeForce RTX 5050	a 1 block	block0 mass	3ce73a8f840b3937
+NVIDIA GeForce RTX 5050	a 1 block	block0 parity f	0
+NVIDIA GeForce RTX 5050	a 1 block	block0 rho	82e2992c91e4609c
+NVIDIA GeForce RTX 5050	a 1 block	block0 step	500
+NVIDIA GeForce RTX 5050	a 1 block	block0 u	97b7584167da6a17
+NVIDIA GeForce RTX 5050	a 2 blocks	block0 celltype	31cb359ee9441723
+NVIDIA GeForce RTX 5050	a 2 blocks	block0 excess_mass	765d3deb462c8ed4
+NVIDIA GeForce RTX 5050	a 2 blocks	block0 f	1cc1ccc5d343d601
+NVIDIA GeForce RTX 5050	a 2 blocks	block0 fill_level	3eae477c73c8261f
+NVIDIA GeForce RTX 5050	a 2 blocks	block0 mass	e9549e35cae54ed7
+NVIDIA GeForce RTX 5050	a 2 blocks	block0 parity f	0
+NVIDIA GeForce RTX 5050	a 2 blocks	block0 rho	4b179e25413aef89
+NVIDIA GeForce RTX 5050	a 2 blocks	block0 step	500
+NVIDIA GeForce RTX 5050	a 2 blocks	block0 u	16f33c1a9484e0d6
+NVIDIA GeForce RTX 5050	a 2 blocks	block1 celltype	fb489a3080d3d363
+NVIDIA GeForce RTX 5050	a 2 blocks	block1 excess_mass	6a7cdc9c1f744381
+NVIDIA GeForce RTX 5050	a 2 blocks	block1 f	6a7979ad4a00317d
+NVIDIA GeForce RTX 5050	a 2 blocks	block1 fill_level	922a4ae131f56f8c
+NVIDIA GeForce RTX 5050	a 2 blocks	block1 mass	cee74902e1f39477
+NVIDIA GeForce RTX 5050	a 2 blocks	block1 parity f	0
+NVIDIA GeForce RTX 5050	a 2 blocks	block1 rho	8c6eeebf8cb54c04
+NVIDIA GeForce RTX 5050	a 2 blocks	block1 step	500
+NVIDIA GeForce RTX 5050	a 2 blocks	block1 u	0ccf4c4dbfc5643f
+NVIDIA GeForce RTX 5050	b 1 block	block0 celltype	b1fcc465cb18b223
+NVIDIA GeForce RTX 5050	b 1 block	block0 excess_mass	f9e0605433816783
+NVIDIA GeForce RTX 5050	b 1 block	block0 f	329fa0eed02dcfbe
+NVIDIA GeForce RTX 5050	b 1 block	block0 fill_level	bac15b72b4f954c4
+NVIDIA GeForce RTX 5050	b 1 block	block0 mass	2ec0515581049dca
+NVIDIA GeForce RTX 5050	b 1 block	block0 parity f	0
+NVIDIA GeForce RTX 5050	b 1 block	block0 rho	640b932cab3ee2ad
+NVIDIA GeForce RTX 5050	b 1 block	block0 step	500
+NVIDIA GeForce RTX 5050	b 1 block	block0 u	8c9ec791bef28fb9
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block0 celltype	fdc4e75c4bca9303
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block0 excess_mass	8286493f5b56f783
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block0 f	bc783666fd9b4108
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block0 fill_level	0ff20169f053cb9c
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block0 mass	dd65d9abdd1aa54f
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block0 parity f	0
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block0 rho	7bad0c7fe4cd92ed
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block0 step	500
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block0 u	16bd100f3023b2bd
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block1 celltype	8e95c4dd3c121f23
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block1 excess_mass	be95a0d9a55c792d
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block1 f	1d44e38cee1ffd0d
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block1 fill_level	d4fcad07fa1b1a6e
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block1 mass	9be07946e2e701d5
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block1 parity f	0
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block1 rho	d0f450ba2df708f6
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block1 step	500
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block1 u	f79fc3896cd7b69f
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block2 celltype	b7b9eca12e54da63
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block2 excess_mass	61917d013963e097
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block2 f	f04ba542c426bb94
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block2 fill_level	781ee4e8658f11e5
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block2 mass	a47b2b544b216354
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block2 parity f	0
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block2 rho	a98cd52614db18d0
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block2 step	500
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block2 u	63bb691b53ed9181
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block3 celltype	0e6a3a96bbbfe923
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block3 excess_mass	e5a29b9cf7d5b38f
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block3 f	9e6a646df9ae76ab
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block3 fill_level	f8e49226ab364198
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block3 mass	5611cbf15de69eeb
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block3 parity f	0
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block3 rho	34a52bc57f673fce
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block3 step	500
+NVIDIA GeForce RTX 5050	b 2 x 2 blocks	block3 u	dc41f00aa440fcf6
+NVIDIA GeForce RTX 5050	a0 1 block	block0 celltype	31e52378d2399803
+NVIDIA GeForce RTX 5050	a0 1 block	block0 excess_mass	1027c4afdabc1a8e
+NVIDIA GeForce RTX 5050	a0 1 block	block0 f	edc00a9bb2b977ec
+NVIDIA GeForce RTX 5050	a0 1 block	block0 fill_level	3b67261b0eedb750
+NVIDIA GeForce RTX 5050	a0 1 block	block0 mass	3b67261b0eedb750
+NVIDIA GeForce RTX 5050	a0 1 block	block0 parity f	0
+NVIDIA GeForce RTX 5050	a0 1 block	block0 rho	9cfb47b7a6310383
+NVIDIA GeForce RTX 5050	a0 1 block	block0 step	500
+NVIDIA GeForce RTX 5050	a0 1 block	block0 u	0fc227e681d6334a
+Intel(R) Core(TM) i7-14700K	bs 1 block	block0 celltype	4f356d0119d92f63
+Intel(R) Core(TM) i7-14700K	bs 1 block	block0 excess_mass	a0be557607fc04be
+Intel(R) Core(TM) i7-14700K	bs 1 block	block0 f	497640f27555ae05
+Intel(R) Core(TM) i7-14700K	bs 1 block	block0 fill_level	20b6a89ec8516901
+Intel(R) Core(TM) i7-14700K	bs 1 block	block0 force_static	07e52c2489f58e03
+Intel(R) Core(TM) i7-14700K	bs 1 block	block0 mass	1825873a296956d4
+Intel(R) Core(TM) i7-14700K	bs 1 block	block0 parity f	0
+Intel(R) Core(TM) i7-14700K	bs 1 block	block0 rho	18af4d8d864dd850
+Intel(R) Core(TM) i7-14700K	bs 1 block	block0 step	500
+Intel(R) Core(TM) i7-14700K	bs 1 block	block0 u	0473d39012bc032b
+NVIDIA GeForce RTX 5050	bs 1 block	block0 celltype	308072c507dbf8c3
+NVIDIA GeForce RTX 5050	bs 1 block	block0 excess_mass	b1f7896942d074ae
+NVIDIA GeForce RTX 5050	bs 1 block	block0 f	698be3c41c9c3c8e
+NVIDIA GeForce RTX 5050	bs 1 block	block0 fill_level	344811d6f3bf6df5
+NVIDIA GeForce RTX 5050	bs 1 block	block0 force_static	07e52c2489f58e03
+NVIDIA GeForce RTX 5050	bs 1 block	block0 mass	7e24ea2b56b50d87
+NVIDIA GeForce RTX 5050	bs 1 block	block0 parity f	0
+NVIDIA GeForce RTX 5050	bs 1 block	block0 rho	fdd32d2a3159575c
+NVIDIA GeForce RTX 5050	bs 1 block	block0 step	500
+NVIDIA GeForce RTX 5050	bs 1 block	block0 u	f4e1ed0880c4fab5

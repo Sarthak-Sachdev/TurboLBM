@@ -1,0 +1,11 @@
+[module]
+name      = "output.fields"
+generator = "field_write"
+requires  = ["velocity:f"]
+
+[[fragment]]
+stage    = "observe"
+set      = "f"
+flavours = ["writing", "moments-only"]
+reads    = ["f.rho", "f.u", "f.prescribed"]
+writes   = ["rho", "u"]

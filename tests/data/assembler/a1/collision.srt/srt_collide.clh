@@ -1,0 +1,8 @@
+const float keep = 1.0f - 0.5f * f.omega;
+for (int k = 0; k < Q; k++) {
+    const float cu = CX[k] * f.u[0] + CY[k] * f.u[1] + CZ[k] * f.u[2];
+    const float cF = CX[k] * F[0]   + CY[k] * F[1]   + CZ[k] * F[2];
+    const float uF = f.u[0] * F[0]  + f.u[1] * F[1]  + f.u[2] * F[2];
+    const float source = W[k] * (3.0f * (cF - uF) + 9.0f * cu * cF);
+    f.pop[k] = f.pop[k] - f.omega * (f.pop[k] - f.feq[k]) + keep * source;
+}

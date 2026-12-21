@@ -1,0 +1,37 @@
+[module]
+name     = "collision.rr"
+requires = ["equilibrium:f", "velocity:f"]
+provides = ["collide:f", "reg:f"]
+
+[[param]]
+name       = "omega"
+type       = "f32"
+range      = [0.0, 2.0]
+range_open = true
+shear_rate = true
+
+[[library]]
+file = "reg_lib.clh"
+
+[[fragment]]
+stage  = "relaxation"
+set    = "f"
+file   = "rr_rate.clh"
+reads  = ["P.omega"]
+writes = ["f.omega"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "rr_collide.clh"
+when   = "force:f"
+reads  = ["f.pop", "f.feq", "f.u", "F", "f.omega"]
+writes = ["f.pop"]
+
+[[fragment]]
+stage  = "collide"
+set    = "f"
+file   = "rr_collide_noforce.clh"
+when   = "!force:f"
+reads  = ["f.pop", "f.feq", "f.u", "f.omega"]
+writes = ["f.pop"]

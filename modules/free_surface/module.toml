@@ -1,0 +1,290 @@
+[module]
+name      = "free_surface"
+requires  = ["streaming.inplace", "one_step:f", "velocity:f", "force.uniform"]
+conflicts = ["boundary.pressure", "body.moving", "boundary.moving_wall", "thermal.d2q5", "thermal.d3q7"]
+
+[[celltype]]
+name        = "phase"
+width       = 2
+values      = ["none", "F", "I", "G"]
+not_updated = ["G"]
+
+[[celltype]]
+name   = "mark"
+width  = 2
+values = ["none", "up", "down", "new"]
+
+[[field]]
+name        = "fill_level"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "read"
+halo_width  = 1
+halo_shape  = "full"
+persistence = "checkpointed"
+
+[[field]]
+name        = "mass"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "checkpointed"
+
+[[field]]
+name        = "excess_mass"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "read"
+halo_width  = 1
+halo_shape  = "full"
+persistence = "checkpointed"
+
+[[param]]
+name    = "sigma"
+type    = "f32"
+default = 0.0
+range   = [0.0, 0.16666]
+
+[[param]]
+name    = "mark_epsilon"
+type    = "f32"
+default = 0.01
+range   = [0.0, 0.1]
+
+[[param]]
+name    = "velocity_clamp"
+type    = "f32"
+default = 0.57735027
+range   = [0.01, 1000.0]
+
+[[library]]
+file = "fs_plic.clh"
+
+[[library]]
+file = "fs_curv.clh"
+
+[[library]]
+file = "fs_recon.clh"
+
+[[field]]
+name        = "surface_curvature"
+element     = "f32"
+kind        = "scalar"
+mirror      = "mirrored"
+halo        = "none"
+persistence = "scratch"
+
+[[pass]]
+name      = "kappa"
+generator = "free_surface.kappa"
+domain    = "cells(phase:I)"
+reads     = ["celltype:phase", "celltype:kind", "fill_level", "P.sigma"]
+writes    = ["surface_curvature"]
+phase     = ["step"]
+before    = ["p0"]
+
+[[pass]]
+name         = "p0"
+domain       = "cells(phase:F | phase:I)"
+file         = "fs_p0.clh"
+when         = "!force.static"
+reads        = ["celltype:phase", "celltype:kind", "fill_level", "mass", "excess_mass", "surface_curvature", "f:incoming", "f:outgoing", "P.sigma", "P.velocity_clamp", "P.body_force"]
+writes       = ["mass", "f:incoming"]
+phase        = ["step"]
+before       = ["fused"]
+write_in_from = "phase:G"
+
+[[pass]]
+name         = "p0"
+domain       = "cells(phase:F | phase:I)"
+file         = "fs_p0_static.clh"
+when         = "force.static"
+reads        = ["celltype:phase", "celltype:kind", "fill_level", "mass", "excess_mass", "surface_curvature", "f:incoming", "f:outgoing", "force_static", "P.sigma", "P.velocity_clamp", "P.body_force"]
+writes       = ["mass", "f:incoming"]
+phase        = ["step"]
+before       = ["fused"]
+write_in_from = "phase:G"
+
+[[pass]]
+name              = "p2"
+domain            = "cells(phase:I | phase:G)"
+file              = "fs_p2.clh"
+reads             = ["celltype:phase", "celltype:mark"]
+writes            = ["celltype:mark"]
+phase             = ["step"]
+after             = ["fused"]
+order_independent = true
+
+[[pass]]
+name   = "p3"
+domain = "cells(phase:G & mark:new)"
+file   = "fs_p3.clh"
+reads  = ["celltype:phase", "celltype:mark", "celltype:kind", "rho", "u"]
+writes = ["rho", "u", "f:outgoing"]
+phase  = ["step"]
+after  = ["p2"]
+initialises = ["rho", "u"]
+
+[[pass]]
+name              = "p4"
+domain            = "cells(phase:F | phase:I | phase:G)"
+file              = "fs_p4.clh"
+reads             = ["celltype:phase", "celltype:mark", "celltype:kind", "mass", "rho", "P.mark_epsilon"]
+writes            = ["celltype:phase", "celltype:mark", "mass", "fill_level", "excess_mass", "u"]
+phase             = ["step"]
+after             = ["p3"]
+initialises       = ["u"]
+order_independent = true
+
+[[fragment]]
+stage    = "outgoing"
+set      = "f"
+file     = "fs_mark.clh"
+flavours = ["writing"]
+reads    = ["celltype:phase", "celltype:kind", "nb", "mass", "f.rho", "P.mark_epsilon"]
+writes   = ["celltype_out:mark"]
+
+[[fragment]]
+stage    = "incoming"
+set      = "f"
+file     = "fs_recon_moments.clh"
+when     = "!force.static"
+flavours = ["moments-only"]
+reads    = ["celltype:phase", "celltype:kind", "fill_level", "P.sigma", "P.velocity_clamp", "P.body_force"]
+writes   = ["f.pop"]
+
+[[fragment]]
+stage    = "incoming"
+set      = "f"
+file     = "fs_recon_moments_static.clh"
+when     = "force.static"
+flavours = ["moments-only"]
+reads    = ["celltype:phase", "celltype:kind", "fill_level", "force_static", "P.sigma", "P.velocity_clamp", "P.body_force"]
+writes   = ["f.pop"]
+
+[[fragment]]
+stage    = "velocity"
+set      = "f"
+file     = "fs_clamp.clh"
+after    = ["lattice.d2q9", "lattice.d3q15", "lattice.d3q19", "lattice.d3q27"]
+reads    = ["f.u", "f.prescribed", "P.velocity_clamp"]
+writes   = ["f.u"]
+
+[[uses]]
+field = "celltype"
+part  = "phase"
+where = "full"
+by    = ["p0"]
+
+[[uses]]
+field = "celltype"
+part  = "kind"
+where = "lattice(f)"
+by    = ["p0"]
+
+[[uses]]
+field = "fill_level"
+where = "lattice(f)"
+by    = ["p0"]
+
+[[uses]]
+field = "excess_mass"
+where = "full"
+by    = ["p0"]
+
+[[uses]]
+field = "celltype"
+part  = "kind"
+where = "full"
+by    = ["kappa"]
+
+[[uses]]
+field = "fill_level"
+where = "full"
+by    = ["kappa"]
+
+[[uses]]
+field = "celltype"
+part  = "phase"
+where = "full"
+by    = ["free_surface/fs_mark"]
+
+[[uses]]
+field = "celltype"
+part  = "kind"
+where = "full"
+by    = ["free_surface/fs_mark"]
+
+[[uses]]
+field = "celltype"
+part  = "mark"
+where = "full"
+by    = ["p2"]
+
+[[uses]]
+field = "celltype"
+part  = "phase"
+where = "full"
+by    = ["p3"]
+
+[[uses]]
+field = "celltype"
+part  = "mark"
+where = "full"
+by    = ["p3"]
+
+[[uses]]
+field = "celltype"
+part  = "kind"
+where = "full"
+by    = ["p3"]
+
+[[uses]]
+field   = "rho"
+where   = "full"
+by      = ["p3"]
+classes = ["phase:F | phase:I | phase:none"]
+
+[[uses]]
+field   = "u"
+where   = "full"
+by      = ["p3"]
+classes = ["phase:F | phase:I | phase:none"]
+
+[[uses]]
+field = "celltype"
+part  = "phase"
+where = "full"
+by    = ["p4"]
+
+[[uses]]
+field = "celltype"
+part  = "mark"
+where = "full"
+by    = ["p4"]
+
+[[uses]]
+field = "celltype"
+part  = "kind"
+where = "full"
+by    = ["p4"]
+
+[[uses]]
+field = "celltype"
+part  = "phase"
+where = "full"
+by    = ["free_surface/fs_recon_moments", "free_surface/fs_recon_moments_static"]
+
+[[uses]]
+field = "celltype"
+part  = "kind"
+where = "full"
+by    = ["free_surface/fs_recon_moments", "free_surface/fs_recon_moments_static"]
+
+[[uses]]
+field = "fill_level"
+where = "full"
+by    = ["free_surface/fs_recon_moments", "free_surface/fs_recon_moments_static"]
