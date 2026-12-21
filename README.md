@@ -132,7 +132,7 @@ Measured on an NVIDIA Quadro RTX 4000 (8 GB, driver 621.14). The scripts are in 
 
 The cavity fields at Re = 100 and 1000 show the primary vortex and the two corner eddies; the vorticity is clipped at 16 lid velocities per cavity width.
 
-**Fields.** Flow past a sphere at Re = 300 (diameter 24 cells, cumulant collision), Q-criterion surface coloured by velocity magnitude. The wake is steady and bends sideways at this resolution; it does not shed.
+**Fields.** Flow past a sphere at Re = 300 (diameter 32 cells, TRT collision, box of 12 x 7.5 x 7.5 diameters), Q-criterion surface coloured by velocity magnitude at one instant of the periodic wake. The wake sheds with a Strouhal number of 0.136 and a mean drag coefficient of 0.709; the lateral force has a steady one-sided part and an oscillation of 0.04 peak to peak (`docs/images/sphere_force.png`).
 
 ![Flow past a sphere](docs/images/sphere_q.png)
 

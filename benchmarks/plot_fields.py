@@ -3,7 +3,7 @@
 Usage:
     python benchmarks/plot_fields.py [--fields benchmarks/fields] [--out docs/images]
 
-Writes cavity_fields.png (speed with streamlines, vorticity), tgv_vorticity.png, duct_contour.png, abc_isosurface.png and sphere_q.png. The surfaces are extracted with the marching-cubes filter of pyvista (no rendering library is used) and drawn with matplotlib; install matplotlib and pyvista (pip install matplotlib pyvista).
+Writes cavity_fields.png (speed with streamlines, vorticity), tgv_vorticity.png, duct_contour.png, abc_isosurface.png, sphere_q.png (from the newest sphere_snap_*.npz) and sphere_force.png (from results/sphere_force.csv). The surfaces are extracted with the marching-cubes filter of pyvista (no rendering library is used) and drawn with matplotlib; install matplotlib and pyvista (pip install matplotlib pyvista).
 """
 import argparse
 import sys
@@ -227,21 +227,21 @@ def draw_projected(ax, meshes, elev, azim, light=(-0.35, -0.55, 0.75)):
     ax.set_axis_off()
 
 def plot_sphere(fields, out):
-    f = next(iter(sorted(fields.glob("sphere_re*.npz"))), None)
-    if f is None:
+    files = sorted(fields.glob("sphere_snap_*.npz"))
+    if not files:
         return
-    d = np.load(f)
+    d = np.load(files[-1])
     D, U, c = int(d["D"]), float(d["U"]), np.asarray(d["center"])
     u = d["u"].astype(np.float32)
-    x0, x1 = int(c[0] - 1.5 * D), min(u.shape[0], int(c[0] + 12.5 * D))
-    u = u[x0:x1]
     q = q_criterion(u, False) / (U / D) ** 2
-    xx, yy, zz = np.meshgrid(np.arange(x0, x1) - c[0], np.arange(u.shape[1]) - c[1], np.arange(u.shape[2]) - c[2], indexing="ij")
+    xx, yy, zz = np.meshgrid(np.arange(u.shape[0]) - c[0], np.arange(u.shape[1]) - c[1], np.arange(u.shape[2]) - c[2], indexing="ij")
     ramp = np.clip((np.sqrt(xx ** 2 + yy ** 2 + zz ** 2) - (0.5 * D + 1.5)) / 4.0, 0.0, 1.0)
     q *= ramp * ramp * (3.0 - 2.0 * ramp)
     sp = np.sqrt((u ** 2).sum(-1)) / U
+    xe = int(c[0] + 8.0 * D)
+    q, sp = q[:xe], sp[:xe]
     level = 0.01
-    pts, tri, pd_ = isosurface({"q": q, "speed": sp}, "q", level, origin=(x0 - c[0], -c[1], -c[2]))
+    pts, tri, pd_ = isosurface({"q": q, "speed": sp}, "q", level, origin=(-c[0], -c[1], -c[2]))
     pts = pts / D
     norm = Normalize(0.0, 1.2)
     col = cm.viridis(norm(pd_["speed"][tri].mean(axis=1)))
@@ -256,18 +256,51 @@ def plot_sphere(fields, out):
         draw_projected(ax, [(pts, tri, col), (sph, stri, scol)], elev, azim)
         ax.set_title(name, fontsize=9)
     fig.colorbar(cm.ScalarMappable(norm=norm, cmap=cm.viridis), ax=axes, shrink=0.7, label="|u| / U")
-    fig.suptitle(f"Flow past a sphere, Re = {int(d['Re'])}, D = {D} cells: Q-criterion surface Q = {level} (U/D)$^2$ coloured by |u| (window x < 12.5 D)", fontsize=10)
+    fig.suptitle(f"Flow past a sphere, Re = {int(d['Re'])}, D = {D} cells, step {int(d['step'])}: Q-criterion surface Q = {level} (U/D)$^2$ coloured by |u| (window x < 8 D)", fontsize=9)
     save(fig, out / "sphere_q.png")
+
+def plot_sphere_force(fields, out, results):
+    import csv
+    from sphere import strouhal
+    f = results / "sphere_force.csv"
+    if not f.exists():
+        return
+    with open(f) as fh:
+        rows = list(csv.DictReader(fh))
+    t = np.array([float(r["t_over_D_over_U"]) for r in rows])
+    cd, cy = np.array([float(r["cd"]) for r in rows]), np.array([float(r["cy"]) for r in rows])
+    steps = np.array([float(r["step"]) for r in rows])
+    D, U = 32, 0.05
+    snaps = sorted(fields.glob("sphere_snap_*.npz"))
+    mark = float(np.load(snaps[-1])["step"]) / (D / U) if snaps else None
+    settled = t > 0.5 * t[-1]
+    st = strouhal(steps[settled], cy[settled], D, U)
+    fig, axes = plt.subplots(2, 1, figsize=(9, 4.6), sharex=True, constrained_layout=True)
+    axes[0].plot(t, cd, color="#4c78a8", lw=1)
+    axes[0].set_ylabel("C$_D$")
+    axes[0].set_ylim(0.5, 0.9)
+    axes[1].plot(t, cy, color="#d62728", lw=1)
+    axes[1].set_ylabel("lateral force coefficient C$_y$")
+    axes[1].set_xlabel("t U / D")
+    for ax in axes:
+        ax.axvspan(t[settled][0], t[-1], color="0.9", zorder=0)
+        ax.grid(alpha=0.3)
+        if mark is not None:
+            ax.axvline(mark, color="k", lw=0.8, ls="--")
+    if st:
+        axes[1].text(0.02, 0.06, f"St = {st[0]:.3f} (shaded half, {st[1]} periods)", transform=axes[1].transAxes, fontsize=9)
+    save(fig, out / "sphere_force.png")
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--fields", default=str(ROOT / "benchmarks" / "fields"), help="directory with the NPZ dumps")
     ap.add_argument("--out", default=str(ROOT / "docs" / "images"), help="directory for the PNG files")
-    ap.add_argument("--only", default=None, help="comma-separated subset: cavity,tgv,duct,abc,sphere")
+    ap.add_argument("--results", default=str(ROOT / "benchmarks" / "results"), help="directory with sphere_force.csv")
+    ap.add_argument("--only", default=None, help="comma-separated subset: cavity,tgv,duct,abc,sphere,force")
     args = ap.parse_args()
     fields, out = Path(args.fields), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    todo = {"cavity": plot_cavity, "tgv": plot_tgv, "duct": plot_duct, "abc": plot_abc, "sphere": plot_sphere}
+    todo = {"cavity": plot_cavity, "tgv": plot_tgv, "duct": plot_duct, "abc": plot_abc, "sphere": plot_sphere, "force": lambda f, o: plot_sphere_force(f, o, Path(args.results))}
     for name in (args.only.split(",") if args.only else todo):
         todo[name](fields, out)
     return 0
