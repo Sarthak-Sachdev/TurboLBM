@@ -1,6 +1,7 @@
 #include <cstdlib>
 #include <fstream>
 
+#include "base/util.hpp"
 #include "front.hpp"
 #include "m4_9/m49_rig.hpp"
 
@@ -10,14 +11,8 @@ namespace m49 = turbolbm::test::m49;
 namespace fs = std::filesystem;
 
 std::uint64_t p1_steps() {
-    std::uint64_t v = 500u;
-    char* env = nullptr;
-    std::size_t len = 0;
-    if (_dupenv_s(&env, &len, "TURBOLBM_P1_STEPS") == 0 && env != nullptr) {
-        v = static_cast<std::uint64_t>(std::strtoull(env, nullptr, 10));
-        std::free(env);
-    }
-    return v;
+    const std::string env = turbolbm::env_value("TURBOLBM_P1_STEPS");
+    return env.empty() ? 500u : static_cast<std::uint64_t>(std::strtoull(env.c_str(), nullptr, 10));
 }
 std::string hex32(float f) {
     char b[16];

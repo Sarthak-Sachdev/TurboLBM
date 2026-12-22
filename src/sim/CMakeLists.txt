@@ -1,7 +1,12 @@
 file(GLOB_RECURSE TURBOLBM_SIM_SRC CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
 add_library(turbolbm_sim STATIC ${TURBOLBM_SIM_SRC})
 target_include_directories(turbolbm_sim PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/.. ${CMAKE_SOURCE_DIR}/include)
-target_link_libraries(turbolbm_sim PUBLIC turbolbm_model turbolbm_backend turbolbm_base hdf5::hdf5-shared)
+target_link_libraries(turbolbm_sim PUBLIC turbolbm_model turbolbm_backend turbolbm_base)
+if(TARGET hdf5::hdf5-shared)
+  target_link_libraries(turbolbm_sim PUBLIC hdf5::hdf5-shared)
+else()
+  target_link_libraries(turbolbm_sim PUBLIC hdf5::hdf5-static)
+endif()
 
 if(NOT DEFINED TURBOLBM_GRAPHICS OR TURBOLBM_GRAPHICS)
   target_link_libraries(turbolbm_sim PUBLIC turbolbm_render)

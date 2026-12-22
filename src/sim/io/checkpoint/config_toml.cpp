@@ -13,7 +13,14 @@
 
 namespace turbolbm::sim::ckpt {
 
-static_assert(sizeof(model::ModelConfig) == 224, "ModelConfig changed: add the new member to to_toml, from_toml, check_same_config and the config_diff of the tests");
+#if defined(_MSC_VER) || defined(__GLIBCXX__)
+#ifdef _MSC_VER
+constexpr std::size_t kModelConfigSize = 224;
+#else
+constexpr std::size_t kModelConfigSize = 320;
+#endif
+static_assert(sizeof(model::ModelConfig) == kModelConfigSize, "ModelConfig changed: add the new member to to_toml, from_toml, check_same_config and the config_diff of the tests");
+#endif
 
 namespace {
 

@@ -42,12 +42,18 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/openlbx_compat/__init__.py)
   add_dependencies(_turbolbm _turbolbm_compat)
 endif()
 
+set(TURBOLBM_PY_DLL_DIRS "")
+if(WIN32)
+  set(TURBOLBM_PY_DLL_DIRS "r\"$<JOIN:$<TARGET_RUNTIME_DLL_DIRS:_turbolbm>,\"$<COMMA> r\">\"")
+endif()
 file(GENERATE OUTPUT ${TURBOLBM_PY_PKG_DIR}/_paths.py CONTENT
 "modules_dir = r\"${CMAKE_SOURCE_DIR}/modules\"
 # Directories of the DLLs the module needs (HDF5, zlib, OpenCL, ...; the vcpkg bin folder of the configured tree), for os.add_dll_directory.
-dll_dirs = [r\"$<JOIN:$<TARGET_RUNTIME_DLL_DIRS:_turbolbm>,\"$<COMMA> r\">\"]
+dll_dirs = [${TURBOLBM_PY_DLL_DIRS}]
 ")
 
-add_custom_command(TARGET _turbolbm POST_BUILD
-  COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_RUNTIME_DLLS:_turbolbm> $<TARGET_FILE_DIR:_turbolbm>
-  COMMAND_EXPAND_LISTS)
+if(WIN32)
+  add_custom_command(TARGET _turbolbm POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_RUNTIME_DLLS:_turbolbm> $<TARGET_FILE_DIR:_turbolbm>
+    COMMAND_EXPAND_LISTS)
+endif()
