@@ -1,0 +1,5 @@
+device,driver,platform,lattice,nx,ny,nz,cells,storage,collision,steps,runs,mlups_median,mlups_min,mlups_max,spread_pct,pop_traffic_GBs,setup_s,status,note
+NVIDIA GeForce RTX 5050,617.14,OpenCL 3.0 CUDA 13.4.96,D3Q19,256,256,256,16777216,f32,trt,258,5,1881.4,1874.5,1886.4,0.63,286.0,3.41,ok,min run 2.29 s
+NVIDIA GeForce RTX 5050,617.14,OpenCL 3.0 CUDA 13.4.96,D3Q19,256,256,256,16777216,f16s,trt,502,5,3667.4,3662.8,3671.2,0.23,278.7,3.76,ok,min run 2.29 s
+NVIDIA GeForce RTX 5050,617.14,OpenCL 3.0 CUDA 13.4.96,D3Q27,256,256,256,16777216,f32,trt,183,5,1325.4,1316.1,1327.8,0.88,286.3,3.61,ok,min run 2.31 s
+NVIDIA GeForce RTX 5050,617.14,OpenCL 3.0 CUDA 13.4.96,D3Q27,256,256,256,16777216,f16s,trt,358,5,2604.0,2602.6,2607.4,0.18,281.2,3.49,ok,min run 2.30 s

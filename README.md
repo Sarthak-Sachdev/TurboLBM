@@ -133,7 +133,7 @@ build\dev\apps\turbolbm-run\turbolbm-run.exe cavity.toml --steps 1000
 
 ## Benchmarks
 
-Measured on an NVIDIA Quadro RTX 4000 (8 GB, driver 621.14). The scripts are in `benchmarks/`, the data in `benchmarks/results/` and the figures in `docs/images/`.
+Measured on an NVIDIA Quadro RTX 4000 (8 GB, driver 621.14) unless noted otherwise. The scripts are in `benchmarks/`, the data in `benchmarks/results/` and the figures in `docs/images/`.
 
 **Speed.** TRT collision on a periodic box, median of 5 timed runs, in MLUPS (million lattice cell updates per second):
 
@@ -143,9 +143,24 @@ Measured on an NVIDIA Quadro RTX 4000 (8 GB, driver 621.14). The scripts are in 
 | D3Q19, 256^3 | 2394 | 4562 | 1913 |
 | D3Q27, 256^3 | 1620 | 3387 | 1294 |
 
-`f16s` stores populations in 16 bits and runs 1.5 to 2.1 times faster than `f32`. `f16c` is a compressed 16-bit format converted in software and is not faster on this GPU. The `f32` cases move about 88 % of the card's peak memory bandwidth; the GPU ran at reduced clocks (thermal limit) during the measurement.
+`f16s` stores populations in 16 bits and runs 1.5 to 2.1 times faster than `f32`. `f16c` is a compressed 16-bit format converted in software and is not faster on this GPU. The `f32` cases move 84 to 88 % of the card's peak memory bandwidth; the GPU ran at reduced clocks (thermal limit) during the measurement.
 
 ![Throughput](docs/images/speed.png)
+
+The 3D cases on an NVIDIA GeForce RTX 5050 (desktop, 8 GB, driver 617.14), same benchmark, 256^3 cells:
+
+| Lattice | Storage | MLUPS | Memory traffic | Share of peak bandwidth |
+|---|---|---|---|---|
+| D3Q19 | f32 | 1881 | 286 GB/s | 89 % |
+| D3Q19 | f16s | 3667 | 279 GB/s | 87 % |
+| D3Q27 | f32 | 1325 | 286 GB/s | 89 % |
+| D3Q27 | f16s | 2604 | 281 GB/s | 88 % |
+
+Memory traffic counts one read and one write of every population per cell and step. The share is relative to the card's peak of 320 GB/s (128-bit bus, 20 Gbit/s per pin). Other collision models, boundaries and free-surface flow change these numbers.
+
+```powershell
+python benchmarks\speed.py --device gpu --lattices D3Q19,D3Q27 --sizes3d 256 --storages f32,f16s --no-extra --out benchmarks\results\speed_rtx5050.csv
+```
 
 **Accuracy.**
 
