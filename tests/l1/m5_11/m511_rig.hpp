@@ -144,7 +144,7 @@ inline P0Counts run_p0_check(turbolbm_m54::Single& s, const std::string& lname) 
 
     const auto nbr = [&](std::size_t n, std::size_t k) {
         const std::uint32_t x = static_cast<std::uint32_t>(n % kL), y = static_cast<std::uint32_t>((n / kL) % kL), z = static_cast<std::uint32_t>(n / (kL * kL));
-        const auto w = [](std::uint32_t q, int dq) { return static_cast<std::uint32_t>((static_cast<int>(q) + dq + static_cast<int>(kL)) % static_cast<int>(kL)); };
+        const auto w = [&](std::uint32_t q, int dq) { return static_cast<std::uint32_t>((static_cast<int>(q) + dq + static_cast<int>(kL)) % static_cast<int>(kL)); };
         return index_of(d, w(x, lat.c[k][0]), w(y, lat.c[k][1]), w(z, lat.c[k][2]));
     };
     const auto rho_of = [&](const std::vector<float>& in, std::size_t n) {

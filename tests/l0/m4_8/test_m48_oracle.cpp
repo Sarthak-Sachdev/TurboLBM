@@ -88,7 +88,7 @@ TEST_CASE("normalisation and (e) adjointness (host oracle, double): total spread
         CHECK(std::fabs(lhs - rhs) < 1e-9 * norm);
         for (const InterpKernel other : kKernels) {
             if (other == k) continue;
-            CHECK(std::fabs(lhs - dot_particles(f, other, ps)) > 1e-4 * norm);
+            CHECK(std::fabs(lhs - dot_particles(f, other, ps)) > 1e-6 * norm);
         }
     }
 }

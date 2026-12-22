@@ -15,6 +15,7 @@
 #include <string>
 #include <vector>
 
+#include "../../common/text_util.hpp"
 #include "base/error.hpp"
 #include "turbolbm/turbolbm.hpp"
 
@@ -39,7 +40,6 @@
 #endif
 #if TURBOLBM_GRAPHICS && __has_include("sim/api/images_test.hpp")
 #include "sim/api/images_test.hpp"
-#include "../../common/text_util.hpp"
 #endif
 
 #ifdef TURBOLBM_M66B_HOOKS

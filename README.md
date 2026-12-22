@@ -2,7 +2,7 @@
 
 TurboLBM is a lattice Boltzmann solver for GPUs. The core is C++20, the compute kernels are OpenCL C assembled at run time from physics modules, and a Python package drives simulations from scripts.
 
-Status: early and under active development. It builds and is tested on Windows with NVIDIA GPUs; other platforms are not supported yet. The Python API may still change.
+Status: early and under active development. It is developed and tested on Windows with NVIDIA GPUs. Linux support is experimental: the solver builds without the graphics component and passes the host tests, but it has not been run on a GPU there yet. The Python API may still change.
 
 ## Features
 
@@ -19,13 +19,15 @@ Status: early and under active development. It builds and is tested on Windows w
 
 ## Requirements
 
-- Windows 10 or 11, x64.
-- Visual Studio 2022 with the "Desktop development with C++" workload (MSVC, CMake and Ninja come with it). LLVM `clang-cl` is optional (second compiler, used by the `clang` preset).
+- Windows 10 or 11, x64: Visual Studio 2022 with the "Desktop development with C++" workload (MSVC, CMake and Ninja come with it). LLVM `clang-cl` is optional (second compiler, used by the `clang` preset).
+- Linux, x64 (experimental): GCC 13 or newer, or Clang with the GCC 13 (or newer) standard library, since the code uses `std::format`. Also CMake 3.25 or newer, Ninja, git, curl, zip, unzip, tar and pkg-config.
 - [vcpkg](https://github.com/microsoft/vcpkg), with the `VCPKG_ROOT` environment variable pointing to it. Dependencies (OpenCL, HDF5, toml++, xxHash, doctest) are installed automatically from `vcpkg.json` on the first configure.
 - Python 3.13 with `pip install nanobind numpy pytest` (for the Python package and its tests).
 - A GPU with an OpenCL 1.2 or newer driver (kernels are compiled as OpenCL C 1.2). Tested on NVIDIA GeForce RTX 5050 and Quadro RTX 4000. The Intel OpenCL CPU runtime also works and is used by some tests.
 
 ## Build
+
+### Windows
 
 In PowerShell, from the repository root:
 
@@ -36,6 +38,32 @@ cmake --build --preset dev
 ```
 
 `tools\env.ps1` finds Visual Studio, sets `VCPKG_ROOT` if it is not set, and picks Python 3.13 for the build (override with `TURBOLBM_PYTHON_EXE`). Other presets: `release` (optimised), `clang` (clang-cl, warnings as errors), `nographics` (solver without the graphics component).
+
+### Linux (experimental)
+
+Install vcpkg once:
+
+```bash
+git clone https://github.com/microsoft/vcpkg ~/vcpkg
+~/vcpkg/bootstrap-vcpkg.sh
+```
+
+Then, from the repository root:
+
+```bash
+export VCPKG_ROOT=~/vcpkg
+export TURBOLBM_PYTHON_EXE=$(command -v python3.13)
+cmake --preset linux-gcc
+cmake --build --preset linux-gcc
+ctest --test-dir build/linux-gcc -L "^l0$" --output-on-failure
+```
+
+For Clang, use the `linux-clang` preset instead. Both presets build without the graphics component.
+
+- If `g++` is older than 13, name a newer one when configuring: `cmake --preset linux-gcc -DCMAKE_CXX_COMPILER=g++-13`.
+- Some host tests open an OpenCL device. Without a GPU driver, install a CPU one such as [PoCL](https://portablecl.org).
+- Without Python 3.13, skip the Python package: add `-DTURBOLBM_PYTHON=OFF` to the configure command.
+- In the commands below, replace `build\dev` with `build/linux-gcc`, and set the Python path with `export PYTHONPATH=build/linux-gcc/python`.
 
 ## Quick start (Python)
 
