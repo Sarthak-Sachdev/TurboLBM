@@ -1,0 +1,59 @@
+name: Linux
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: GCC 14, host tests and quick check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install the compiler, Ninja and a CPU OpenCL device
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-14 ninja-build pocl-opencl-icd
+          python -m pip install nanobind numpy pytest
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/vcpkg/archives
+          key: vcpkg-gcc14-${{ hashFiles('vcpkg.json') }}
+
+      - name: Set up vcpkg
+        run: |
+          mkdir -p ~/.cache/vcpkg/archives
+          git clone -q https://github.com/microsoft/vcpkg ~/vcpkg
+          ~/vcpkg/bootstrap-vcpkg.sh -disableMetrics
+          echo "VCPKG_ROOT=$HOME/vcpkg" >> "$GITHUB_ENV"
+
+      - name: Configure
+        run: |
+          export TURBOLBM_PYTHON_EXE="$(command -v python)"
+          cmake --preset linux-gcc -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14
+
+      - name: Build
+        run: cmake --build --preset linux-gcc
+
+      - name: Host tests
+        run: ctest --test-dir build/linux-gcc -L "^l0$" -j 4 --output-on-failure
+
+      - name: Quick check on the CPU OpenCL device
+        timeout-minutes: 20
+        run: ctest --test-dir build/linux-gcc -L "^quick$" -j 4 --output-on-failure
