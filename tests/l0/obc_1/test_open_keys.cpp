@@ -18,7 +18,7 @@ namespace fs = std::filesystem;
 namespace cs = turbolbm::sim::cases;
 
 const std::string kHead =
-    "[simulation]\nshape = [16, 12, 4]\nlattice = \"D3Q19\"\nstorage = \"f32\"\ndevices = \"cpu\"\n\n[simulation.collision]\nkind = \"SRT\"\nviscosity = 0.05\n\n";
+    "[simulation]\nshape = [16, 12, 4]\nlattice = \"D3Q19\"\nstorage = \"f32\"\ndevices = \"auto\"\n\n[simulation.collision]\nkind = \"SRT\"\nviscosity = 0.05\n\n";
 
 std::string face_table(const std::string& condition, const std::string& keys) { return "[[boundary]]\nface = \"x+\"\ncondition = \"" + condition + "\"\n" + keys; }
 

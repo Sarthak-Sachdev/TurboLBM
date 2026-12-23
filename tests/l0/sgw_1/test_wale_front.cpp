@@ -2,6 +2,7 @@
 
 #include <doctest/doctest.h>
 
+#include <algorithm>
 #include <cstdio>
 #include <iomanip>
 #include <sstream>
@@ -81,12 +82,12 @@ TEST_CASE("front end (case file): model = \"wale\" with and without constant, th
         const fs::path p = dir / name;
         std::ofstream out(p, std::ios::binary);
         REQUIRE(out.good());
-        out << "[simulation]\nshape = [16, 12, 4]\nlattice = \"D3Q19\"\ndevices = \"cpu\"\nsteps = 2\n\n[simulation.collision]\nkind = \"SRT\"\nviscosity = 0.05\n\n"
+        out << "[simulation]\nshape = [16, 12, 4]\nlattice = \"D3Q19\"\ndevices = \"auto\"\nsteps = 2\n\n[simulation.collision]\nkind = \"SRT\"\nviscosity = 0.05\n\n"
             << "[[simulation.modules]]\nkind = \"Subgrid\"\n" << module_lines;
         return p;
     };
     const auto params_of = [&](const fs::path& p, const char* key) -> double {
-        auto loaded = cs::load_case(p, "cpu");
+        auto loaded = cs::load_case(p, "auto");
         const auto cfg = ol::SimulationTestAccess::impl(loaded.first).build_config();
         const auto it = cfg.params.find(key);
         return it == cfg.params.end() || it->second.v.empty() ? -1.0 : it->second.v[0];

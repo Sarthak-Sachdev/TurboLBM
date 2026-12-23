@@ -1,5 +1,6 @@
 #include <doctest/doctest.h>
 
+#include <algorithm>
 #include <numbers>
 
 #include "api_cases.hpp"
@@ -522,7 +523,8 @@ TEST_CASE("Options streaming selects the streaming module") {
     CHECK(same_bytes(ref->field_host("rho").bytes, two->field_host("rho").bytes));
     CHECK(same_bytes(ref->field_host("u").bytes, two->field_host("u").bytes));
     CHECK(same_bytes(ref->field_host("u").bytes, bare->field_host("u").bytes));
-    CHECK(std::any_of(floats(ref->field_host("u").bytes).begin(), floats(ref->field_host("u").bytes).end(), [](float x) { return x != 0.0f; }));
+    const std::vector<float> u = floats(ref->field_host("u").bytes);
+    CHECK(std::any_of(u.begin(), u.end(), [](float x) { return x != 0.0f; }));
     {
         ol::Simulation sim(opts({10, 10, 1}, "D2Q9", 0.1));
         (void)sim;

@@ -38,7 +38,7 @@ def check_device(device, m, first_manifest):
     assert m["device"], "the run manifest names no device"
     if device == "cpu":
         assert all(d["is_cpu"] for d in m["device"]), f"fixture cpu, manifest devices {dev_names(m)}"
-    else:
+    elif device != "auto":
         assert not any(d["is_cpu"] for d in m["device"]), f"fixture {device!r} but the run manifest of the restarted run names {dev_names(m)} (is_cpu): the restart did not keep the device"
     if first_manifest is not None:
         assert dev_names(m) == dev_names(first_manifest), f"device of the restarted run {dev_names(m)} differs from that of the first segment {dev_names(first_manifest)}"

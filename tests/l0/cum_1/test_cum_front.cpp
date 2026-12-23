@@ -82,7 +82,7 @@ TEST_CASE("front end (case file): kind = \"CUMULANT\" with and without bulk_rate
         const fs::path p = dir / name;
         std::ofstream out(p, std::ios::binary);
         REQUIRE(out.good());
-        out << "[simulation]\nshape = [16, 12, 4]\nlattice = \"" << lattice << "\"\ndevices = \"cpu\"\nsteps = 2\n\n[simulation.collision]\nviscosity = 0.05\n" << collision_lines;
+        out << "[simulation]\nshape = [16, 12, 4]\nlattice = \"" << lattice << "\"\ndevices = \"auto\"\nsteps = 2\n\n[simulation.collision]\nviscosity = 0.05\n" << collision_lines;
         return p;
     };
     const auto outcome = [&](const fs::path& p) {
@@ -97,7 +97,7 @@ TEST_CASE("front end (case file): kind = \"CUMULANT\" with and without bulk_rate
         return r;
     };
     const auto param = [&](const fs::path& p) {
-        auto loaded = cs::load_case(p, "cpu");
+        auto loaded = cs::load_case(p, "auto");
         return param_of(ol::SimulationTestAccess::impl(loaded.first).build_config(), "cum_omega_bulk");
     };
     const fs::path with = write("cum_bulk.toml", "D3Q27", "kind = \"CUMULANT\"\nbulk_rate = 1.5\n");

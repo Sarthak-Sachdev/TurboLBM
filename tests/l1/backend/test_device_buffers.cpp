@@ -1,6 +1,7 @@
 #include <doctest/doctest.h>
 
 #include <cstdint>
+#include <cstdlib>
 #include <set>
 #include <utility>
 #include <vector>
@@ -67,6 +68,8 @@ TEST_CASE("prepare_process is idempotent and enumeration still works") {
     for (const DeviceInfo& d : all) intel_cpu = intel_cpu || (d.is_cpu && d.name.find("Intel") != std::string::npos);
     if (intel_cpu) CHECK(GetModuleHandleW(L"tbb12.dll") != nullptr);
     else INFO("skipped the tbb12.dll check: no Intel CPU OpenCL runtime");
+#else
+    CHECK(std::getenv("POCL_WORK_GROUP_METHOD") != nullptr);
 #endif
 }
 

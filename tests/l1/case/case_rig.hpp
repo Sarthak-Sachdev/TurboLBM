@@ -12,6 +12,14 @@
 #endif
 #ifdef _WIN32
 #include <windows.h>
+#else
+#include <chrono>
+#include <csignal>
+#include <thread>
+
+#include <fcntl.h>
+#include <sys/wait.h>
+#include <unistd.h>
 #endif
 #undef near
 #undef far
@@ -72,10 +80,10 @@ struct Child {
 
 inline Child run_runner(const std::vector<std::wstring>& args, const fs::path& cwd, const fs::path& logdir) {
     Child r;
-#ifdef _WIN32
     std::error_code ec;
     fs::create_directories(logdir, ec);
     const fs::path fout = logdir / "stdout.txt", ferr = logdir / "stderr.txt";
+#ifdef _WIN32
     SECURITY_ATTRIBUTES sa{};
     sa.nLength = sizeof sa;
     sa.bInheritHandle = TRUE;
@@ -107,14 +115,38 @@ inline Child run_runner(const std::vector<std::wstring>& args, const fs::path& c
     CloseHandle(hin);
     CHECK_MESSAGE(w == WAIT_OBJECT_0, "turbolbm-run did not end within 600 s");
     r.code = static_cast<long>(code);
+#else
+    std::vector<std::string> words{TURBOLBM_RUN_EXE};
+    for (const std::wstring& a : args) words.push_back(fs::path(a).string());
+    std::vector<char*> argv;
+    for (std::string& w : words) argv.push_back(w.data());
+    argv.push_back(nullptr);
+    const pid_t pid = fork();
+    REQUIRE_MESSAGE(pid >= 0, "cannot start " << TURBOLBM_RUN_EXE);
+    if (pid == 0) {
+        const int in = open("/dev/null", O_RDONLY);
+        const int out = open(fout.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        const int err = open(ferr.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        if (in < 0 || out < 0 || err < 0 || chdir(cwd.c_str()) != 0) _exit(127);
+        dup2(in, 0);
+        dup2(out, 1);
+        dup2(err, 2);
+        execv(argv[0], argv.data());
+        _exit(127);
+    }
+    const auto limit = std::chrono::steady_clock::now() + std::chrono::seconds(600);
+    int status = 0;
+    pid_t ended = 0;
+    while ((ended = waitpid(pid, &status, WNOHANG)) == 0 && std::chrono::steady_clock::now() < limit) std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    CHECK_MESSAGE(ended == pid, "turbolbm-run did not end within 600 s");
+    if (ended == 0) {
+        kill(pid, SIGKILL);
+        waitpid(pid, &status, 0);
+    }
+    r.code = WIFEXITED(status) ? WEXITSTATUS(status) : 128 + WTERMSIG(status);
+#endif
     r.out = read_text(fout);
     r.err = read_text(ferr);
-#else
-    (void)args;
-    (void)cwd;
-    (void)logdir;
-    FAIL("the runner tests start a child process through the Windows API");
-#endif
     return r;
 }
 

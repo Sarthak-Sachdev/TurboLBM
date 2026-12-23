@@ -56,7 +56,7 @@ def pytest_configure(config):
 
 @pytest.fixture(scope="session")
 def device():
-    return os.environ.get("TURBOLBM_DEVICE", "cpu")
+    return os.environ.get("TURBOLBM_DEVICE", "auto")
 
 @pytest.fixture(scope="session")
 def lb():

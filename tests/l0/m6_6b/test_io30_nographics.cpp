@@ -30,7 +30,7 @@ TEST_CASE("the C++ declaration of an image output in a build without graphics is
 #if M66B_HAVE_DECL
     turbolbm::Options o;
     o.shape = {8, 8, 8};
-    o.devices = "cpu";
+    o.devices = "auto";
     turbolbm::Simulation sim(o);
     turbolbm::Images img = images("img_never_written", 5, {camera("front")});
     check_not_built(catch_error([&] { declare_images(sim, img); }), "output_images");

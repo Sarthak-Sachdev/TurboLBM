@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <mutex>
 
 #include "backend/backend.hpp"
@@ -50,9 +51,12 @@ void preload_icd_tbb() {
 }
 
 void prepare_process() {
-#ifdef _WIN32
     static std::once_flag once;
+#ifdef _WIN32
     std::call_once(once, preload_icd_tbb);
+#else
+    // PoCL's default work-group method never finishes compiling the wall-force kernel (seen with PoCL 7.2).
+    std::call_once(once, [] { setenv("POCL_WORK_GROUP_METHOD", "cbs", 0); });
 #endif
 }
 

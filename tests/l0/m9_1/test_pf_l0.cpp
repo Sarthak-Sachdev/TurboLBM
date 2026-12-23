@@ -380,7 +380,7 @@ TEST_CASE("case file: [[simulation.modules]] kind = \"PhaseField\" takes the key
         return p;
     };
     auto loaded = turbolbm::sim::cases::load_case(
-        write("ok.toml", "rho_light = 0.1\nrho_heavy = 1.0\nnu_light = 0.02\nnu_heavy = 0.05\nsigma = 0.001\nxi = 4.0\nmobility = 0.03\ngravity = [0.0, -1e-6, 0.0]\n"), "cpu");
+        write("ok.toml", "rho_light = 0.1\nrho_heavy = 1.0\nnu_light = 0.02\nnu_heavy = 0.05\nsigma = 0.001\nxi = 4.0\nmobility = 0.03\ngravity = [0.0, -1e-6, 0.0]\n"), "auto");
     const ol::Options& opt = ol::SimulationTestAccess::impl(loaded.first).opt;
     REQUIRE(opt.phase_field.has_value());
     const ol::PhaseField& p = *opt.phase_field;
