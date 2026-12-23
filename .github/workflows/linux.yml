@@ -18,6 +18,8 @@ jobs:
     name: GCC 14, host tests and quick check
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    env:
+      CCACHE_MAXSIZE: 500M
     steps:
       - uses: actions/checkout@v7
 
@@ -25,10 +27,10 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Install the compiler and Ninja
+      - name: Install the compiler, ccache and Ninja
         run: |
           sudo apt-get update
-          sudo apt-get install -y g++-14 ninja-build
+          sudo apt-get install -y g++-14 ccache ninja-build
           python -m pip install nanobind numpy pytest
 
       - name: Install PoCL 7.2, a CPU OpenCL device
@@ -42,6 +44,13 @@ jobs:
           path: ~/.cache/vcpkg/archives
           key: vcpkg-gcc14-${{ hashFiles('vcpkg.json') }}
 
+      - name: Restore the compiler cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/ccache
+          key: ccache-gcc14-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-gcc14-
+
       - name: Set up vcpkg
         run: |
           mkdir -p ~/.cache/vcpkg/archives
@@ -52,10 +61,22 @@ jobs:
       - name: Configure
         run: |
           export TURBOLBM_PYTHON_EXE="$(command -v python)"
-          cmake --preset linux-gcc -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14
+          # No debug information (-g): it makes the compiler cache about 15 times larger.
+          cmake --preset linux-gcc -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14 \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache "-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -DNDEBUG"
 
       - name: Build
-        run: cmake --build --preset linux-gcc
+        run: |
+          ccache --zero-stats
+          cmake --build --preset linux-gcc
+          ccache --show-stats
+
+      - name: Save the compiler cache
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.cache/ccache
+          key: ccache-gcc14-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Host tests
         run: ctest --test-dir build/linux-gcc -L "^l0$" -j 4 --output-on-failure
