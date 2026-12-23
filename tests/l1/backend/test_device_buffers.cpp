@@ -69,7 +69,8 @@ TEST_CASE("prepare_process is idempotent and enumeration still works") {
     if (intel_cpu) CHECK(GetModuleHandleW(L"tbb12.dll") != nullptr);
     else INFO("skipped the tbb12.dll check: no Intel CPU OpenCL runtime");
 #else
-    CHECK(std::getenv("POCL_WORK_GROUP_METHOD") != nullptr);
+    for (const DeviceInfo& d : all)
+        if (d.platform.find("PoCL 7.") != std::string::npos) CHECK(std::getenv("POCL_WORK_GROUP_METHOD") != nullptr);
 #endif
 }
 

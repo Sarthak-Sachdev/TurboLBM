@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <iterator>
@@ -187,6 +188,17 @@ struct Found {
     DeviceInfo info;
 };
 
+#ifndef _WIN32
+// From PoCL 7 on, use cbs: the default method never finishes compiling the wall-force kernel (seen with 7.2).
+// Before 7, cbs itself gives wrong sums (seen with 5.0).
+void select_pocl_method(const std::string& platform) {
+    const std::size_t at = platform.find("PoCL ");
+    if (at == std::string::npos || std::atoi(platform.c_str() + at + 5) < 7) return;
+    static const int set = setenv("POCL_WORK_GROUP_METHOD", "cbs", 0);
+    (void)set;
+}
+#endif
+
 std::vector<Found> enumerate_all() {
     prepare_process();
     std::vector<Found> out;
@@ -201,6 +213,9 @@ std::vector<Found> enumerate_all() {
         std::vector<cl_device_id> devices(nd);
         if (clGetDeviceIDs(p, CL_DEVICE_TYPE_ALL, nd, devices.data(), nullptr) != CL_SUCCESS) continue;
         const std::string plat_version = platform_string(p, CL_PLATFORM_VERSION);
+#ifndef _WIN32
+        select_pocl_method(plat_version);
+#endif
         for (std::uint32_t di = 0; di < devices.size(); ++di) {
             cl_device_id d = devices[di];
             DeviceInfo info;
