@@ -13,7 +13,7 @@ All 17 cases next to the published data, on YouTube: [part 1](https://youtu.be/Q
 ## Before you start
 
 - TurboLBM is for low-speed flow, where the Mach number is small. It can't compute shocks or supersonic flow.
-- It is developed and tested on Windows with NVIDIA GPUs (GeForce RTX 5050 and Quadro RTX 4000). AMD GPUs have not been tested yet.
+- It is developed and tested on Windows with NVIDIA GPUs (GeForce RTX 5050 and Quadro RTX 4000). GPUs of other vendors have not been tested yet.
 - Linux support is experimental. GitHub builds and tests every change on Linux, but only on a CPU. It has not been tested on a Linux PC with a GPU yet, and the graphics component is not available on Linux.
 - The project is young, and the Python API may still change.
 
@@ -39,7 +39,7 @@ Install these first:
 - Visual Studio 2022 with the "Desktop development with C++" workload, which includes CMake and Ninja
 - Git and [Python 3.13](https://www.python.org/downloads/)
 - [vcpkg](https://github.com/microsoft/vcpkg), if your Visual Studio does not include it
-- a current driver for your GPU (it must support OpenCL 1.2 or newer)
+- a current driver for your GPU (it must support OpenCL 1.2 or newer), or the Intel OpenCL CPU runtime if you have no GPU
 
 Then, in PowerShell:
 
@@ -53,7 +53,7 @@ cmake --build --preset release
 cmake --build --preset release -t quick
 ```
 
-`env.ps1` finds Visual Studio, vcpkg and Python for this PowerShell window. The first `cmake` command also downloads and builds the libraries that TurboLBM needs. The last command runs a quick check of 14 short tests on your GPU. If they pass, TurboLBM works on your machine.
+`env.ps1` finds Visual Studio, vcpkg and Python for this PowerShell window. The first `cmake` command also downloads and builds the libraries that TurboLBM needs. The last command runs a quick check of 14 short tests on your GPU, or on the CPU if there is none. If they pass, TurboLBM works on your machine.
 
 - If PowerShell refuses to run `env.ps1`, allow scripts in this window: `Set-ExecutionPolicy -Scope Process RemoteSigned`.
 - If `env.ps1` does not find vcpkg, set `VCPKG_ROOT` to its folder. To use another Python 3.13, set `TURBOLBM_PYTHON_EXE`.
@@ -62,7 +62,8 @@ cmake --build --preset release -t quick
 
 Install these first:
 
-- GCC 13 or newer, CMake 3.25 or newer, Ninja and Python 3.13
+- GCC 13 or newer, CMake 3.25 or newer and Ninja
+- Python 3.13 with its headers and `venv` (on Debian 13: `python3.13-dev` and `python3.13-venv`)
 - git, curl, zip, unzip, tar and pkg-config
 - the OpenCL driver of your GPU; without a GPU, see the note on PoCL below
 
@@ -102,7 +103,7 @@ ls ~/pocl/lib/libpocl.so | sudo tee /etc/OpenCL/vendors/pocl.icd
 
 </details>
 
-To build without the Python package, add `-DTURBOLBM_PYTHON=OFF` to the first `cmake` command (Windows and Linux). To change the solver itself, use the presets in [CONTRIBUTING.md](CONTRIBUTING.md), which also build all tests.
+If you don't have Python 3.13, build without the Python package: add `-DTURBOLBM_PYTHON=OFF` to the first `cmake` command (Windows and Linux). To change the solver itself, use the presets in [CONTRIBUTING.md](CONTRIBUTING.md), which also build all tests.
 
 ## Quick start
 
@@ -251,7 +252,7 @@ Finest grid of every case. A difference without a sign is an rms difference alon
 python benchmarks/validation/validate.py cavity2d
 ```
 
-It draws the comparison and says PASS or FAIL.
+It draws the comparison and says PASS or FAIL. Without a GPU, add `--device cpu`.
 
 ## Questions and contributions
 

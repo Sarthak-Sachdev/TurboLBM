@@ -29,7 +29,7 @@ ctest --test-dir build\dev   -L "^(l0|quick)$" -j 4 --output-on-failure
 ctest --test-dir build\clang -L "^(l0|quick)$" -j 4 --output-on-failure
 ```
 
-The preset `nographics` is `dev` without the graphics component. On Linux, `linux-clang` builds with Clang.
+The preset `nographics` is `dev` without the graphics component. On Linux, `linux-clang` builds with Clang, which needs the standard library of GCC 13 or newer.
 
 If you changed the solver, also run the tests of that part:
 
