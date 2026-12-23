@@ -63,7 +63,15 @@ The last line is a quick check of the build and of your OpenCL device; you don't
 For Clang, use the `linux-clang` preset instead. Both presets build without the graphics component.
 
 - If `g++` is older than 13, name a newer one when configuring: `cmake --preset linux-gcc -DCMAKE_CXX_COMPILER=g++-13`.
-- The tests use the first GPU, or the CPU if there is none. Without a GPU driver, install a CPU OpenCL driver such as [PoCL](https://portablecl.org). A few tests outside the quick check need a CPU driver even if you have a GPU.
+- The tests use the first GPU, or the CPU if there is none. Without a GPU driver, install a CPU OpenCL driver such as [PoCL](https://portablecl.org) 7 or newer. A few tests outside the quick check need a CPU driver even if you have a GPU.
+- TurboLBM refuses PoCL older than 7, because it gives wrong results or hangs. Ubuntu 24.04 and Debian 13 ship older versions; there, install PoCL from conda-forge:
+
+  ```bash
+  conda create -p ~/pocl --override-channels -c conda-forge pocl
+  sudo mkdir -p /etc/OpenCL/vendors
+  ls ~/pocl/lib/libpocl.so | sudo tee /etc/OpenCL/vendors/pocl.icd
+  ```
+
 - `./build/linux-gcc/tests/l1/turbolbm_l1_devices` lists the OpenCL devices that TurboLBM finds.
 - Without Python 3.13, skip the Python package: add `-DTURBOLBM_PYTHON=OFF` to the configure command.
 - In the commands below, replace `build\dev` with `build/linux-gcc`, and set the Python path with `export PYTHONPATH=build/linux-gcc/python`.

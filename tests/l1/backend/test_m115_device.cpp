@@ -104,3 +104,17 @@ TEST_CASE("a device that does not exist") {
         CHECK(e.kind() == turbolbm::ErrorKind::Device);
     }
 }
+
+TEST_CASE("PoCL older than 7 is refused") {
+    const DeviceInfo real = test_device().info();
+    for (const char* old : {"OpenCL 1.2 pocl 1.8 Linux", "OpenCL 3.0 PoCL 5.0+debian  Linux", "OpenCL 3.0 PoCL 6.0  Linux"}) {
+        DeviceInfo info = real;
+        info.platform = old;
+        CHECK_THROWS_WITH_AS(Device::open(info), doctest::Contains("install PoCL 7 or newer"), turbolbm::Error);
+    }
+    for (const char* good : {"OpenCL 3.0 PoCL 7.2  Linux", "OpenCL 3.0 PoCL 10.0  Linux"}) {
+        DeviceInfo info = real;
+        info.platform = good;
+        CHECK_NOTHROW(Device::open(info));
+    }
+}

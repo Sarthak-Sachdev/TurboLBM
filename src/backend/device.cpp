@@ -188,17 +188,6 @@ struct Found {
     DeviceInfo info;
 };
 
-#ifndef _WIN32
-// From PoCL 7 on, use cbs: the default method never finishes compiling the wall-force kernel (seen with 7.2).
-// Before 7, cbs itself gives wrong sums (seen with 5.0).
-void select_pocl_method(const std::string& platform) {
-    const std::size_t at = platform.find("PoCL ");
-    if (at == std::string::npos || std::atoi(platform.c_str() + at + 5) < 7) return;
-    static const int set = setenv("POCL_WORK_GROUP_METHOD", "cbs", 0);
-    (void)set;
-}
-#endif
-
 std::vector<Found> enumerate_all() {
     prepare_process();
     std::vector<Found> out;
@@ -213,9 +202,6 @@ std::vector<Found> enumerate_all() {
         std::vector<cl_device_id> devices(nd);
         if (clGetDeviceIDs(p, CL_DEVICE_TYPE_ALL, nd, devices.data(), nullptr) != CL_SUCCESS) continue;
         const std::string plat_version = platform_string(p, CL_PLATFORM_VERSION);
-#ifndef _WIN32
-        select_pocl_method(plat_version);
-#endif
         for (std::uint32_t di = 0; di < devices.size(); ++di) {
             cl_device_id d = devices[di];
             DeviceInfo info;
@@ -435,6 +421,18 @@ void Queue::finish() { check(clFinish(impl_->queue), "clFinish"); }
 Device::Device(std::unique_ptr<Impl> impl) : impl_(std::move(impl)) {}
 Device::~Device() = default;
 
+namespace {
+
+// PoCL 5.0 gives wrong sums with the cbs method that prepare_process() selects, and never finishes some kernels without it.
+void refuse_old_pocl(const DeviceInfo& i) {
+    std::size_t at = i.platform.find("PoCL ");
+    if (at == std::string::npos) at = i.platform.find("pocl ");
+    if (at == std::string::npos || std::atoi(i.platform.c_str() + at + 5) >= 7) return;
+    throw Error(ErrorKind::Device, "[ARCH-49] device " + i.name + " (driver " + i.driver + "): PoCL older than 7 gives wrong results or hangs; install PoCL 7 or newer");
+}
+
+}
+
 std::unique_ptr<Device> Device::open(const DeviceInfo& info) {
     std::unique_ptr<Device> device = open_unchecked(info);
     const std::vector<std::string> failed = detail::failed_probes_on(*device);
@@ -448,6 +446,7 @@ std::unique_ptr<Device> Device::open(const DeviceInfo& info) {
 }
 
 std::unique_ptr<Device> Device::open_unchecked(const DeviceInfo& info) {
+    refuse_old_pocl(info);
     for (Found& f : enumerate_all()) {
         if (f.info.platform_index != info.platform_index || f.info.device_index != info.device_index) continue;
         if (f.info.name != info.name) throw DeviceError("Device::open (device name differs from the enumerated one)", CL_INVALID_DEVICE);
