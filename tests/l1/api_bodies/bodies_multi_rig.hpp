@@ -1,5 +1,7 @@
 #pragma once
 
+#include <algorithm>
+
 #include "bodies_front_rig.hpp"
 
 namespace m311b {

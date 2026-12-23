@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "../m4_8/m48_rig.hpp"
 
 using namespace turbolbm::test::m48;

@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "fixture_m12a.hpp"
 
 using namespace turbolbm_test_m12a;

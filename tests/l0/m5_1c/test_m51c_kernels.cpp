@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "m51c_support.hpp"
 
 using namespace turbolbm_m51c;

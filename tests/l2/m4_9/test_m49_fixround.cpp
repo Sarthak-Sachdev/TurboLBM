@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "m49_rig.hpp"
 
 using namespace turbolbm::test::m49;

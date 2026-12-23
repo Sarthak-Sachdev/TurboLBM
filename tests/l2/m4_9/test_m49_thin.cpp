@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "m49_p1.hpp"
 
 using namespace turbolbm::test::m49;

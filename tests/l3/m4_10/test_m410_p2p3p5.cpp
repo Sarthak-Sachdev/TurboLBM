@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "m47_rig.hpp"
 
 #include "../../common/npz.hpp"

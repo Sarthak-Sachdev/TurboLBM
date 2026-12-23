@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "m56_support.hpp"
 
 using namespace turbolbm_m56l0;

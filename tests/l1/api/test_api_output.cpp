@@ -1,5 +1,7 @@
 #include <doctest/doctest.h>
 
+#include <algorithm>
+
 #include "api_cases.hpp"
 
 using namespace turbolbm_api;

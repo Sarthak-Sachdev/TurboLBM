@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "m6_3_common.hpp"
 
 using namespace m63;

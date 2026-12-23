@@ -1,5 +1,7 @@
 #include <doctest/doctest.h>
 
+#include <algorithm>
+
 #include "fixture_a.hpp"
 
 using namespace turbolbm_test_a;
