@@ -12,14 +12,14 @@ Open an issue with:
 
 ## Getting set up
 
-Install the requirements in [README.md](README.md), then use the presets below instead of `release` or `linux-release`: they also build all tests, with debug information. Before you send a change, run the host tests and the quick check. On Linux:
+Install the requirements in [README.md](README.md) and, for the Python tests, `pip install pytest matplotlib h5py vtk`. Then use the presets below instead of `release` or `linux-release`: they also build all tests, with debug information. Before you send a change, run the host tests and the quick check. On Linux:
 
 ```bash
 cmake --preset linux-gcc; cmake --build --preset linux-gcc
 ctest --test-dir build/linux-gcc -L "^(l0|quick)$" -j 4 --output-on-failure
 ```
 
-On Windows, build with both compilers:
+On Windows, build with both compilers (the `clang` preset needs `clang-cl` from [LLVM](https://llvm.org)):
 
 ```powershell
 . .\tools\env.ps1
@@ -28,6 +28,8 @@ cmake --preset clang; cmake --build --preset clang
 ctest --test-dir build\dev   -L "^(l0|quick)$" -j 4 --output-on-failure
 ctest --test-dir build\clang -L "^(l0|quick)$" -j 4 --output-on-failure
 ```
+
+The preset `nographics` is `dev` without the graphics component. On Linux, `linux-clang` builds with Clang.
 
 If you changed the solver, also run the tests of that part:
 
@@ -40,6 +42,39 @@ If you changed the solver, also run the tests of that part:
 | the Python package | `-L "^py$"` |
 
 You don't need to run the full suite: the maintainer runs it on a GPU before merging. It is `-L "^(l1|l2|py)$"`, plus `l3` for the longer physical validation cases.
+
+The test labels:
+
+| Label | Content | Device |
+|---|---|---|
+| `l0` | host-side unit tests | mostly none; a few use OpenCL |
+| `quick` | short part of `l1`: devices, fields, checkpoints, multi-block runs, and a Taylor-Green vortex against the exact solution | OpenCL |
+| `l1` | device unit tests and bit-identity checks | OpenCL |
+| `l2` | properties, multi-block runs | OpenCL |
+| `l3` | physical validation against reference solutions | OpenCL |
+| `py` | Python front end | OpenCL |
+
+Device tests run on the first usable GPU, or on the OpenCL CPU runtime if there is none. To choose another device, set `TURBOLBM_TEST_DEVICE` to part of its name (for example `RTX`) or to `cpu` for the C++ tests, and `TURBOLBM_DEVICE` to `gpu` or `cpu` for the Python tests.
+
+The tests are slow on the first run, because every test program compiles its own kernels. A few tests outside the quick check need a CPU OpenCL driver even if you have a GPU.
+
+## Where things are
+
+| Path | Content |
+|---|---|
+| `src/base` | errors, 16-bit codecs, exact sums |
+| `src/backend` | OpenCL devices, program cache |
+| `src/domain` | block partitioning |
+| `src/model` | module manifests, kernel assembler and code generators |
+| `src/render` | optional in-situ graphics |
+| `src/sim` | scheduler, driver, units, geometry, refinement, I/O, public API |
+| `modules` | physics modules: a `module.toml` manifest and OpenCL fragments each |
+| `python` | nanobind extension and the `turbolbm` Python package |
+| `apps/turbolbm-run` | command-line runner |
+| `tests` | test tiers `l0` to `l3` and `py` |
+| `bench` | benchmark harness |
+| `benchmarks` | speed and accuracy benchmark scripts and their results |
+| `docs` | validation and benchmark pages with their figures |
 
 ## Making a change
 
