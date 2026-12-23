@@ -4,7 +4,7 @@ The sphere walls use interpolated bounce-back (interpolated=True), so the flow s
 
 Run from the repository root after building (Windows only):
 
-    $env:PYTHONPATH = "build\\dev\\python"
+    $env:PYTHONPATH = "build\\release\\python"
     python examples\\live_window_demo.py
 
 The run takes about 60 s on the first GPU (a smaller grid on the CPU).

@@ -62,4 +62,4 @@ jobs:
 
       - name: Quick check on the CPU OpenCL device
         timeout-minutes: 20
-        run: ctest --test-dir build/linux-gcc -L "^quick$" -j 4 --output-on-failure
+        run: cmake --build --preset linux-gcc -t quick
