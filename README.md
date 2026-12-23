@@ -1,14 +1,21 @@
 # TurboLBM
 
-TurboLBM is a lattice Boltzmann solver for GPUs. The core is C++20, the compute kernels are OpenCL C assembled at run time from physics modules, and a Python package drives simulations from scripts.
+[![Linux build and tests](https://github.com/sadegh1068/TurboLBM/actions/workflows/linux.yml/badge.svg?branch=main)](https://github.com/sadegh1068/TurboLBM/actions/workflows/linux.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Status: early and under active development. It is developed and tested on Windows with NVIDIA GPUs. Linux support is experimental: the solver builds without the graphics component and passes the host tests, but it has not been run on a GPU there yet. The Python API may still change.
+TurboLBM simulates fluid flow on the GPU with the lattice Boltzmann method. You describe a case in a Python script or a short text file; the solver assembles OpenCL kernels for exactly that case and runs them. The core is written in C++20.
 
 <img src="docs/images/flows.webp" width="960" alt="Six validation cases computed with TurboLBM: vortex street on a refined grid, wake of a sphere, Taylor-Green vortex, Rayleigh-Benard convection, vortex dipole at a wall, rising bubble">
 
-Six of the 17 [validation cases](docs/VALIDATION.md), all computed with TurboLBM. White boxes: refined patches, with every 10th grid line drawn. Blue and orange: opposite directions of rotation. Orange outline: surface of the bubble (density ratio 1000). The sphere wake and the Taylor-Green vortex were drawn with Blender.
+Six of the 17 [validation cases](docs/VALIDATION.md), all computed with TurboLBM. The white boxes are refined patches of the grid, blue and orange are opposite directions of rotation, and the orange outline is the surface of a bubble. The sphere wake and the Taylor-Green vortex were drawn with Blender.
 
 All 17 cases next to the published data, on YouTube: [part 1](https://youtu.be/QN8CTC6sUbI) (cavities, wakes, grid refinement) and [part 2](https://youtu.be/f_yHiQeHwTc) (convection, turbulence, two-phase flows).
+
+## Before you start
+
+- TurboLBM is for low-speed flow, where the Mach number is small. It can't compute shocks or supersonic flow.
+- It is developed and tested on Windows with NVIDIA GPUs (GeForce RTX 5050 and Quadro RTX 4000). GPUs of other vendors have not been tested yet.
+- Linux support is experimental. GitHub builds and tests every change on Linux, but only on a CPU. It has not been tested on a Linux PC with a GPU yet, and the graphics component is not available on Linux.
+- The project is young, and the Python API may still change.
 
 ## Features
 
@@ -23,107 +30,137 @@ All 17 cases next to the published data, on YouTube: [part 1](https://youtu.be/Q
 - **Output:** fields, probes, plane samples, running statistics, checkpoints and restart (HDF5).
 - **Graphics (optional):** in-situ images (raster and ray-traced free surface), slices, Q-criterion surfaces, and a live window on Windows.
 
-## Requirements
-
-- Windows 10 or 11, x64: Visual Studio 2022 with the "Desktop development with C++" workload (MSVC, CMake and Ninja come with it). LLVM `clang-cl` is optional (second compiler, used by the `clang` preset).
-- Linux, x64 (experimental): GCC 13 or newer, or Clang with the GCC 13 (or newer) standard library, since the code uses `std::format`. Also CMake 3.25 or newer, Ninja, git, curl, zip, unzip, tar and pkg-config.
-- [vcpkg](https://github.com/microsoft/vcpkg), with the `VCPKG_ROOT` environment variable pointing to it. Dependencies (OpenCL, HDF5, toml++, xxHash, doctest) are installed automatically from `vcpkg.json` on the first configure.
-- Python 3.13 with `pip install nanobind numpy pytest` (for the Python package and its tests).
-- A GPU with an OpenCL 1.2 or newer driver (kernels are compiled as OpenCL C 1.2). Tested on NVIDIA GeForce RTX 5050 and Quadro RTX 4000. The Intel OpenCL CPU runtime also works and is used by some tests.
-
 ## Build
 
 ### Windows
 
-In PowerShell, from the repository root:
+Install these first:
+
+- Visual Studio 2022 with the "Desktop development with C++" workload, which includes CMake and Ninja
+- Git and [Python 3.13](https://www.python.org/downloads/)
+- [vcpkg](https://github.com/microsoft/vcpkg), if your Visual Studio does not include it
+- a current driver for your GPU (it must support OpenCL 1.2 or newer), or the Intel OpenCL CPU runtime if you have no GPU
+
+Then, in PowerShell:
 
 ```powershell
+git clone https://github.com/sadegh1068/TurboLBM
+cd TurboLBM
+py -3.13 -m pip install nanobind numpy
 . .\tools\env.ps1
 cmake --preset release
 cmake --build --preset release
 cmake --build --preset release -t quick
 ```
 
-The second command builds the solver, `turbolbm-run` and the Python package. The last one builds and runs a quick check of your OpenCL device; you don't need the full test suite (see [Tests](#tests)).
+`env.ps1` finds Visual Studio, vcpkg and Python for this PowerShell window. The first `cmake` command also downloads and builds the libraries that TurboLBM needs. The last command runs a quick check of 14 short tests on your GPU, or on the CPU if there is none. If they pass, TurboLBM works on your machine.
 
-`tools\env.ps1` finds Visual Studio, sets `VCPKG_ROOT` if it is not set, and picks Python 3.13 for the build (override with `TURBOLBM_PYTHON_EXE`). To work on the solver, use a preset that also builds all tests, with debug information: `dev` (MSVC), `clang` (clang-cl, warnings as errors) or `nographics` (`dev` without the graphics component).
+- If PowerShell refuses to run `env.ps1`, allow scripts in this window: `Set-ExecutionPolicy -Scope Process RemoteSigned`.
+- If `env.ps1` does not find vcpkg, set `VCPKG_ROOT` to its folder. To use another Python 3.13, set `TURBOLBM_PYTHON_EXE`.
 
 ### Linux (experimental)
 
-Install vcpkg once:
+Install these first:
+
+- GCC 13 or newer, CMake 3.25 or newer and Ninja
+- Python 3.13 with its headers and `venv` (on Debian 13: `python3.13-dev` and `python3.13-venv`)
+- git, curl, zip, unzip, tar and pkg-config
+- the OpenCL driver of your GPU; without a GPU, see the note on PoCL below
+
+Then:
 
 ```bash
+# vcpkg, once
 git clone https://github.com/microsoft/vcpkg ~/vcpkg
 ~/vcpkg/bootstrap-vcpkg.sh
-```
 
-Then, from the repository root:
+# a Python environment, once
+python3.13 -m venv ~/turbolbm-venv
+~/turbolbm-venv/bin/python -m pip install nanobind numpy
 
-```bash
-export VCPKG_ROOT=~/vcpkg
-export TURBOLBM_PYTHON_EXE=$(command -v python3.13)
+# TurboLBM
+git clone https://github.com/sadegh1068/TurboLBM
+cd TurboLBM
+source ~/turbolbm-venv/bin/activate
+export VCPKG_ROOT=~/vcpkg TURBOLBM_PYTHON_EXE=$(command -v python)
 cmake --preset linux-release
 cmake --build --preset linux-release
 cmake --build --preset linux-release -t quick
 ```
 
-As on Windows, the last command is the quick check. To work on the solver, use `linux-gcc` or `linux-clang`, which also build all tests, with debug information. The Linux presets build without the graphics component.
+The last command is the same quick check as on Windows. After it, `./build/linux-release/tests/l1/turbolbm_l1_devices` lists the OpenCL devices that TurboLBM finds. If `g++` is older than 13, name a newer one: `cmake --preset linux-release -DCMAKE_CXX_COMPILER=g++-13`.
 
-- If `g++` is older than 13, name a newer one when configuring: `cmake --preset linux-release -DCMAKE_CXX_COMPILER=g++-13`.
-- The tests use the first GPU, or the CPU if there is none. Without a GPU driver, install a CPU OpenCL driver such as [PoCL](https://portablecl.org) 7 or newer. A few tests outside the quick check need a CPU driver even if you have a GPU.
-- TurboLBM refuses PoCL older than 7, because it gives wrong results or hangs. Ubuntu 24.04 and Debian 13 ship older versions; there, install PoCL from conda-forge:
+<details>
+<summary>Linux without a GPU: install PoCL 7 or newer</summary>
 
-  ```bash
-  conda create -p ~/pocl --override-channels -c conda-forge pocl
-  sudo mkdir -p /etc/OpenCL/vendors
-  ls ~/pocl/lib/libpocl.so | sudo tee /etc/OpenCL/vendors/pocl.icd
-  ```
+[PoCL](https://portablecl.org) runs OpenCL on the CPU. TurboLBM refuses versions older than 7, because they give wrong results or hang. Ubuntu 24.04 and Debian 13 ship older versions; there, install PoCL from conda-forge:
 
-- After the quick check, `./build/linux-release/tests/l1/turbolbm_l1_devices` lists the OpenCL devices that TurboLBM finds.
-- Without Python 3.13, skip the Python package: add `-DTURBOLBM_PYTHON=OFF` to the configure command.
-- In the commands below, replace `build\release` with `build/linux-release`, and set the Python path with `export PYTHONPATH=build/linux-release/python`.
-
-## Quick start (Python)
-
-Add the built package to the Python path:
-
-```powershell
-$env:PYTHONPATH = "build\release\python"
+```bash
+conda create -p ~/pocl --override-channels -c conda-forge pocl
+sudo mkdir -p /etc/OpenCL/vendors
+ls ~/pocl/lib/libpocl.so | sudo tee /etc/OpenCL/vendors/pocl.icd
 ```
 
-A lid-driven cavity in 2D:
+</details>
+
+If you don't have Python 3.13, build without the Python package: add `-DTURBOLBM_PYTHON=OFF` to the first `cmake` command (Windows and Linux). To change the solver itself, use the presets in [CONTRIBUTING.md](CONTRIBUTING.md), which also build all tests.
+
+## Quick start
+
+### In Python
+
+Save this as `cavity.py`. It computes the flow in a square box whose lid moves to the right:
 
 ```python
 import turbolbm as lb
 
-n = 128
-sim = lb.Simulation(shape=(n, n, 1), lattice="D2Q9", collision=lb.TRT(viscosity=0.02), devices="auto")
+n = 128                        # cells along each side
+u_lid = 0.1                    # speed of the lid, in lattice units
+viscosity = u_lid * n / 100    # gives a Reynolds number of 100
+
+sim = lb.Simulation(shape=(n, n, 1), lattice="D2Q9", collision=lb.TRT(viscosity=viscosity), devices="auto")
 sim.boundary("x-", lb.Wall())
 sim.boundary("x+", lb.Wall())
 sim.boundary("y-", lb.Wall())
-sim.boundary("y+", lb.MovingWall((0.1, 0.0, 0.0)))
-
+sim.boundary("y+", lb.MovingWall((u_lid, 0.0, 0.0)))
 sim.run(20000)
-u = sim.fields["u"].host()      # numpy array, shape (n, n, 1, 2)
-print(u[n // 2, :, 0, 0])       # x velocity along the vertical centre line
+
+u = sim.fields["u"].host()     # numpy array of shape (n, n, 1, 2)
+print(u[n // 2, :, 0, 0].min() / u_lid)    # strongest backflow on the vertical centre line
 ```
 
-`devices="auto"` uses the first GPU; `"gpu"`, `"cpu"` or `"<platform>:<device>"` select one explicitly. `examples/live_window_demo.py` runs 3D flow past a sphere in a live window.
+Run it from the `TurboLBM` folder, on Windows:
 
-## Command-line runner
+```powershell
+$env:PYTHONPATH = "build\release\python"
+py -3.13 cavity.py
+```
 
-Cases can also be described in a TOML file and run with `turbolbm-run`:
+or on Linux:
+
+```bash
+export PYTHONPATH=build/linux-release/python
+python cavity.py
+```
+
+It prints about -0.215. Ghia et al. (1982) published -0.211.
+
+`devices="auto"` uses the first GPU, or the CPU if there is none. `"gpu"`, `"cpu"` or `"<platform>:<device>"` choose one. On Windows, `examples/live_window_demo.py` shows the 3D flow past a sphere in a live window.
+
+### With a case file
+
+The program `turbolbm-run` needs no Python. This is the same case as `cavity.toml`, and it also writes the density and velocity every 5000 steps:
 
 ```toml
 [simulation]
-shape = [34, 34]
+shape = [128, 128]
 lattice = "D2Q9"
 devices = "auto"
-steps = 200
+steps = 20000
 
 [simulation.collision]
 kind = "TRT"
-viscosity = 0.032
+viscosity = 0.128
 
 [[boundary]]
 face = "x-"
@@ -141,59 +178,47 @@ condition = "Wall"
 face = "y+"
 condition = "MovingWall"
 velocity = [0.1, 0.0]
+
+[[output]]
+path = "output"
+fields = ["rho", "u"]
+every = 5000
 ```
+
+On Windows:
 
 ```powershell
-build\release\apps\turbolbm-run\turbolbm-run.exe cavity.toml --steps 1000
+build\release\apps\turbolbm-run\turbolbm-run.exe cavity.toml
 ```
 
-`turbolbm-run --help` lists the options, including restart from a checkpoint.
+On Linux:
 
-## Benchmarks
+```bash
+./build/linux-release/apps/turbolbm-run/turbolbm-run cavity.toml
+```
 
-Measured on an NVIDIA Quadro RTX 4000 (8 GB, driver 621.14) unless noted otherwise. The scripts are in `benchmarks/`, the data in `benchmarks/results/` and the figures in `docs/images/`.
+[ParaView](https://www.paraview.org) opens the `.vtkhdf` files in `output`. `turbolbm-run --help` lists the options, including restart from a checkpoint.
 
-**Speed.** TRT collision on a periodic box, median of 5 timed runs, in MLUPS (million lattice cell updates per second):
+## Speed
 
-| Lattice, grid | f32 | f16s | f16c |
-|---|---|---|---|
-| D2Q9, 4096^2 | 5102 | 9547 | 6404 |
-| D3Q19, 256^3 | 2394 | 4562 | 1913 |
-| D3Q27, 256^3 | 1620 | 3387 | 1294 |
+Million lattice cell updates per second (MLUPS), with TRT collision in a periodic box:
 
-`f16s` stores populations in 16 bits and runs 1.5 to 2.1 times faster than `f32`. `f16c` is a compressed 16-bit format converted in software and is not faster on this GPU. The `f32` cases move 84 to 88 % of the card's peak memory bandwidth; the GPU ran at reduced clocks (thermal limit) during the measurement.
-
-![Throughput](docs/images/speed.png)
-
-The 3D cases on an NVIDIA GeForce RTX 5050 (desktop, 8 GB, driver 617.14), same benchmark, 256^3 cells:
-
-| Lattice | Storage | MLUPS | Memory traffic | Share of peak bandwidth |
+| GPU | Lattice | Cells | 32-bit (`f32`) | 16-bit (`f16s`) |
 |---|---|---|---|---|
-| D3Q19 | f32 | 1881 | 286 GB/s | 89 % |
-| D3Q19 | f16s | 3667 | 279 GB/s | 87 % |
-| D3Q27 | f32 | 1325 | 286 GB/s | 89 % |
-| D3Q27 | f16s | 2604 | 281 GB/s | 88 % |
+| GeForce RTX 5050 | D3Q19 | 256^3 | 1881 | 3667 |
+| GeForce RTX 5050 | D3Q27 | 256^3 | 1325 | 2604 |
+| Quadro RTX 4000 | D3Q19 | 256^3 | 2394 | 4562 |
+| Quadro RTX 4000 | D3Q27 | 256^3 | 1620 | 3387 |
+| Quadro RTX 4000 | D2Q9 | 4096^2 | 5102 | 9547 |
 
-Memory traffic counts one read and one write of every population per cell and step. The share is relative to the card's peak of 320 GB/s (128-bit bus, 20 Gbit/s per pin). Other collision models, boundaries and free-surface flow change these numbers.
+These `f32` runs use 84 to 89 % of the memory bandwidth of the card, which is the limit for this method. The 16-bit storage halves the memory for the populations and is about twice as fast. Boundaries, other collision models and free surfaces change these numbers. [docs/BENCHMARKS.md](docs/BENCHMARKS.md) has more grids, the third storage format and the commands to repeat the runs.
 
-```powershell
-python benchmarks\speed.py --device gpu --lattices D3Q19,D3Q27 --sizes3d 256 --storages f32,f16s --no-extra --out benchmarks\results\speed_rtx5050.csv
-```
+## Accuracy
 
-**Accuracy.**
+TurboLBM is compared with published data in 17 cases, from the lid-driven cavity to turbulent channel flow and a dam break. In 14 of them the median difference is below 2 %. The largest single difference is 19 %, for the height of the water column in the dam break, which is compared with an experiment.
 
-- 2D lid-driven cavity against Ghia et al. (1982): largest deviation 0.0085 of the lid velocity at Re = 100 (256^2) and 0.0168 at Re = 1000 (512^2).
-- Second-order convergence against exact solutions: 2D Taylor-Green vortex (observed order 2.04), 3D ABC (Beltrami) flow (2.04) and a body-force-driven square duct (2.13).
-
-![Lid-driven cavity against Ghia et al.](docs/images/cavity_ghia.png)
-
-![Spatial convergence](docs/images/convergence.png)
-
-![Lid-driven cavity: speed with streamlines and vorticity](docs/images/cavity_fields.png)
-
-The cavity fields at Re = 100 and 1000 show the primary vortex and the two corner eddies; the vorticity is clipped at 16 lid velocities per cavity width.
-
-**Validation.** 16 standard cases are compared with published data: cavities, a backward-facing step, cylinders and a sphere, vortices at a wall, natural and Rayleigh-Benard convection, the Taylor-Green vortex, turbulent channel flow, bubbles, waves, a Rayleigh-Taylor instability and a dam break. A 17th case compares nested refined patches with a uniform fine grid. [docs/VALIDATION.md](docs/VALIDATION.md) has an animation, the figures, all deviations and the sources for each case; the scripts and reference data are in `benchmarks/validation/`.
+<details>
+<summary>Table of all 17 cases</summary>
 
 <!-- table: all cases -->
 | Case | Comparisons | Median difference | Largest difference | Quantity with the largest difference | Its reference |
@@ -217,75 +242,21 @@ The cavity fields at Re = 100 and 1000 show the primary vortex and the two corne
 | Grid refinement | 6 | 0.8 % | -7.2 % | lift fluctuation | Park et al. 1998 |
 <!-- end -->
 
-Finest grid of every case. A difference without a sign is an rms difference along a curve. The largest ones are discussed on the validation page. The dam-break value is sensitive to rounding: repeated runs gave 14 to 20 %.
+Finest grid of every case. A difference without a sign is an rms difference along a curve. The dam-break value is sensitive to rounding: repeated runs gave 14 to 20 %.
 
-To check one case on your own machine (table, plot, and whether the result has changed since the stored run):
+</details>
 
-```powershell
+[docs/VALIDATION.md](docs/VALIDATION.md) has an animation, the figures, all differences and the sources for each case, and discusses the largest differences. To check a case on your own machine (this needs matplotlib and Python 3.13, so `py -3.13` on Windows):
+
+```bash
 python benchmarks/validation/validate.py cavity2d
 ```
 
-**Fields.** Flow past a sphere at Re = 300 (diameter 32 cells, TRT collision, box of 12 x 7.5 x 7.5 diameters), Q-criterion surface coloured by velocity magnitude at one instant of the periodic wake. The wake sheds with a Strouhal number of 0.136 and a mean drag coefficient of 0.709; the lateral force has a steady one-sided part and an oscillation of 0.04 peak to peak (`docs/images/sphere_force.png`).
+It draws the comparison and says PASS or FAIL. Without a GPU, add `--device cpu`.
 
-![Flow past a sphere](docs/images/sphere_q.png)
+## Questions and contributions
 
-Other field figures (Taylor-Green vorticity, duct cross-section, ABC isosurface) are in `docs/images/`.
-
-To rerun them (the plots need `pip install matplotlib`; the field figures also need `pip install pyvista`):
-
-```powershell
-python benchmarks\speed.py --device gpu
-python benchmarks\accuracy_2d.py --device gpu --dump-fields benchmarks\fields
-python benchmarks\accuracy_3d.py --device gpu --dump-fields benchmarks\fields
-python benchmarks\sphere.py --device gpu
-python benchmarks\plot.py
-python benchmarks\plot_fields.py
-```
-
-## Tests
-
-To see that TurboLBM works on your machine, the quick check is enough:
-
-```powershell
-cmake --build --preset release -t quick
-```
-
-The other tests are for changes to the solver. They need a preset that builds all tests (`dev`, `clang`, `linux-gcc` or `linux-clang`), and [CONTRIBUTING.md](CONTRIBUTING.md) says which ones to run. They are slow on the first run, because every test program compiles its own kernels.
-
-| Label | Content | Device |
-|---|---|---|
-| `l0` | host-side unit tests | a few open one |
-| `quick` | short part of `l1`: devices, fields, checkpoints, multi-block runs, and a Taylor-Green vortex against the exact solution | OpenCL |
-| `l1` | device unit tests and bit-identity checks | OpenCL |
-| `l2` | properties, multi-block runs | OpenCL |
-| `l3` | physical validation against reference solutions | OpenCL |
-| `py` | Python front end | OpenCL |
-
-Device tests run on the first usable GPU, or on the OpenCL CPU runtime if there is none. To choose another device, set `TURBOLBM_TEST_DEVICE` to part of its name (for example `RTX`) or to `cpu` for the C++ tests, and `TURBOLBM_DEVICE` to `gpu` or `cpu` for the Python tests.
-
-## Repository layout
-
-| Path | Content |
-|---|---|
-| `src/base` | errors, 16-bit codecs, exact sums |
-| `src/backend` | OpenCL devices, program cache |
-| `src/domain` | block partitioning |
-| `src/model` | module manifests, kernel assembler and code generators |
-| `src/render` | optional in-situ graphics |
-| `src/sim` | scheduler, driver, units, geometry, refinement, I/O, public API |
-| `modules` | physics modules: a `module.toml` manifest and OpenCL fragments each |
-| `python` | nanobind extension and the `turbolbm` Python package |
-| `apps/turbolbm-run` | command-line runner |
-| `tests` | test tiers `l0` to `l3` and `py` |
-| `bench` | benchmark harness |
-| `benchmarks` | speed and accuracy benchmark scripts and their results |
-| `docs/images` | figures used in this README |
-
-Each `src` layer depends only on the `src` layers listed above it.
-
-## Contributing
-
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and submit changes.
+Ask questions in the [Discussions](https://github.com/sadegh1068/TurboLBM/discussions) and report bugs as an [issue](https://github.com/sadegh1068/TurboLBM/issues). Contributions are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) explains the source folders, the tests and how to send a change, and some issues are marked as [good first issues](https://github.com/sadegh1068/TurboLBM/labels/good%20first%20issue). Results from other GPUs, or from Linux with a GPU, help a lot.
 
 ## How it was built
 
