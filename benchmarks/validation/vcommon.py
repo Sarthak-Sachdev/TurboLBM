@@ -15,7 +15,7 @@ def setup(doc, **extra):
     """Parse the common options (and the extra ones) and import the solver: (lb, args)."""
     ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--device", default="gpu", help='OpenCL device selector: "gpu" (default), "cpu" or "<platform>:<device>"')
-    ap.add_argument("--build-dir", default=None, help="build tree holding python/turbolbm (default: build/dev)")
+    ap.add_argument("--build-dir", default=None, help="build tree holding python/turbolbm (default: the first preset build found)")
     ap.add_argument("--out", default=str(HERE / "results"), help="directory of the CSV results")
     ap.add_argument("--frames", default=None, help="directory for field snapshots (large; none by default)")
     ap.add_argument("--quick", action="store_true", help="tiny sizes for a smoke test; the numbers are not benchmark results")

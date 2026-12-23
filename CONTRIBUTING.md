@@ -12,7 +12,7 @@ Open an issue with:
 
 ## Getting set up
 
-Follow the build steps in [README.md](README.md). Before you send a change, run the host tests and the quick check. On Linux:
+Install the requirements in [README.md](README.md), then use the presets below instead of `release` or `linux-release`: they also build all tests, with debug information. Before you send a change, run the host tests and the quick check. On Linux:
 
 ```bash
 cmake --preset linux-gcc; cmake --build --preset linux-gcc

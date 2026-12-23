@@ -39,11 +39,14 @@ In PowerShell, from the repository root:
 
 ```powershell
 . .\tools\env.ps1
-cmake --preset dev
-cmake --build --preset dev
+cmake --preset release
+cmake --build --preset release
+cmake --build --preset release -t quick
 ```
 
-`tools\env.ps1` finds Visual Studio, sets `VCPKG_ROOT` if it is not set, and picks Python 3.13 for the build (override with `TURBOLBM_PYTHON_EXE`). Other presets: `release` (optimised), `clang` (clang-cl, warnings as errors), `nographics` (solver without the graphics component).
+The second command builds the solver, `turbolbm-run` and the Python package. The last one builds and runs a quick check of your OpenCL device; you don't need the full test suite (see [Tests](#tests)).
+
+`tools\env.ps1` finds Visual Studio, sets `VCPKG_ROOT` if it is not set, and picks Python 3.13 for the build (override with `TURBOLBM_PYTHON_EXE`). To work on the solver, use a preset that also builds all tests, with debug information: `dev` (MSVC), `clang` (clang-cl, warnings as errors) or `nographics` (`dev` without the graphics component).
 
 ### Linux (experimental)
 
@@ -59,16 +62,14 @@ Then, from the repository root:
 ```bash
 export VCPKG_ROOT=~/vcpkg
 export TURBOLBM_PYTHON_EXE=$(command -v python3.13)
-cmake --preset linux-gcc
-cmake --build --preset linux-gcc
-ctest --test-dir build/linux-gcc -L "^(l0|quick)$" -j 4 --output-on-failure
+cmake --preset linux-release
+cmake --build --preset linux-release
+cmake --build --preset linux-release -t quick
 ```
 
-The last line is a quick check of the build and of your OpenCL device; you don't need to run the full test suite (see [Tests](#tests)).
+As on Windows, the last command is the quick check. To work on the solver, use `linux-gcc` or `linux-clang`, which also build all tests, with debug information. The Linux presets build without the graphics component.
 
-For Clang, use the `linux-clang` preset instead. Both presets build without the graphics component.
-
-- If `g++` is older than 13, name a newer one when configuring: `cmake --preset linux-gcc -DCMAKE_CXX_COMPILER=g++-13`.
+- If `g++` is older than 13, name a newer one when configuring: `cmake --preset linux-release -DCMAKE_CXX_COMPILER=g++-13`.
 - The tests use the first GPU, or the CPU if there is none. Without a GPU driver, install a CPU OpenCL driver such as [PoCL](https://portablecl.org) 7 or newer. A few tests outside the quick check need a CPU driver even if you have a GPU.
 - TurboLBM refuses PoCL older than 7, because it gives wrong results or hangs. Ubuntu 24.04 and Debian 13 ship older versions; there, install PoCL from conda-forge:
 
@@ -78,16 +79,16 @@ For Clang, use the `linux-clang` preset instead. Both presets build without the 
   ls ~/pocl/lib/libpocl.so | sudo tee /etc/OpenCL/vendors/pocl.icd
   ```
 
-- `./build/linux-gcc/tests/l1/turbolbm_l1_devices` lists the OpenCL devices that TurboLBM finds.
+- After the quick check, `./build/linux-release/tests/l1/turbolbm_l1_devices` lists the OpenCL devices that TurboLBM finds.
 - Without Python 3.13, skip the Python package: add `-DTURBOLBM_PYTHON=OFF` to the configure command.
-- In the commands below, replace `build\dev` with `build/linux-gcc`, and set the Python path with `export PYTHONPATH=build/linux-gcc/python`.
+- In the commands below, replace `build\release` with `build/linux-release`, and set the Python path with `export PYTHONPATH=build/linux-release/python`.
 
 ## Quick start (Python)
 
 Add the built package to the Python path:
 
 ```powershell
-$env:PYTHONPATH = "build\dev\python"
+$env:PYTHONPATH = "build\release\python"
 ```
 
 A lid-driven cavity in 2D:
@@ -143,7 +144,7 @@ velocity = [0.1, 0.0]
 ```
 
 ```powershell
-build\dev\apps\turbolbm-run\turbolbm-run.exe cavity.toml --steps 1000
+build\release\apps\turbolbm-run\turbolbm-run.exe cavity.toml --steps 1000
 ```
 
 `turbolbm-run --help` lists the options, including restart from a checkpoint.
@@ -243,13 +244,13 @@ python benchmarks\plot_fields.py
 
 ## Tests
 
-After a build, run the host tests and the quick check:
+To see that TurboLBM works on your machine, the quick check is enough:
 
 ```powershell
-ctest --test-dir build\dev -L "^(l0|quick)$" -j 4 --output-on-failure
+cmake --build --preset release -t quick
 ```
 
-That is enough to see that TurboLBM works on your machine. The other tiers are for changes to the solver. They are slow on the first run, because every test program compiles its own kernels.
+The other tests are for changes to the solver. They need a preset that builds all tests (`dev`, `clang`, `linux-gcc` or `linux-clang`), and [CONTRIBUTING.md](CONTRIBUTING.md) says which ones to run. They are slow on the first run, because every test program compiles its own kernels.
 
 | Label | Content | Device |
 |---|---|---|

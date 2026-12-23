@@ -28,6 +28,9 @@ function(turbolbm_add_test_entry name exe)
   cmake_parse_arguments(PARSE_ARGV 2 T "NO_GUARD" "" "ARGS;LABELS")
   add_test(NAME ${name} COMMAND ${exe} ${T_ARGS})
   set_tests_properties(${name} PROPERTIES LABELS "${T_LABELS}")
+  if("quick" IN_LIST T_LABELS)
+    set_property(GLOBAL APPEND PROPERTY TURBOLBM_QUICK_PROGRAMS ${exe})
+  endif()
   if(NOT T_NO_GUARD)
     set_tests_properties(${name} PROPERTIES FAIL_REGULAR_EXPRESSION "test cases: +0 +\\|")
   endif()
@@ -37,3 +40,9 @@ add_subdirectory(l0)
 add_subdirectory(l1)
 add_subdirectory(l2)
 add_subdirectory(l3)
+
+get_property(quick_programs GLOBAL PROPERTY TURBOLBM_QUICK_PROGRAMS)
+add_custom_target(quick
+  COMMAND ${CMAKE_CTEST_COMMAND} --test-dir ${CMAKE_BINARY_DIR} -L "^quick$" -j 4 --output-on-failure --no-tests=error
+  DEPENDS ${quick_programs}
+  USES_TERMINAL VERBATIM)

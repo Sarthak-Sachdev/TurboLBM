@@ -320,7 +320,7 @@ def main():
     ap.add_argument("--full", action="store_true", help="parameters of the validation page instead of the short run")
     ap.add_argument("--update", action="store_true", help="store the differences of these short runs as the new expected ones")
     ap.add_argument("--device", default="gpu", help='OpenCL device selector: "gpu" (default), "cpu" or "<platform>:<device>"')
-    ap.add_argument("--build-dir", default=None, help="build tree holding python/turbolbm (default: build/dev)")
+    ap.add_argument("--build-dir", default=None, help="build tree holding python/turbolbm (default: the first preset build found)")
     ap.add_argument("--out", default=str(HERE.parents[1] / "build" / "validation"), help="folder of the CSV files and plots")
     ap.add_argument("--stored", default=str(STORED), help=argparse.SUPPRESS)
     a = ap.parse_args()

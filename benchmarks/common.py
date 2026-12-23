@@ -12,20 +12,21 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = Path(__file__).resolve().parent / "results"
 
 def import_lb(build_dir=None):
-    """Import turbolbm from build_dir/python, $TURBOLBM_BUILD_DIR/python or build/dev/python when it is not importable already."""
+    """Import turbolbm from build_dir/python, $TURBOLBM_BUILD_DIR/python or a preset's build tree when it is not importable already."""
     try:
         import turbolbm
         return turbolbm
     except ImportError:
         pass
-    base = Path(build_dir or os.environ.get("TURBOLBM_BUILD_DIR") or ROOT / "build" / "dev")
-    sys.path.insert(0, str(base / "python"))
+    given = build_dir or os.environ.get("TURBOLBM_BUILD_DIR")
+    bases = [Path(given)] if given else [ROOT / "build" / p for p in ("dev", "release", "linux-gcc", "linux-release")]
+    sys.path[:0] = [str(b / "python") for b in bases if (b / "python" / "turbolbm").is_dir()]
     import turbolbm
     return turbolbm
 
 def add_common_args(ap, out=True):
     ap.add_argument("--device", default="gpu", help='OpenCL device selector: "gpu" (default), "cpu" or "<platform>:<device>"')
-    ap.add_argument("--build-dir", default=None, help="build tree holding python/turbolbm (default: build/dev)")
+    ap.add_argument("--build-dir", default=None, help="build tree holding python/turbolbm (default: the first of build/dev, release, linux-gcc and linux-release)")
     if out:
         ap.add_argument("--out", default=None, help="CSV output path (default: benchmarks/results/<script>.csv)")
     ap.add_argument("--quick", action="store_true", help="tiny sizes for a smoke test; the numbers are not benchmark results")
