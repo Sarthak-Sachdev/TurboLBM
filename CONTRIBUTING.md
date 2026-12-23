@@ -8,29 +8,38 @@ Open an issue with:
 
 - what you ran (a short Python script or case file that reproduces the problem),
 - what you expected and what happened (error text, or a plot of the wrong result),
-- your OpenCL device and driver version (for example from `clinfo`), Windows version, and the commit you built.
+- your OpenCL device and driver version (for example from `clinfo`), your operating system and compiler version, and the commit you built.
 
 ## Getting set up
 
-Follow the build steps in [README.md](README.md). Before you send a change, build it with both compilers and run the host tests:
+Follow the build steps in [README.md](README.md). Before you send a change, run the host tests and the quick check. On Linux:
+
+```bash
+cmake --preset linux-gcc; cmake --build --preset linux-gcc
+ctest --test-dir build/linux-gcc -L "^(l0|quick)$" -j 4 --output-on-failure
+```
+
+On Windows, build with both compilers:
 
 ```powershell
 . .\tools\env.ps1
 cmake --preset dev;   cmake --build --preset dev
 cmake --preset clang; cmake --build --preset clang
-ctest --test-dir build\dev   -L "^l0$" --output-on-failure
-ctest --test-dir build\clang -L "^l0$" --output-on-failure
+ctest --test-dir build\dev   -L "^(l0|quick)$" -j 4 --output-on-failure
+ctest --test-dir build\clang -L "^(l0|quick)$" -j 4 --output-on-failure
 ```
 
-If you have a GPU, also run the device tiers on it:
+If you changed the solver, also run the tests of that part:
 
-```powershell
-$env:TURBOLBM_TEST_DEVICE = "RTX"     # part of your device name
-$env:TURBOLBM_DEVICE = "gpu"
-ctest --test-dir build\dev -L "^(l1|l2|py)$" --output-on-failure
-```
+| You changed | Add to `ctest --test-dir <build folder> -j 4 --output-on-failure` |
+|---|---|
+| collision, lattices, streaming, storage | `-R "l1_collision"` |
+| boundary conditions, STL geometry | `-R "l1_boundary\|obc_2"` |
+| forces, probes, statistics | `-R "l1_observe"` |
+| checkpoint and restart | `-R "checkpoint\|m37b"` |
+| the Python package | `-L "^py$"` |
 
-`l3` holds the longer physical validation cases; run it when you change collision, boundary or coupling code.
+You don't need to run the full suite: the maintainer runs it on a GPU before merging. It is `-L "^(l1|l2|py)$"`, plus `l3` for the longer physical validation cases.
 
 ## Making a change
 

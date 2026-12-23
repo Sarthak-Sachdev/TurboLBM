@@ -1,5 +1,6 @@
 #include "m6_2_iface.hpp"
 
+#include <algorithm>
 #include <cfenv>
 #include <set>
 

@@ -66,7 +66,7 @@ TEST_CASE("storage (case file): kind = RR or HRR with storage = f16s or f16c is 
         {
             std::ofstream out(p, std::ios::binary);
             REQUIRE(out.good());
-            out << "[simulation]\nshape = [16, 12, 4]\nlattice = \"D3Q19\"\nstorage = \"" << storage << "\"\ndevices = \"cpu\"\nsteps = 2\n\n[simulation.collision]\nviscosity = 0.05\nkind = \"" << kind << "\"\n";
+            out << "[simulation]\nshape = [16, 12, 4]\nlattice = \"D3Q19\"\nstorage = \"" << storage << "\"\ndevices = \"auto\"\nsteps = 2\n\n[simulation.collision]\nviscosity = 0.05\nkind = \"" << kind << "\"\n";
         }
         Outcome r;
         try {

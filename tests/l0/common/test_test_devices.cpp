@@ -61,10 +61,16 @@ TEST_CASE("a name that matches no device is an error naming the variable and the
     CHECK(thrown);
 }
 
-TEST_CASE("the variable unset keeps the CPU runtime") {
-    CHECK(turbolbm_test::resolve_devices("", kAll) == "cpu");
-    CHECK(turbolbm_test::resolve_devices("", {}) == "cpu");
+TEST_CASE("the variable unset selects the first usable GPU, or the CPU runtime without one") {
+    CHECK(turbolbm_test::resolve_devices("", kAll) == "auto");
+    CHECK(turbolbm_test::resolve_devices("", {}) == "auto");
     const EnvGuard g(nullptr);
+    CHECK(turbolbm_test::test_devices() == "auto");
+}
+
+TEST_CASE("the value cpu selects the CPU runtime") {
+    CHECK(turbolbm_test::resolve_devices("cpu", kAll) == "cpu");
+    const EnvGuard g("cpu");
     CHECK(turbolbm_test::test_devices() == "cpu");
 }
 

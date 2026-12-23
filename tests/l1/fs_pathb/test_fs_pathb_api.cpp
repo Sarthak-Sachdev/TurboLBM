@@ -1,4 +1,3 @@
-#include <cstdlib>
 #include <fstream>
 
 #include "backend/backend.hpp"
@@ -7,28 +6,6 @@
 using namespace turbolbm_m59;
 
 namespace {
-
-std::string sim_devices() {
-    std::string wanted;
-#ifdef _MSC_VER
-    char* env = nullptr;
-    std::size_t len = 0;
-    if (_dupenv_s(&env, &len, "TURBOLBM_TEST_DEVICE") == 0 && env != nullptr) {
-        wanted = env;
-        std::free(env);
-    }
-#else
-    if (const char* env = std::getenv("TURBOLBM_TEST_DEVICE")) wanted = env;
-#endif
-    if (wanted.empty()) return "cpu";
-    for (const turbolbm::backend::DeviceInfo& d : turbolbm::backend::enumerate())
-        if (d.name.find(wanted) != std::string::npos) {
-            MESSAGE("device: " << d.name);
-            return std::to_string(d.platform_index) + ":" + std::to_string(d.device_index);
-        }
-    FAIL("no device matches TURBOLBM_TEST_DEVICE=" << wanted);
-    return "cpu";
-}
 
 const char* kTypes = "1 + 2*(z>=5) - (z==5)*(x>=8)";
 const char* kTypesWitness = "1 + 2*(z>=5) - (z==5)*(x>=8) + (x==11)*(y==6)*(z==2)";
@@ -43,7 +20,7 @@ World pool(Shape blocks = {1, 1, 1}) {
 ol::Simulation make_pool(const World& w, bool path_b, bool fills = true, const char* types = kTypes) {
     turbolbm::backend::test_cache_root();
     ol::Options o = options_of(w);
-    o.devices = sim_devices();
+    o.devices = turbolbm_test::test_devices();
     ol::Simulation s(o);
     declare(s, w);
     if (fills) fill_shape(s, turbolbm_api::box({-0.5, -0.5, 0.5}, {7.5, 11.5, 4.5}));
@@ -164,7 +141,7 @@ TEST_CASE("path B: a declaration selects it, and an unset cell is gas; init(\"ph
     const World w = pool();
     turbolbm::backend::test_cache_root();
     ol::Options o = options_of(w);
-    o.devices = sim_devices();
+    o.devices = turbolbm_test::test_devices();
     ol::Simulation s(o);
     declare(s, w);
     fill_shape(s, turbolbm_api::box({-0.5, -0.5, 0.5}, {15.5, 11.5, 4.5}));
@@ -184,7 +161,7 @@ TEST_CASE("path B validation: a code that is not 0, 1, 2 or 3 is refused naming 
         INFO("expression " << expr);
         turbolbm::backend::test_cache_root();
         ol::Options o = options_of(w);
-        o.devices = sim_devices();
+        o.devices = turbolbm_test::test_devices();
         ol::Simulation s(o);
         declare(s, w);
         s.init("phase", expr);
@@ -196,7 +173,7 @@ TEST_CASE("path B validation: a code that is not 0, 1, 2 or 3 is refused naming 
         else CHECK(has(t.message, "(0, 0, 0)"));
     }
     ol::Options o = turbolbm_api::opts(w.shape, w.lattice, 0.1);
-    o.devices = sim_devices();
+    o.devices = turbolbm_test::test_devices();
     ol::Simulation s(o);
     s.init("phase", "1");
     const auto t = turbolbm_api::catch_error([&] { (void)s.field_host("rho"); });

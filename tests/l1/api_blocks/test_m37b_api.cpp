@@ -1,5 +1,7 @@
 #include <doctest/doctest.h>
 
+#include <algorithm>
+
 #include "m312_rig.hpp"
 #include "api_bodies/bodies_front_rig.hpp"
 

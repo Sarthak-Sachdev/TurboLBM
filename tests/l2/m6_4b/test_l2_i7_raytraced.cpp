@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "m6_4b_rig.hpp"
 
 namespace {

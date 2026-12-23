@@ -24,6 +24,7 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* process, u
 
 #include "backend/backend.hpp"
 #include "backend/cache.hpp"
+#include "../common/test_devices.hpp"
 
 namespace turbolbm::backend {
 
@@ -98,37 +99,34 @@ inline Device& test_device() {
     static std::unique_ptr<Device> device = [] {
         test_cache_root();
         OpenWatchdog watchdog;
-        std::string wanted;
-#ifdef _MSC_VER
-        char* env = nullptr;
-        std::size_t len = 0;
-        if (_dupenv_s(&env, &len, "TURBOLBM_TEST_DEVICE") == 0 && env != nullptr) {
-            wanted = env;
-            std::free(env);
-        }
-#else
-        if (const char* env = std::getenv("TURBOLBM_TEST_DEVICE")) wanted = env;
-#endif
+        std::string wanted = turbolbm_test::wanted_test_device();
+        if (wanted.empty() && turbolbm_test::env_text("TURBOLBM_DEVICE") == "cpu") wanted = "cpu";
         const std::vector<DeviceInfo> all = enumerate();
         if (all.empty()) throw Error(ErrorKind::Device, "no OpenCL device found for the L1 tests");
-        const DeviceInfo* pick = nullptr;
+        std::vector<const DeviceInfo*> picks;
         for (const DeviceInfo& d : all) {
-            const bool match = wanted.empty() ? d.is_cpu : d.name.find(wanted) != std::string::npos;
-            if (match) {
-                pick = &d;
-                break;
+            const bool match = wanted.empty() ? !d.is_cpu : wanted == "cpu" ? d.is_cpu : d.name.find(wanted) != std::string::npos;
+            if (match) picks.push_back(&d);
+        }
+        if (wanted.empty()) {
+            for (const DeviceInfo& d : all)
+                if (d.is_cpu) picks.push_back(&d);
+        } else if (picks.empty()) {
+            throw Error(ErrorKind::InvalidArgument, "no device matches TURBOLBM_TEST_DEVICE=" + wanted);
+        } else {
+            picks.resize(1);
+        }
+        for (const DeviceInfo* pick : picks) {
+            try {
+                std::unique_ptr<Device> opened = Device::open(*pick);
+                std::cout << "test device: " << pick->name << std::endl;
+                return opened;
+            } catch (const std::exception& e) {
+                std::cerr << pick->name << ": " << e.what() << std::endl;
             }
         }
-        if (pick == nullptr) {
-            if (!wanted.empty()) throw Error(ErrorKind::InvalidArgument, "no device matches TURBOLBM_TEST_DEVICE=" + wanted);
-            pick = &all.front();
-        }
-        try {
-            return Device::open(*pick);
-        } catch (const std::exception& e) {
-            std::cerr << "L1 tests cannot run: " << e.what() << std::endl;
-            std::exit(1);
-        }
+        std::cerr << "L1 tests cannot run: no usable device" << std::endl;
+        std::exit(1);
     }();
     return *device;
 }

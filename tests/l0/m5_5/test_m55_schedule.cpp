@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "m55_support.hpp"
 
 using namespace turbolbm_m55l0;

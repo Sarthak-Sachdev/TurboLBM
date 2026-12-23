@@ -61,13 +61,24 @@ export VCPKG_ROOT=~/vcpkg
 export TURBOLBM_PYTHON_EXE=$(command -v python3.13)
 cmake --preset linux-gcc
 cmake --build --preset linux-gcc
-ctest --test-dir build/linux-gcc -L "^l0$" --output-on-failure
+ctest --test-dir build/linux-gcc -L "^(l0|quick)$" -j 4 --output-on-failure
 ```
+
+The last line is a quick check of the build and of your OpenCL device; you don't need to run the full test suite (see [Tests](#tests)).
 
 For Clang, use the `linux-clang` preset instead. Both presets build without the graphics component.
 
 - If `g++` is older than 13, name a newer one when configuring: `cmake --preset linux-gcc -DCMAKE_CXX_COMPILER=g++-13`.
-- Some host tests open an OpenCL device. Without a GPU driver, install a CPU one such as [PoCL](https://portablecl.org).
+- The tests use the first GPU, or the CPU if there is none. Without a GPU driver, install a CPU OpenCL driver such as [PoCL](https://portablecl.org) 7 or newer. A few tests outside the quick check need a CPU driver even if you have a GPU.
+- TurboLBM refuses PoCL older than 7, because it gives wrong results or hangs. Ubuntu 24.04 and Debian 13 ship older versions; there, install PoCL from conda-forge:
+
+  ```bash
+  conda create -p ~/pocl --override-channels -c conda-forge pocl
+  sudo mkdir -p /etc/OpenCL/vendors
+  ls ~/pocl/lib/libpocl.so | sudo tee /etc/OpenCL/vendors/pocl.icd
+  ```
+
+- `./build/linux-gcc/tests/l1/turbolbm_l1_devices` lists the OpenCL devices that TurboLBM finds.
 - Without Python 3.13, skip the Python package: add `-DTURBOLBM_PYTHON=OFF` to the configure command.
 - In the commands below, replace `build\dev` with `build/linux-gcc`, and set the Python path with `export PYTHONPATH=build/linux-gcc/python`.
 
@@ -232,19 +243,24 @@ python benchmarks\plot_fields.py
 
 ## Tests
 
+After a build, run the host tests and the quick check:
+
 ```powershell
-ctest --test-dir build\dev -L "^l0$" --output-on-failure
+ctest --test-dir build\dev -L "^(l0|quick)$" -j 4 --output-on-failure
 ```
+
+That is enough to see that TurboLBM works on your machine. The other tiers are for changes to the solver. They are slow on the first run, because every test program compiles its own kernels.
 
 | Label | Content | Device |
 |---|---|---|
-| `l0` | host-side unit tests | none |
+| `l0` | host-side unit tests | a few open one |
+| `quick` | short part of `l1`: devices, fields, checkpoints, multi-block runs, and a Taylor-Green vortex against the exact solution | OpenCL |
 | `l1` | device unit tests and bit-identity checks | OpenCL |
 | `l2` | properties, multi-block runs | OpenCL |
 | `l3` | physical validation against reference solutions | OpenCL |
 | `py` | Python front end | OpenCL |
 
-Device tests run on the OpenCL CPU runtime unless you choose a device: set `TURBOLBM_TEST_DEVICE` to part of the device name (for example `RTX`) for the C++ tests, and `TURBOLBM_DEVICE=gpu` for the Python tests.
+Device tests run on the first usable GPU, or on the OpenCL CPU runtime if there is none. To choose another device, set `TURBOLBM_TEST_DEVICE` to part of its name (for example `RTX`) or to `cpu` for the C++ tests, and `TURBOLBM_DEVICE` to `gpu` or `cpu` for the Python tests.
 
 ## Repository layout
 

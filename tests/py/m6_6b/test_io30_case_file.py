@@ -95,7 +95,7 @@ def case_text(extra=""):
 def run_case(folder, text):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "case.toml").write_text(text)
-    return subprocess.run([str(runner()), str(folder / "case.toml"), "--device", os.environ.get("TURBOLBM_DEVICE", "cpu")], cwd=folder, capture_output=True, text=True, timeout=600)
+    return subprocess.run([str(runner()), str(folder / "case.toml"), "--device", os.environ.get("TURBOLBM_DEVICE", "auto")], cwd=folder, capture_output=True, text=True, timeout=600)
 
 def manifest(root):
     return tomllib.loads((root / "run_manifest.toml").read_text())

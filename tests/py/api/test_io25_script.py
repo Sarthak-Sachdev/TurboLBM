@@ -16,7 +16,7 @@ CASE_TEXT = textwrap.dedent(
     import turbolbm as lb
 
     out = sys.argv[1]
-    sim = lb.Simulation(shape=(8, 8, 1), lattice="D2Q9", collision=lb.TRT(viscosity=0.1), devices=os.environ.get("TURBOLBM_DEVICE", "cpu"))
+    sim = lb.Simulation(shape=(8, 8, 1), lattice="D2Q9", collision=lb.TRT(viscosity=0.1), devices=os.environ.get("TURBOLBM_DEVICE", "auto"))
     sim.init("u", "0.02*sin(2*pi*y/Ny), 0")
     sim.output.add(lb.Fields(out, fields=["rho"], every=1000))
     sim.checkpoint(out, 1000)
@@ -121,7 +121,7 @@ CHDIR_TEXT = textwrap.dedent(
 
     out = sys.argv[1]
     os.chdir(os.path.dirname(out))          # the relative argv[0] of `python case.py` no longer names the script after this
-    sim = lb.Simulation(shape=(8, 8, 1), lattice="D2Q9", collision=lb.TRT(viscosity=0.1), devices=os.environ.get("TURBOLBM_DEVICE", "cpu"))
+    sim = lb.Simulation(shape=(8, 8, 1), lattice="D2Q9", collision=lb.TRT(viscosity=0.1), devices=os.environ.get("TURBOLBM_DEVICE", "auto"))
     sim.init("u", "0.02*sin(2*pi*y/Ny), 0")
     sim.output.add(lb.Fields(out, fields=["rho"], every=1000))
     sim.run(3)
@@ -144,7 +144,7 @@ def test_child_that_changes_directory_still_records_its_script(lb, tmp_path):
 def test_python_dash_c_and_dash_m_record_nothing(lb, tmp_path):
     code = ("import turbolbm as lb, os, sys\n"
             "out = sys.argv[1]\n"
-            "s = lb.Simulation(shape=(8, 8, 1), lattice='D2Q9', collision=lb.TRT(viscosity=0.1), devices=os.environ.get('TURBOLBM_DEVICE', 'cpu'))\n"
+            "s = lb.Simulation(shape=(8, 8, 1), lattice='D2Q9', collision=lb.TRT(viscosity=0.1), devices=os.environ.get('TURBOLBM_DEVICE', 'auto'))\n"
             "s.output.add(lb.Fields(out, fields=['rho'], every=1000))\n"
             "s.run(2)\n")
     out = tmp_path / "c"

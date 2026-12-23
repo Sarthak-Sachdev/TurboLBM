@@ -112,7 +112,7 @@ inline std::string case_text(const std::string& extra = "", const std::string& c
     if (!has(extra, "size =")) keys += "size = [64, 48]\n";
     if (!has(extra, "format =")) keys += "format = \"png\"\n";
     if (has(extra, "every =")) keys = replace_all(keys, "every = 1000\n", "");
-    return "[simulation]\nshape = [16, 12, 12]\nlattice = \"D3Q19\"\nstorage = \"f32\"\ndevices = \"cpu\"\nsteps = 4\nmodules_dir = \"" + generic(fs::path(TURBOLBM_SOURCE_DIR) / "modules") + "\"\n\n"
+    return "[simulation]\nshape = [16, 12, 12]\nlattice = \"D3Q19\"\nstorage = \"f32\"\ndevices = \"auto\"\nsteps = 4\nmodules_dir = \"" + generic(fs::path(TURBOLBM_SOURCE_DIR) / "modules") + "\"\n\n"
            "[simulation.collision]\nkind = \"TRT\"\nviscosity = 0.1\n\n[[simulation.modules]]\nkind = \"FreeSurface\"\nsigma = 0.0\n\n"
            "[[fill]]\nshape = \"Sphere\"\ncenter = [7.5, 5.5, 5.0]\nradius = 3.5\n\n"
            "[[boundary]]\nface = \"x-\"\ncondition = \"Periodic\"\n\n[[boundary]]\nface = \"x+\"\ncondition = \"Periodic\"\n\n[[boundary]]\nface = \"y-\"\ncondition = \"Periodic\"\n\n[[boundary]]\nface = \"y+\"\ncondition = \"Periodic\"\n\n"

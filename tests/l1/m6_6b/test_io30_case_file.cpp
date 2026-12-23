@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <functional>
 
 #include "m6_6b_rig.hpp"

@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include "m6_4a_iface.hpp"
 
 namespace {

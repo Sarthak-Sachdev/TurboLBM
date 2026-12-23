@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <regex>
 
 #include "../m5_5/m55_support.hpp"
