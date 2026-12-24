@@ -263,6 +263,8 @@ class FreeSurface:
     """Free-surface model, for modules=[...] or sim.add.
 
     sigma, mark_epsilon and velocity_clamp are the initial values of the run parameters of the same names. curvature=True adds the module free_surface.curvature (field `curvature`). init_repair is "demote" (default) or "promote".
+
+    Surface tension on moving drops has a limit: a small, slow drop gets a wrong speed and can stop in free flight, also on a fine grid. Use sigma > 0 for drops only if We = rho u^2 R / sigma (from rest: Bo = rho g R^2 / sigma) is at least 5 and at least half the drop radius R in cells, and, for a drop with a starting speed, u R / nu is below about 50. Otherwise use PhaseField. Numbers and an example: docs/VALIDATION.md, "Moving drops with surface tension".
     """
 
     def __init__(self, sigma=0.0, mark_epsilon=0.01, velocity_clamp=0.57735027, curvature=False, init_repair="demote"):
@@ -520,6 +522,8 @@ class MovingWall(_Condition):
     """Wall face moving with a given velocity.
 
     velocity: 2 or 3 components in lattice units (cells per step), required. temperature: in lattice units (default None).
+
+    Where faces meet whose walls move along themselves with different velocities, the shared edge and corner cells are at rest, which keeps the mass of a closed box constant. If one of the faces has a velocity normal to itself (more than 1e-6 of its largest component), such as a velocity inlet, these cells take the velocity of the face declared last. A plain wall wins over both.
     """
 
     kind = "MovingWall"
@@ -1568,7 +1572,10 @@ class Simulation:
         self._do(lambda c: c.set_parameter(str(name), v))
 
     def forces(self, body):
-        """Force and torque on a force body now: dict(force=array(3), torque=array(3), links=int, step=int)."""
+        """Force and torque on a force body now: dict(force=array(3), torque=array(3), links=int, step=int).
+
+        In a refined run the whole surface of the body must lie on one grid (one refined patch, or the part without patches), at least one parent cell away from the edge of every patch; otherwise a ConfigurationError says which patch is in the way. Two or more parent cells give a more accurate force.
+        """
         _check_owner(self, body)
         f = self._do(lambda c: c.forces(_cpp_body(body)))
         return {"force": np.array(f.force, dtype=np.float64), "torque": np.array(f.torque, dtype=np.float64), "links": int(f.links), "step": int(f.step)}

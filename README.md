@@ -14,7 +14,7 @@ All 17 cases next to the published data, on YouTube: [part 1](https://youtu.be/Q
 
 - TurboLBM is for low-speed flow, where the Mach number is small. It can't compute shocks or supersonic flow.
 - It is developed and tested on Windows with NVIDIA GPUs (GeForce RTX 5050 and Quadro RTX 4000). GPUs of other vendors have not been tested yet.
-- Linux support is experimental. GitHub builds and tests every change on Linux, but only on a CPU. It has not been tested on a Linux PC with a GPU yet, and the graphics component is not available on Linux.
+- Linux support is experimental. GitHub builds and tests every change on Linux, but only on a CPU. It was also tested on Ubuntu 24.04 with an NVIDIA L4 GPU. The graphics component is not available on Linux.
 - The project is young, and the Python API may still change.
 
 ## Features
@@ -24,13 +24,29 @@ All 17 cases next to the published data, on YouTube: [part 1](https://youtu.be/Q
 - **Turbulence:** Smagorinsky and WALE subgrid models, synthetic turbulence inflow.
 - **Boundaries:** walls, moving walls, interpolated bounce-back for curved walls, velocity inlet, pressure outlet, outflow, equilibrium, characteristic and regularised open boundaries, free slip, periodic, sponge layers.
 - **Geometry:** spheres, boxes, cylinders, cones, tori, half-spaces and triangle meshes (STL, OBJ), with boolean combinations; moving bodies and force on bodies.
-- **Multiphysics:** free surface with surface tension, two-phase phase-field model, thermal flow (D2Q5, D3Q7), tracer and two-way coupled particles.
+- **Multiphysics:** free surface with surface tension ([limit for small, slow drops](docs/VALIDATION.md#moving-drops-with-surface-tension)), two-phase phase-field model, thermal flow (D2Q5, D3Q7), tracer and two-way coupled particles.
 - **Grid refinement:** nested refined patches.
 - **Storage:** 32-bit populations, or 16-bit compressed storage to halve memory.
-- **Output:** fields, probes, plane samples, running statistics, checkpoints and restart (HDF5).
+- **Output:** fields (HDF5, for ParaView), checkpoints and restart. In Python also single planes, vertical lines and turbulence statistics from the GPU.
 - **Graphics (optional):** in-situ images (raster and ray-traced free surface), slices, Q-criterion surfaces, and a live window on Windows.
 
-## Build
+## Install on Windows
+
+You need 64-bit Windows and a current driver for your GPU (it must support OpenCL 1.2 or newer). Without a GPU, install the Intel OpenCL CPU runtime.
+
+**For Python 3.13:**
+
+```powershell
+py -3.13 -m pip install https://github.com/sadegh1068/TurboLBM/releases/download/v0.1.0/turbolbm-0.1.0-cp313-cp313-win_amd64.whl
+```
+
+**Without Python:** download [turbolbm-0.1.0-windows-x64.zip](https://github.com/sadegh1068/TurboLBM/releases/download/v0.1.0/turbolbm-0.1.0-windows-x64.zip) and unpack it. It contains the program `turbolbm-run`, which reads a case from a text file.
+
+Then go to the [quick start](#quick-start). The [release page](https://github.com/sadegh1068/TurboLBM/releases) lists the known problems.
+
+## Build from source
+
+You need this on Linux, or if you want to change the solver.
 
 ### Windows
 
@@ -67,7 +83,18 @@ Install these first:
 - git, curl, zip, unzip, tar and pkg-config
 - the OpenCL driver of your GPU; without a GPU, see the note on PoCL below
 
-Then:
+On Ubuntu 24.04 with an NVIDIA GPU, these commands install all of it. Ubuntu 24.04 has no Python 3.13, so it comes from the [deadsnakes](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) archive:
+
+```bash
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install g++ cmake ninja-build git curl zip unzip tar pkg-config python3.13-dev python3.13-venv clinfo
+sudo ubuntu-drivers install
+```
+
+Restart the PC after installing the driver. `clinfo -l` must then list your GPU.
+
+Then build TurboLBM:
 
 ```bash
 # vcpkg, once
@@ -129,18 +156,22 @@ u = sim.fields["u"].host()     # numpy array of shape (n, n, 1, 2)
 print(u[n // 2, :, 0, 0].min() / u_lid)    # strongest backflow on the vertical centre line
 ```
 
-Run it from the `TurboLBM` folder, on Windows:
+Run it:
 
 ```powershell
-$env:PYTHONPATH = "build\release\python"
 py -3.13 cavity.py
 ```
 
-or on Linux:
+If you built TurboLBM yourself, first tell Python where the package is. In the `TurboLBM` folder, on Windows:
+
+```powershell
+$env:PYTHONPATH = "build\release\python"
+```
+
+or on Linux, where the last command is `python cavity.py`:
 
 ```bash
 export PYTHONPATH=build/linux-release/python
-python cavity.py
 ```
 
 It prints about -0.215. Ghia et al. (1982) published -0.211.
@@ -149,7 +180,7 @@ It prints about -0.215. Ghia et al. (1982) published -0.211.
 
 ### With a case file
 
-The program `turbolbm-run` needs no Python. This is the same case as `cavity.toml`, and it also writes the density and velocity every 5000 steps:
+The program `turbolbm-run` needs no Python. This is the same case as `cavity.toml`, which is also in the zip file. It writes the density and velocity every 5000 steps:
 
 ```toml
 [simulation]
@@ -185,17 +216,13 @@ fields = ["rho", "u"]
 every = 5000
 ```
 
-On Windows:
+In the unpacked zip folder:
 
 ```powershell
-build\release\apps\turbolbm-run\turbolbm-run.exe cavity.toml
+.\turbolbm-run.exe cavity.toml
 ```
 
-On Linux:
-
-```bash
-./build/linux-release/apps/turbolbm-run/turbolbm-run cavity.toml
-```
+In your own build, the program is `build\release\apps\turbolbm-run\turbolbm-run.exe` on Windows and `build/linux-release/apps/turbolbm-run/turbolbm-run` on Linux.
 
 [ParaView](https://www.paraview.org) opens the `.vtkhdf` files in `output`. `turbolbm-run --help` lists the options, including restart from a checkpoint.
 
@@ -246,7 +273,7 @@ Finest grid of every case. A difference without a sign is an rms difference alon
 
 </details>
 
-[docs/VALIDATION.md](docs/VALIDATION.md) has an animation, the figures, all differences and the sources for each case, and discusses the largest differences. To check a case on your own machine (this needs matplotlib and Python 3.13, so `py -3.13` on Windows):
+[docs/VALIDATION.md](docs/VALIDATION.md) has an animation, the figures, all differences and the sources for each case, and discusses the largest differences. To check a case on your own machine (this needs matplotlib, SciPy and Python 3.13, so `py -3.13` on Windows):
 
 ```bash
 python benchmarks/validation/validate.py cavity2d
